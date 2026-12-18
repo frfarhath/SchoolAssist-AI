@@ -1,0 +1,1 @@
+"""SchoolAssist document ingestion module."""

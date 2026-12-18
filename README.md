@@ -1,4 +1,4 @@
-# SchoolAssist AI
+﻿# SchoolAssist AI
 
 An Agentic RAG school policy and student support assistant.
 
@@ -8,6 +8,8 @@ An Agentic RAG school policy and student support assistant.
 - uv
 - FastAPI
 - Pydantic v2
+- pypdf
+- python-docx
 - Pytest
 - Ruff
 - mypy
@@ -33,13 +35,29 @@ API documentation:
 
 http://127.0.0.1:8000/docs
 
+## Document ingestion
+
+The Phase 2 ingestion pipeline supports PDF and DOCX documents.
+
+It provides:
+
+- Document validation
+- PDF and DOCX text extraction
+- Text normalization
+- Metadata extraction
+- SHA-256 content hashing
+- Duplicate detection against supplied known hashes
+- Structured ingestion results and errors
+
+OCR for scanned PDFs, persistent document storage, and document version history will be implemented in later phases.
+
 ## Quality checks
 
 ```powershell
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy backend/app
-uv run pytest
+uv run pytest -v
 ```
 
 ## Development roadmap
