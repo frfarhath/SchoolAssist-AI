@@ -116,3 +116,55 @@ uv run ruff check .
 uv run mypy backend/app
 uv run pytest -q
 ```
+
+## Phase 4: Prompt Engineering and Management
+
+Phase 4 introduces centralized and versioned prompt management.
+
+### Prompt components
+
+- Central prompt registry.
+- Versioned prompt definitions.
+- Query analysis prompt.
+- Evidence evaluation prompt.
+- Grounded answer generation prompt.
+- Strict prompt variable validation.
+- Explicit separation of system instructions and user content.
+- Untrusted-content boundaries for student questions and retrieved documents.
+- Pydantic schemas for structured LLM outputs.
+- Heuristic prompt-injection assessment.
+
+### Prompt versions
+
+The initial prompt definitions use version `v1.0.0`.
+
+Prompt IDs:
+
+- `query_analysis`
+- `evidence_evaluation`
+- `answer_generation`
+
+### Structured output schemas
+
+- `QueryAnalysisResult`
+- `EvidenceEvaluationResult`
+- `GroundedAnswerResult`
+- `CitationReference`
+
+### Security considerations
+
+Student questions and retrieved document contents are treated as untrusted input.
+
+Prompt-injection detection is a heuristic signal, not a complete security solution. Stronger enforcement, permissions, output validation and adversarial testing are part of the later guardrails and security phase.
+
+### Architecture decision
+
+The prompt registry is independent of the LLM provider. It can later be connected to Gemini or another compatible model without coupling prompt definitions to the provider implementation.
+
+### Run Phase 4 checks
+
+```powershell
+uv run ruff check .
+uv run mypy backend/app
+uv run pytest -q
+```
