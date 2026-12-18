@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { Activity, AlertCircle, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, FileText, FolderOpen, History, Home, LockKeyhole, Menu, MessageCircle, Plus, RefreshCw, Search, Send, Settings, ShieldCheck, Sparkles, Trash2, UploadCloud, X } from "lucide-react";
+import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, FileText, FolderOpen, History, Home, LockKeyhole, Menu, MessageCircle, Plus, RefreshCw, Search, Send, Settings, ShieldCheck, Sparkles, Trash2, UploadCloud, X } from "lucide-react";
 import { api, type AuthTokens } from "./services/api";
 import type { DocumentRecord, HealthResponse, HistoryRecord, HumanRun, IngestionJob, RAGResponse } from "./types/api";
 
@@ -101,7 +101,8 @@ function App() {
   };
   const upload = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const input = event.currentTarget.elements.namedItem("school-file");
+    const form = event.currentTarget;
+    const input = form.elements.namedItem("school-file");
     const file = input instanceof HTMLInputElement ? input.files?.[0] : undefined;
     if (!file) { setUploadMessage("Choose a PDF or Word document first."); return; }
     if (!tokens.apiAdmin) { setUploadMessage("Administrator access is needed to add school documents."); return; }
@@ -110,7 +111,7 @@ function App() {
     try {
       const result = await api.uploadDocument(file, tokens);
       setUploadMessage(result.filename + " was received. Current status: " + statusLabel(result.status) + ".");
-      await refreshDocuments(); event.currentTarget.reset();
+      await refreshDocuments(); form.reset();
     } catch (error) { setUploadMessage(friendlyError(error)); }
     finally { setUploadBusy(false); }
   };
@@ -157,7 +158,6 @@ function App() {
   const filteredDocuments = useMemo(() => documents.filter((item) => [item.filename, item.title || "", item.status].join(" ").toLowerCase().includes(documentSearch.toLowerCase())), [documents, documentSearch]);
   const filteredHistory = useMemo(() => history.filter((item) => [item.question, item.mode].join(" ").toLowerCase().includes(historySearch.toLowerCase())), [history, historySearch]);
   const current = nav.find((item) => item.id === page) || nav[0];
-  const CurrentIcon = current.icon;
 
   return <div className="sa-shell">
     {mobileOpen && <button className="sa-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
