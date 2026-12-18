@@ -168,3 +168,61 @@ uv run ruff check .
 uv run mypy backend/app
 uv run pytest -q
 ```
+
+## Phase 5: Baseline RAG with OpenAI
+
+Phase 5 connects semantic retrieval to grounded answer generation.
+
+### Pipeline
+
+1. Accept a student question through `POST /api/v1/ask`.
+2. Generate a query embedding using the existing Sentence Transformers provider.
+3. Retrieve relevant document chunks from ChromaDB.
+4. Filter results using the configured minimum similarity.
+5. Construct a source-aware evidence context.
+6. Render the existing versioned answer-generation prompt.
+7. Generate a structured JSON response using Groq's OpenAI-compatible API.
+8. Validate the response against the existing Pydantic answer schema.
+9. Verify every citation's chunk, document, and supplied page metadata against retrieved evidence.
+10. Return a safe insufficient-evidence response when evidence or citations are inadequate.
+
+### Groq configuration
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+RAG_TOP_K=5
+RAG_MIN_SIMILARITY=0.25
+```
+
+Keep the real API key in `.env`. Never commit `.env` or expose the key in logs.
+
+The Python `openai` SDK dependency is used as an OpenAI-compatible HTTP client for Groq. Groq provides the answer-generation API.
+
+### API example
+
+```http
+POST /api/v1/ask
+Content-Type: application/json
+```
+
+```json
+{
+  "question": "How do I request leave from school?"
+}
+```
+
+The response includes the answer, verified citations, source page references, evidence status, and model name.
+
+### Phase 5 boundaries
+
+This is the reliable baseline RAG pipeline. It does not yet implement autonomous query rewriting, iterative retrieval, LangGraph orchestration, or human review. Those capabilities belong to Phases 6 and 7.
+
+### Run checks
+
+```powershell
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy backend/app
+uv run pytest -q
+```

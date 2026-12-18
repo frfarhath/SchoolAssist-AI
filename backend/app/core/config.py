@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     chunk_size: int = Field(default=1000, gt=0)
     chunk_overlap: int = Field(default=150, ge=0)
     chroma_persist_directory: str = "backend/data/vectorstore"
+
+    groq_api_key: SecretStr | None = None
+    groq_model: str = "openai/gpt-oss-20b"
+
+    rag_top_k: int = Field(default=5, ge=1, le=20)
+    rag_min_similarity: float = Field(default=0.25, ge=0.0, le=1.0)
 
 
 @lru_cache

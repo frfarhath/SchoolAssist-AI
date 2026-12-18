@@ -1,5 +1,8 @@
+# backend/app/main.py
+
 from fastapi import FastAPI
 
+from app.api.rag import router as rag_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.schemas.health import HealthResponse
@@ -13,6 +16,8 @@ app = FastAPI(
     description="Agentic RAG school policy and student support assistant",
     version="0.1.0",
 )
+
+app.include_router(rag_router, prefix=settings.api_v1_prefix)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])

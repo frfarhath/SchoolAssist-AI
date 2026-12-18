@@ -62,7 +62,7 @@ def test_answer_prompt_renders() -> None:
         },
     )
 
-    assert rendered.version == "v1.0.0"
+    assert rendered.version == "v1.1.0"
     assert "How do I apply for leave?" in rendered.user_message
     assert "page 2" in rendered.user_message
 
