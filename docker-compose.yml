@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: schoolassist-ai-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: schoolassist
+      POSTGRES_USER: schoolassist
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-schoolassist_dev_only}
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - schoolassist_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schoolassist -d schoolassist"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  schoolassist_postgres_data:

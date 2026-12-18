@@ -3,10 +3,11 @@
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.agentic.factory import create_agentic_rag_workflow
 from app.agentic.workflow import AgenticRAGWorkflow
+from app.db.session import record_query
 from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.schemas.agentic import AgenticRAGResponse
 from app.schemas.rag import RAGAskRequest
@@ -29,12 +30,20 @@ def get_agentic_workflow() -> AgenticRAGWorkflow:
 )
 async def ask_agentic_question(
     request: RAGAskRequest,
+    request_scope: Request,
     workflow: Annotated[AgenticRAGWorkflow, Depends(get_agentic_workflow)],
 ) -> AgenticRAGResponse:
     """Answer a student question using the LangGraph workflow."""
 
     try:
-        return await workflow.ask(request.question)
+        response = await workflow.ask(request.question)
+        await record_query(
+            request=request_scope,
+            question=request.question,
+            answer=response.model_dump(mode="json"),
+            mode="agentic",
+        )
+        return response
     except PromptInjectionError as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

@@ -3,8 +3,9 @@
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
+from app.db.session import record_query
 from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.rag.factory import create_rag_service
 from app.rag.service import RAGService
@@ -28,12 +29,20 @@ def get_rag_service() -> RAGService:
 )
 async def ask_question(
     request: RAGAskRequest,
+    request_scope: Request,
     service: Annotated[RAGService, Depends(get_rag_service)],
 ) -> RAGAskResponse:
     """Answer a student question using indexed official school documents."""
 
     try:
-        return await service.ask(request.question)
+        response = await service.ask(request.question)
+        await record_query(
+            request=request_scope,
+            question=request.question,
+            answer=response.model_dump(mode="json"),
+            mode="rag",
+        )
+        return response
     except PromptInjectionError as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

@@ -45,3 +45,10 @@ chroma_db/
 # Local vector database
 backend/data/vectorstore/
 backend/data/chroma/
+
+# Phase 10 runtime uploads
+backend/data/uploads/
+
+
+# Local LangGraph checkpoint database
+backend/data/checkpoints/
