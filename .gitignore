@@ -52,3 +52,7 @@ backend/data/uploads/
 
 # Local LangGraph checkpoint database
 backend/data/checkpoints/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+/frontend/*.tsbuildinfo
