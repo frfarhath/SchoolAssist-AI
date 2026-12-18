@@ -10,6 +10,7 @@ from app.agentic.workflow import AgenticRAGWorkflow
 from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.schemas.agentic import AgenticRAGResponse
 from app.schemas.rag import RAGAskRequest
+from app.security.prompt_safety import PromptInjectionError
 
 router = APIRouter(prefix="/agentic/ask", tags=["Agentic RAG"])
 
@@ -34,6 +35,11 @@ async def ask_agentic_question(
 
     try:
         return await workflow.ask(request.question)
+    except PromptInjectionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The question contains instruction-like content that cannot be processed.",
+        ) from exc
     except AnswerGenerationError as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,

@@ -11,6 +11,7 @@ from app.rag.llm import AnswerGenerator
 from app.schemas.chunk import RetrievedChunk
 from app.schemas.prompt import GroundedAnswerResult
 from app.schemas.rag import RAGAskResponse, RAGCitation
+from app.security.prompt_safety import validate_student_input
 from app.vectorstore.store import ChromaVectorStore
 
 logger = logging.getLogger(__name__)
@@ -95,6 +96,8 @@ class RAGService:
     ) -> RAGAskResponse:
         """Generate an answer from already retrieved and filtered evidence."""
 
+        validate_student_input(question)
+
         if not evidence:
             return self._insufficient_response(0)
 
@@ -152,8 +155,7 @@ class RAGService:
     async def ask(self, question: str) -> RAGAskResponse:
         """Execute the baseline single-pass RAG pipeline."""
 
-        if not question.strip():
-            raise ValueError("Question cannot be empty.")
+        validate_student_input(question)
 
         retrieved = self.vector_store.search(question, top_k=self.top_k)
         evidence = [chunk for chunk in retrieved if chunk.similarity >= self.minimum_similarity]

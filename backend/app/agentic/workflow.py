@@ -19,6 +19,7 @@ from app.schemas.prompt import (
     QueryRewriteResult,
 )
 from app.schemas.rag import RAGAskResponse
+from app.security.prompt_safety import validate_student_input
 
 logger = logging.getLogger(__name__)
 
@@ -338,8 +339,7 @@ class AgenticRAGWorkflow:
     async def ask(self, question: str) -> AgenticRAGResponse:
         """Execute the compiled graph and return its validated result."""
 
-        if not question.strip():
-            raise ValueError("Question cannot be empty.")
+        validate_student_input(question)
 
         initial_state: AgenticState = {
             "question": question,

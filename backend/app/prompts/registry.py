@@ -1,5 +1,6 @@
 # backend/app/prompts/registry.py
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from string import Formatter
@@ -105,13 +106,20 @@ class PromptDefinition:
                 raise PromptConfigurationError(f"Prompt variable '{name}' must be a string.")
 
             if name in self.untrusted_variables:
+                safe_value = re.sub(
+                    r"<<<\s*UNTRUSTED\s+CONTENT\s*>>>",
+                    "[START MARKER ESCAPED]",
+                    value,
+                    flags=re.IGNORECASE,
+                )
+                safe_value = re.sub(
+                    r"<<<\s*END\s+UNTRUSTED\s+CONTENT\s*>>>",
+                    "[END MARKER ESCAPED]",
+                    safe_value,
+                    flags=re.IGNORECASE,
+                )
                 rendered_variables[name] = (
-                    "<<<UNTRUSTED CONTENT>>>\n"
-                    + value.replace(
-                        "<<<END UNTRUSTED CONTENT>>>",
-                        "[END MARKER ESCAPED]",
-                    )
-                    + "\n<<<END UNTRUSTED CONTENT>>>"
+                    "<<<UNTRUSTED CONTENT>>>\n" + safe_value + "\n<<<END UNTRUSTED CONTENT>>>"
                 )
             else:
                 rendered_variables[name] = value

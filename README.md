@@ -311,3 +311,76 @@ does not convert insufficient or conflicting evidence into a verified answer.
 The administrator token is a basic shared-secret gate, not full identity
 management or role-based access control. Those require the authentication
 and database work planned for later phases.
+
+
+## Phase 8: Guardrails and Security
+
+Phase 8 adds defensive controls around student input, prompt boundaries,
+HITL access and API request volume.
+
+### Prompt-injection screening
+
+Student questions are screened before baseline retrieval and before the
+LangGraph workflow begins. Known instruction-override patterns are rejected
+with a client error rather than sent to the model.
+
+The detector is heuristic. It cannot identify every possible attack and
+should not be treated as a complete security boundary.
+
+### Untrusted document content
+
+Student questions and retrieved document content remain untrusted prompt
+variables. Prompt-boundary markers supplied inside untrusted text are escaped
+before the content is inserted into the prompt.
+
+Retrieved evidence remains subject to structured-output validation and
+citation verification.
+
+### HITL access
+
+All HITL run endpoints require the `X-Access-Token` header.
+
+Administrator review additionally requires `X-Admin-Token`.
+
+Configure both secrets in `.env`:
+
+```env
+HITL_ACCESS_TOKEN=use_a_long_random_secret
+HITL_ADMIN_TOKEN=use_a_different_long_random_secret
+```
+
+These shared tokens are basic access gates. They do not provide individual
+student identities, per-user run ownership, or full role-based access control.
+Do not expose these tokens in browser code or public repositories.
+
+### API rate limiting
+
+The application applies a configurable fixed-window rate limit per client
+IP address. The health endpoint is exempt.
+
+```env
+API_RATE_LIMIT_REQUESTS=60
+API_RATE_LIMIT_WINDOW_SECONDS=60
+```
+
+The current limiter is in-memory and applies independently in each process.
+A multi-worker or horizontally scaled deployment should use a shared store
+such as Redis. The application does not trust forwarded IP headers by default.
+
+### Security boundaries
+
+- Prompt-injection screening is heuristic, not guaranteed detection.
+- Prompt delimiters do not make arbitrary document content trustworthy.
+- Citation validation remains mandatory for grounded answers.
+- HITL shared tokens are not a replacement for identity and RBAC.
+- Rate limiting is process-local until a shared backend is introduced.
+
+### Phase 8 checks
+
+```powershell
+uv run ruff format .
+uv run ruff check .
+uv run mypy backend/app
+uv run pytest -q
+git diff --check
+```

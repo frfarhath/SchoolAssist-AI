@@ -9,6 +9,7 @@ from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.rag.factory import create_rag_service
 from app.rag.service import RAGService
 from app.schemas.rag import RAGAskRequest, RAGAskResponse
+from app.security.prompt_safety import PromptInjectionError
 
 router = APIRouter(prefix="/ask", tags=["RAG"])
 
@@ -33,6 +34,11 @@ async def ask_question(
 
     try:
         return await service.ask(request.question)
+    except PromptInjectionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The question contains instruction-like content that cannot be processed.",
+        ) from exc
     except AnswerGenerationError as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
