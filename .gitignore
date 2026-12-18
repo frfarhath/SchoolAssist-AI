@@ -42,3 +42,6 @@ data/processed/*
 !data/processed/.gitkeep
 
 chroma_db/
+# Local vector database
+backend/data/vectorstore/
+backend/data/chroma/

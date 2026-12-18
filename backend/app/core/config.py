@@ -1,3 +1,5 @@
+# backend/app/core/config.py
+
 from functools import lru_cache
 
 from pydantic import Field
@@ -5,18 +7,30 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Application configuration loaded from environment variables."""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
+        case_sensitive=False,
         extra="ignore",
     )
 
     app_name: str = "SchoolAssist AI"
     app_env: str = "development"
     log_level: str = "INFO"
-    api_v1_prefix: str = Field(default="/api/v1")
+    api_v1_prefix: str = "/api/v1"
+
+    embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    chunk_size: int = Field(default=1000, gt=0)
+    chunk_overlap: int = Field(default=150, ge=0)
+    chroma_persist_directory: str = "backend/data/vectorstore"
 
 
 @lru_cache
 def get_settings() -> Settings:
+    """Return cached application settings."""
     return Settings()
+
+
+settings = get_settings()
