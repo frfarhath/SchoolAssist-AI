@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     rag_agent_max_retries: int = Field(default=2, ge=0, le=3)
     rag_agent_minimum_confidence: float = Field(default=0.60, ge=0.0, le=1.0)
 
+    hitl_checkpoint_path: str = "backend/data/checkpoints/hitl.sqlite"
+    hitl_max_clarifications: int = Field(default=2, ge=0, le=5)
+    hitl_admin_token: SecretStr | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

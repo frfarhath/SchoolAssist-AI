@@ -278,3 +278,36 @@ search query, retrieval attempt count, evidence confidence and workflow trace.
 This phase does not yet implement durable human approval, authentication,
 authorization, advanced guardrails, evaluation dashboards or observability.
 Those remain in subsequent phases.
+
+## Phase 7: Durable Human-in-the-Loop
+
+Phase 7 adds a separate checkpointed workflow for human clarification and
+administrator review. The original baseline and Phase 6 agentic endpoints
+remain available.
+
+### Endpoints
+
+- `POST /api/v1/agentic/runs` — start a durable run.
+- `GET /api/v1/agentic/runs/{run_id}` — inspect run status and pending action.
+- `POST /api/v1/agentic/runs/{run_id}/clarification` — resume a student clarification.
+- `POST /api/v1/agentic/runs/{run_id}/review` — submit an administrator review.
+
+### Configuration
+
+```env
+HITL_CHECKPOINT_PATH=backend/data/checkpoints/hitl.sqlite
+HITL_MAX_CLARIFICATIONS=2
+HITL_ADMIN_TOKEN=replace_with_a_long_random_secret
+```
+
+Keep the administrator token in `.env`, never commit it, and configure it
+before enabling administrator review. The review endpoint fails closed if
+the token is absent or incorrect.
+
+LangGraph checkpoints preserve interrupted workflow state in SQLite. A
+review decision records an acknowledgement, rejection or escalation; it
+does not convert insufficient or conflicting evidence into a verified answer.
+
+The administrator token is a basic shared-secret gate, not full identity
+management or role-based access control. Those require the authentication
+and database work planned for later phases.
