@@ -27,6 +27,13 @@ class QueryAnalysisResult(PromptOutputSchema):
     clarification_reason: str | None = None
 
 
+class QueryRewriteResult(PromptOutputSchema):
+    """A rewritten semantic search query."""
+
+    rewritten_query: str = Field(min_length=3, max_length=1000)
+    rationale: str = Field(min_length=1, max_length=500)
+
+
 class EvidenceEvaluationResult(PromptOutputSchema):
     """Structured output for retrieved evidence evaluation."""
 

@@ -1,4 +1,4 @@
-﻿# SchoolAssist AI
+# SchoolAssist AI
 
 An Agentic RAG school policy and student support assistant.
 
@@ -169,7 +169,7 @@ uv run mypy backend/app
 uv run pytest -q
 ```
 
-## Phase 5: Baseline RAG with OpenAI
+## Phase 5: Baseline RAG with Groq
 
 Phase 5 connects semantic retrieval to grounded answer generation.
 
@@ -226,3 +226,55 @@ uv run ruff format --check .
 uv run mypy backend/app
 uv run pytest -q
 ```
+
+## Phase 6: Agentic RAG with LangGraph
+
+Phase 6 adds a stateful LangGraph workflow while preserving the original
+single-pass baseline endpoint.
+
+### Agentic workflow
+
+1. Analyze the student's question and identify its intent.
+2. Retrieve relevant school-document chunks from ChromaDB.
+3. Evaluate evidence relevance, completeness, confidence and conflicts.
+4. Rewrite weak search queries when evidence is insufficient.
+5. Retry retrieval within the configured maximum.
+6. Generate an answer only when evidence passes the confidence threshold.
+7. Validate the final answer and its citations against retrieved evidence.
+8. Return a safe insufficient-evidence response when the workflow cannot
+   establish a reliable answer.
+
+### LangGraph nodes
+
+- `analyze_query`
+- `retrieve_documents`
+- `evaluate_evidence`
+- `rewrite_query`
+- `generate_answer`
+- `validate_answer`
+- `finalize_insufficient`
+
+### Configuration
+
+```env
+RAG_AGENT_MAX_RETRIES=2
+RAG_AGENT_MINIMUM_CONFIDENCE=0.60
+```
+
+Retries are bounded to prevent unending retrieval loops. Conflicting evidence
+and clarification requirements are surfaced as escalation signals. Actual
+human approval and durable pauses are implemented in Phase 7.
+
+### API endpoints
+
+- Baseline: `POST /api/v1/ask`
+- Agentic: `POST /api/v1/agentic/ask`
+
+The agentic response includes the answer, verified citations, intent,
+search query, retrieval attempt count, evidence confidence and workflow trace.
+
+### Phase 6 boundaries
+
+This phase does not yet implement durable human approval, authentication,
+authorization, advanced guardrails, evaluation dashboards or observability.
+Those remain in subsequent phases.

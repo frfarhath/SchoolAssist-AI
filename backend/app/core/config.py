@@ -31,6 +31,8 @@ class Settings(BaseSettings):
 
     rag_top_k: int = Field(default=5, ge=1, le=20)
     rag_min_similarity: float = Field(default=0.25, ge=0.0, le=1.0)
+    rag_agent_max_retries: int = Field(default=2, ge=0, le=3)
+    rag_agent_minimum_confidence: float = Field(default=0.60, ge=0.0, le=1.0)
 
 
 @lru_cache

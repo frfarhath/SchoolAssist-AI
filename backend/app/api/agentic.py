@@ -1,0 +1,46 @@
+# backend/app/api/agentic.py
+
+from functools import lru_cache
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, status
+
+from app.agentic.factory import create_agentic_rag_workflow
+from app.agentic.workflow import AgenticRAGWorkflow
+from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
+from app.schemas.agentic import AgenticRAGResponse
+from app.schemas.rag import RAGAskRequest
+
+router = APIRouter(prefix="/agentic/ask", tags=["Agentic RAG"])
+
+
+@lru_cache
+def get_agentic_workflow() -> AgenticRAGWorkflow:
+    """Create and cache the configured agentic workflow."""
+
+    return create_agentic_rag_workflow()
+
+
+@router.post(
+    "",
+    response_model=AgenticRAGResponse,
+    status_code=status.HTTP_200_OK,
+)
+async def ask_agentic_question(
+    request: RAGAskRequest,
+    workflow: Annotated[AgenticRAGWorkflow, Depends(get_agentic_workflow)],
+) -> AgenticRAGResponse:
+    """Answer a student question using the LangGraph workflow."""
+
+    try:
+        return await workflow.ask(request.question)
+    except AnswerGenerationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="The Agentic RAG workflow could not generate a validated response.",
+        ) from exc
+    except RAGConfigurationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="The Agentic RAG service is not configured.",
+        ) from exc

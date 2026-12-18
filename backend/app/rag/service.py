@@ -48,8 +48,6 @@ class RAGService:
 
     @staticmethod
     def _format_evidence(chunks: list[RetrievedChunk]) -> str:
-        """Build a traceable evidence context for the answer prompt."""
-
         sections: list[str] = []
 
         for index, chunk in enumerate(chunks, start=1):
@@ -90,14 +88,12 @@ class RAGService:
             model=self.model_name,
         )
 
-    async def ask(self, question: str) -> RAGAskResponse:
-        """Retrieve evidence, generate an answer and validate citations."""
-
-        if not question.strip():
-            raise ValueError("Question cannot be empty.")
-
-        retrieved = self.vector_store.search(question, top_k=self.top_k)
-        evidence = [chunk for chunk in retrieved if chunk.similarity >= self.minimum_similarity]
+    async def answer_from_evidence(
+        self,
+        question: str,
+        evidence: list[RetrievedChunk],
+    ) -> RAGAskResponse:
+        """Generate an answer from already retrieved and filtered evidence."""
 
         if not evidence:
             return self._insufficient_response(0)
@@ -128,30 +124,20 @@ class RAGService:
         valid_citations = self._citation_map(evidence)
 
         if not result.citations:
-            logger.warning("The generated answer did not contain a verified citation.")
             return self._insufficient_response(len(evidence))
 
         citations: list[RAGCitation] = []
 
         for citation in result.citations:
-            trusted_citation = valid_citations.get(citation.chunk_id)
+            trusted = valid_citations.get(citation.chunk_id)
 
-            if trusted_citation is None:
-                logger.warning("The model returned a citation outside retrieved evidence.")
+            if trusted is None or citation.document_id != trusted.document_id:
                 return self._insufficient_response(len(evidence))
 
-            if citation.document_id != trusted_citation.document_id:
-                logger.warning("The model returned a citation with mismatched document metadata.")
+            if citation.page_number is not None and citation.page_number != trusted.page_number:
                 return self._insufficient_response(len(evidence))
 
-            if (
-                citation.page_number is not None
-                and citation.page_number != trusted_citation.page_number
-            ):
-                logger.warning("The model returned a citation with mismatched page metadata.")
-                return self._insufficient_response(len(evidence))
-
-            citations.append(trusted_citation)
+            citations.append(trusted)
 
         return RAGAskResponse(
             answer=result.answer,
@@ -162,3 +148,14 @@ class RAGService:
             retrieved_count=len(evidence),
             model=self.model_name,
         )
+
+    async def ask(self, question: str) -> RAGAskResponse:
+        """Execute the baseline single-pass RAG pipeline."""
+
+        if not question.strip():
+            raise ValueError("Question cannot be empty.")
+
+        retrieved = self.vector_store.search(question, top_k=self.top_k)
+        evidence = [chunk for chunk in retrieved if chunk.similarity >= self.minimum_similarity]
+
+        return await self.answer_from_evidence(question, evidence)

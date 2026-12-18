@@ -18,6 +18,7 @@ def test_default_registry_contains_all_prompts() -> None:
         "answer_generation",
         "evidence_evaluation",
         "query_analysis",
+        "query_rewrite",
     ]
 
 
