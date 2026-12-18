@@ -2,11 +2,13 @@
 
 import json
 import logging
+from time import perf_counter
 from typing import Literal, TypedDict, TypeVar
 
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ValidationError
 
+from app.observability.events import log_event
 from app.prompts.registry import PromptRegistry
 from app.rag.exceptions import AnswerGenerationError
 from app.rag.llm import AnswerGenerator
@@ -157,16 +159,26 @@ class AgenticRAGWorkflow:
         return "retrieve"
 
     async def retrieve_documents(self, state: AgenticState) -> dict[str, object]:
-        query = state["search_query"]
+        """Retrieve evidence and emit privacy-safe retrieval telemetry."""
 
+        started_at = perf_counter()
         retrieved = self.rag_service.vector_store.search(
-            query,
+            state["search_query"],
             top_k=self.rag_service.top_k,
         )
-
         evidence = [
             chunk for chunk in retrieved if chunk.similarity >= self.rag_service.minimum_similarity
         ]
+
+        log_event(
+            "agentic.retrieval.completed",
+            {
+                "duration_ms": round((perf_counter() - started_at) * 1000, 2),
+                "candidate_count": len(retrieved),
+                "evidence_count": len(evidence),
+                "retry_count": state.get("retry_count", 0),
+            },
+        )
 
         return {
             "retrieved_chunks": evidence,
@@ -337,32 +349,65 @@ class AgenticRAGWorkflow:
         }
 
     async def ask(self, question: str) -> AgenticRAGResponse:
-        """Execute the compiled graph and return its validated result."""
+        """Execute the compiled graph and emit execution telemetry."""
 
-        validate_student_input(question)
+        started_at = perf_counter()
 
-        initial_state: AgenticState = {
-            "question": question,
-            "retry_count": 0,
-            "workflow_steps": [],
-            "retrieved_chunks": [],
-            "missing_information": [],
-            "confidence": 0.0,
-        }
+        try:
+            validate_student_input(question)
 
-        result = await self.graph.ainvoke(initial_state)
+            initial_state: AgenticState = {
+                "question": question,
+                "retry_count": 0,
+                "workflow_steps": [],
+                "retrieved_chunks": [],
+                "missing_information": [],
+                "confidence": 0.0,
+            }
 
-        response = result.get("response")
+            result = await self.graph.ainvoke(initial_state)
+            response = result.get("response")
 
-        if response is None:
-            raise AnswerGenerationError("The Agentic RAG workflow completed without a response.")
+            if response is None:
+                raise AnswerGenerationError(
+                    "The Agentic RAG workflow completed without a response."
+                )
 
-        return AgenticRAGResponse(
-            **response.model_dump(),
-            intent=result.get("intent", "unclear"),
-            search_query=result.get("search_query", ""),
-            retrieval_attempts=result.get("retry_count", 0)
-            + (0 if result.get("requires_clarification", False) else 1),
-            evidence_confidence=result.get("confidence", 0.0),
-            workflow_steps=result.get("workflow_steps", []),
-        )
+            final_response = AgenticRAGResponse(
+                **response.model_dump(),
+                intent=result.get("intent", "unclear"),
+                search_query=result.get("search_query", ""),
+                retrieval_attempts=result.get("retry_count", 0)
+                + (0 if result.get("requires_clarification", False) else 1),
+                evidence_confidence=result.get("confidence", 0.0),
+                workflow_steps=result.get("workflow_steps", []),
+            )
+
+            log_event(
+                "agentic.workflow.completed",
+                {
+                    "duration_ms": round((perf_counter() - started_at) * 1000, 2),
+                    "retry_count": result.get("retry_count", 0),
+                    "retrieval_attempts": final_response.retrieval_attempts,
+                    "evidence_count": len(result.get("retrieved_chunks", [])),
+                    "confidence": result.get("confidence", 0.0),
+                    "outcome": (
+                        "insufficient_evidence"
+                        if final_response.insufficient_evidence
+                        else "completed"
+                    ),
+                },
+            )
+
+            return final_response
+
+        except Exception as exc:
+            log_event(
+                "agentic.workflow.failed",
+                {
+                    "duration_ms": round((perf_counter() - started_at) * 1000, 2),
+                    "outcome": "failed",
+                    "error_type": type(exc).__name__,
+                },
+            )
+            raise

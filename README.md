@@ -384,3 +384,60 @@ uv run mypy backend/app
 uv run pytest -q
 git diff --check
 ```
+
+## Phase 9: Evaluation and Observability
+
+Phase 9 introduces a deterministic evaluation framework and structured
+execution telemetry.
+
+### Evaluation
+
+The evaluation package is located in `backend/app/evaluation/`.
+
+It provides:
+- Validated, versioned JSON evaluation datasets.
+- Dataset validation for unique case IDs and expected chunk IDs.
+- Retrieval metrics: Precision@K, Recall@K, Hit Rate@K and MRR.
+- Answer metrics: citation validity, citation coverage and abstention
+  accuracy.
+- Lexical expected-answer keyword coverage.
+- Per-case and aggregate JSON reports.
+- An asynchronous runner that uses the existing baseline RAG service,
+  vector store and configured similarity threshold.
+
+Evaluation datasets belong under `backend/evaluation/`. Use reviewed
+school-policy questions and actual chunk IDs from the indexed corpus.
+See `backend/evaluation/README.md` for the dataset format, execution
+example, metric definitions and limitations.
+
+The evaluation runner currently evaluates baseline RAG. It does not
+claim to evaluate the LangGraph agentic workflow.
+
+### Observability
+
+The observability package is located in `backend/app/observability/`.
+
+Structured JSON telemetry is emitted for baseline RAG and agentic
+workflow execution. Allowlisted attributes include duration, evidence
+counts, retries, confidence and execution outcomes. Arbitrary student
+questions, answers and retrieved document content are not accepted as
+telemetry attributes.
+
+These logs provide application-level execution visibility. Centralized
+monitoring, distributed tracing and production metrics infrastructure
+remain future deployment concerns.
+
+### Phase 9 validation
+
+```powershell
+uv run ruff format .
+uv run ruff check .
+uv run mypy backend/app
+uv run pytest -q
+git diff --check
+```
+
+Evaluation limitations are documented in
+`backend/evaluation/README.md`. Deterministic metrics and citation-ID
+checks do not independently establish semantic correctness or factual
+faithfulness.

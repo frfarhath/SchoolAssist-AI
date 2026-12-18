@@ -271,3 +271,75 @@ async def test_prompt_injection_is_rejected_before_graph_execution():
 
     assert store.queries == []
     assert generator.calls == 0
+
+
+@pytest.mark.asyncio
+async def test_agentic_ask_emits_execution_and_retrieval_telemetry(caplog):
+    import logging
+
+    workflow, _, _ = build_workflow(
+        [chunk()],
+        [analysis(), evaluation(), answer()],
+    )
+
+    with caplog.at_level(logging.INFO, logger="schoolassist.observability"):
+        result = await workflow.ask("Private student question about leave")
+
+    events = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "schoolassist.observability"
+    ]
+
+    retrieval_event = next(
+        item for item in events if item["event"] == "agentic.retrieval.completed"
+    )
+    workflow_event = next(item for item in events if item["event"] == "agentic.workflow.completed")
+
+    assert result.insufficient_evidence is False
+    assert retrieval_event["attributes"]["candidate_count"] == 1
+    assert retrieval_event["attributes"]["evidence_count"] == 1
+    assert retrieval_event["attributes"]["duration_ms"] >= 0
+    assert workflow_event["attributes"]["retrieval_attempts"] == 1
+    assert workflow_event["attributes"]["retry_count"] == 0
+    assert workflow_event["attributes"]["evidence_count"] == 1
+    assert workflow_event["attributes"]["confidence"] == pytest.approx(0.92)
+    assert workflow_event["attributes"]["outcome"] == "completed"
+    assert workflow_event["attributes"]["duration_ms"] >= 0
+    assert "Private student question" not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_agentic_retry_emits_one_retrieval_event_per_attempt(caplog):
+    import logging
+
+    workflow, _, _ = build_workflow(
+        [chunk()],
+        [
+            analysis(),
+            evaluation(sufficient=False, confidence=0.30),
+            rewrite(),
+            evaluation(sufficient=True, confidence=0.91),
+            answer(),
+        ],
+    )
+
+    with caplog.at_level(logging.INFO, logger="schoolassist.observability"):
+        result = await workflow.ask("How do I request leave?")
+
+    events = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "schoolassist.observability"
+    ]
+
+    retrieval_events = [item for item in events if item["event"] == "agentic.retrieval.completed"]
+    workflow_event = next(item for item in events if item["event"] == "agentic.workflow.completed")
+
+    assert result.retrieval_attempts == 2
+    assert len(retrieval_events) == 2
+    assert retrieval_events[0]["attributes"]["retry_count"] == 0
+    assert retrieval_events[1]["attributes"]["retry_count"] == 1
+    assert workflow_event["attributes"]["retry_count"] == 1
+    assert workflow_event["attributes"]["retrieval_attempts"] == 2
+    assert workflow_event["attributes"]["outcome"] == "completed"

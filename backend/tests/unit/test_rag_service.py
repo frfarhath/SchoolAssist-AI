@@ -253,3 +253,86 @@ async def test_prompt_injection_is_rejected_before_retrieval():
 
     assert store.last_query == ""
     assert generator.user_message == ""
+
+
+@pytest.mark.asyncio
+async def test_rag_ask_emits_completion_telemetry_without_question(caplog):
+    import logging
+
+    output = json.dumps(
+        {
+            "answer": "Submit your leave request to the school office.",
+            "citations": [
+                {
+                    "chunk_id": "chunk-1",
+                    "document_id": "student-handbook",
+                    "page_number": 4,
+                }
+            ],
+            "insufficient_evidence": False,
+            "escalation_required": False,
+            "escalation_reason": None,
+        }
+    )
+    service, _, _ = make_service([make_chunk()], output)
+
+    with caplog.at_level(logging.INFO, logger="schoolassist.observability"):
+        await service.ask("Private student question about leave")
+
+    events = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "schoolassist.observability"
+    ]
+    event = next(item for item in events if item["event"] == "rag.completed")
+
+    assert event["attributes"]["candidate_count"] == 1
+    assert event["attributes"]["retrieved_count"] == 1
+    assert event["attributes"]["evidence_count"] == 1
+    assert event["attributes"]["outcome"] == "completed"
+    assert event["attributes"]["duration_ms"] >= 0
+    assert "Private student question" not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_rag_ask_records_insufficient_evidence_telemetry(caplog):
+    import logging
+
+    service, _, _ = make_service([], "{}")
+
+    with caplog.at_level(logging.INFO, logger="schoolassist.observability"):
+        result = await service.ask("What is the school leave policy?")
+
+    events = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "schoolassist.observability"
+    ]
+    event = next(item for item in events if item["event"] == "rag.completed")
+
+    assert result.insufficient_evidence is True
+    assert event["attributes"]["candidate_count"] == 0
+    assert event["attributes"]["evidence_count"] == 0
+    assert event["attributes"]["outcome"] == "insufficient_evidence"
+
+
+@pytest.mark.asyncio
+async def test_rag_ask_records_failure_without_logging_generated_content(caplog):
+    import logging
+
+    service, _, _ = make_service([make_chunk()], "not-json")
+
+    with caplog.at_level(logging.INFO, logger="schoolassist.observability"):
+        with pytest.raises(AnswerGenerationError):
+            await service.ask("Private student question")
+
+    events = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "schoolassist.observability"
+    ]
+    event = next(item for item in events if item["event"] == "rag.failed")
+
+    assert event["attributes"]["outcome"] == "failed"
+    assert event["attributes"]["error_type"] == "AnswerGenerationError"
+    assert "Private student question" not in caplog.text

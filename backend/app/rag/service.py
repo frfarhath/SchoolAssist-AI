@@ -2,9 +2,11 @@
 
 import json
 import logging
+from time import perf_counter
 
 from pydantic import ValidationError
 
+from app.observability.events import log_event
 from app.prompts.registry import PromptRegistry
 from app.rag.exceptions import AnswerGenerationError
 from app.rag.llm import AnswerGenerator
@@ -116,7 +118,7 @@ class RAGService:
             )
             result = GroundedAnswerResult.model_validate_json(raw_output)
         except (ValidationError, ValueError, json.JSONDecodeError) as exc:
-            logger.warning("Grounded answer validation failed: %s", exc)
+            logger.warning("Grounded answer validation failed (%s).", type(exc).__name__)
             raise AnswerGenerationError(
                 "The generated answer did not match the required response schema."
             ) from exc
@@ -153,11 +155,47 @@ class RAGService:
         )
 
     async def ask(self, question: str) -> RAGAskResponse:
-        """Execute the baseline single-pass RAG pipeline."""
+        """Execute the baseline single-pass RAG pipeline with telemetry."""
 
-        validate_student_input(question)
+        started_at = perf_counter()
+        candidate_count = 0
+        evidence_count = 0
 
-        retrieved = self.vector_store.search(question, top_k=self.top_k)
-        evidence = [chunk for chunk in retrieved if chunk.similarity >= self.minimum_similarity]
+        try:
+            validate_student_input(question)
 
-        return await self.answer_from_evidence(question, evidence)
+            retrieved = self.vector_store.search(question, top_k=self.top_k)
+            candidate_count = len(retrieved)
+
+            evidence = [chunk for chunk in retrieved if chunk.similarity >= self.minimum_similarity]
+            evidence_count = len(evidence)
+
+            response = await self.answer_from_evidence(question, evidence)
+
+            log_event(
+                "rag.completed",
+                {
+                    "duration_ms": round((perf_counter() - started_at) * 1000, 2),
+                    "candidate_count": candidate_count,
+                    "retrieved_count": candidate_count,
+                    "evidence_count": evidence_count,
+                    "outcome": (
+                        "insufficient_evidence" if response.insufficient_evidence else "completed"
+                    ),
+                },
+            )
+
+            return response
+
+        except Exception as exc:
+            log_event(
+                "rag.failed",
+                {
+                    "duration_ms": round((perf_counter() - started_at) * 1000, 2),
+                    "candidate_count": candidate_count,
+                    "evidence_count": evidence_count,
+                    "outcome": "failed",
+                    "error_type": type(exc).__name__,
+                },
+            )
+            raise
