@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     api_rate_limit_requests: int = Field(default=60, ge=1, le=10000)
     api_rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
 
-    database_url: str | None = None
+    frontend_url: str = "http://localhost:5173"\n    cookie_secure: bool = False\n    resend_api_key: SecretStr | None = None\n    resend_from_email: str | None = None\n\n    database_url: str | None = None
     database_pool_size: int = Field(default=5, ge=1, le=50)
     database_max_overflow: int = Field(default=10, ge=0, le=100)
     max_upload_size_bytes: int = Field(default=20971520, ge=1024)
