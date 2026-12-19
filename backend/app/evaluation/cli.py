@@ -180,8 +180,8 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         cases = filter_split(
             load_jsonl(paths.retrieval_dataset, RetrievalBenchmarkCase), args.split
         )
-        from app.vectorstore.factory import create_vector_store
         from app.evaluation.runners.retrieval_runner import run_retrieval_evaluation
+        from app.vectorstore.factory import create_vector_store
 
         report = run_retrieval_evaluation(
             create_vector_store(), cases, document_files, args.split, args.top_k
@@ -192,8 +192,8 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         cases = filter_split(
             load_jsonl(paths.answer_dataset, AnswerBenchmarkCase), args.split
         )
-        from app.rag.factory import create_rag_service
         from app.evaluation.runners.answer_runner import run_answer_evaluation
+        from app.rag.factory import create_rag_service
 
         service = create_rag_service()
         judge = None
