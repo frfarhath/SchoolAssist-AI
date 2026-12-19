@@ -10,7 +10,8 @@ from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.rag.factory import create_rag_service
 from app.rag.service import RAGService
 from app.schemas.rag import RAGAskRequest, RAGAskResponse
-from app.security.prompt_safety import PromptInjectionError\nfrom app.security.session_auth import CurrentUser
+from app.security.prompt_safety import PromptInjectionError
+from app.security.session_auth import CurrentUser
 
 router = APIRouter(prefix="/ask", tags=["RAG"])
 
@@ -31,6 +32,7 @@ async def ask_question(
     request: RAGAskRequest,
     request_scope: Request,
     service: Annotated[RAGService, Depends(get_rag_service)],
+    user: CurrentUser,
 ) -> RAGAskResponse:
     """Answer a student question using indexed official school documents."""
 
@@ -41,6 +43,7 @@ async def ask_question(
             question=request.question,
             answer=response.model_dump(mode="json"),
             mode="rag",
+            user_id=user.id,
         )
         return response
     except PromptInjectionError as exc:
