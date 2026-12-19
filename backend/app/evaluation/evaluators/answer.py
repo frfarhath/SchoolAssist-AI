@@ -18,7 +18,7 @@ def evaluate_answer_case(
     citations = citation_page_metrics(case.supporting_original_pdf_pages, cited_page_ids)
     abstention = abstention_metrics(case.abstention_expected, insufficient_evidence)
     return {
-        "required_fact_lexical_coverage": facts,
+        "required_fact_lexical_coverage": facts if case.required_facts else None,
         **citations,
         **abstention,
         "answer_relevancy_review_required": 1.0,
