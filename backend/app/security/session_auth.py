@@ -26,7 +26,7 @@ def hash_password(password: str) -> str:
     if len(password) < 12 or len(password) > 256:
         raise ValueError("Password must contain between 12 and 256 characters.")
     salt = secrets.token_bytes(16)
-    derived = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**15, r=8, p=1)
+    derived = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=2**15, r=8, p=1, maxmem=64 * 1024 * 1024)
     return "scrypt$32768$8$1$" + salt.hex() + "$" + derived.hex()
 
 
@@ -37,7 +37,7 @@ def verify_password(password: str, encoded: str) -> bool:
             return False
         derived = hashlib.scrypt(
             password.encode("utf-8"), salt=bytes.fromhex(salt_hex),
-            n=int(n), r=int(r), p=int(p), dklen=len(bytes.fromhex(digest_hex)),
+            n=int(n), r=int(r), p=int(p), dklen=len(bytes.fromhex(digest_hex)),\n            maxmem=64 * 1024 * 1024,
         )
         return hmac.compare_digest(derived.hex(), digest_hex)
     except (ValueError, TypeError):
