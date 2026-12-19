@@ -159,7 +159,7 @@ def workflow_trace_metrics(
 
     if not observed_steps:
         return {"trace_validity": 0.0, "observed_transition_count": 0.0}
-    transitions = list(zip(observed_steps, observed_steps[1:]))
+    transitions = list(zip(observed_steps, observed_steps[1:], strict=False))
     valid = sum(transition in allowed_transitions for transition in transitions)
     return {
         "trace_validity": valid / len(transitions) if transitions else 1.0,
