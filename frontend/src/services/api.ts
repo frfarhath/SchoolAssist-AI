@@ -115,6 +115,7 @@ export const api = {
     request<IngestionJob[]>("/documents/" + encodeURIComponent(id) + "/jobs"),
   history: (limit = 100, offset = 0): Promise<HistoryRecord[]> =>
     request<HistoryRecord[]>("/history?limit=" + limit + "&offset=" + offset),
+  humanRuns: (): Promise<HumanRun[]> => request<HumanRun[]>("/agentic/runs"),
   startHumanRun: (question: string): Promise<HumanRun> =>
     request<HumanRun>("/agentic/runs", {
       method: "POST",
