@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import sys
 from datetime import UTC, datetime
@@ -40,11 +41,37 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
     if missing_files:
         raise ValueError(f"Source PDFs missing from source_documents/: {missing_files}")
 
+    manifest_path = paths.root / "documents" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_documents = manifest.get("documents", [])
+    if len(manifest_documents) != len(document_files):
+        raise ValueError("PDF manifest and document register have different document counts.")
+    verified_hashes = 0
+    for entry in manifest_documents:
+        pdf_path = source_directory / entry["source_pdf"]
+        actual_hash = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+        if actual_hash != entry["sha256"]:
+            raise ValueError(f"Source PDF SHA-256 mismatch: {entry['source_pdf']}")
+        if entry["document_id"] not in document_files:
+            raise ValueError(f"Unknown document ID in PDF manifest: {entry['document_id']}")
+        verified_hashes += 1
+
     split_sources = {
         "retrieval": (retrieval, "question_id"),
         "answers": (answers, "question_id"),
         "agentic": (workflow, "scenario_id"),
     }
+    group_splits: dict[str, str] = {}
+    for dataset_name, (records, _) in split_sources.items():
+        for record in records:
+            group = str(getattr(record, "canonical_rule_group"))
+            split_name = str(getattr(record, "split"))
+            previous = group_splits.setdefault(group, split_name)
+            if previous != split_name:
+                raise ValueError(
+                    f"Canonical rule group '{group}' leaks across {previous} and {split_name}."
+                )
+
     split_summary: dict[str, Any] = {}
     for split in ("development", "validation", "test"):
         manifest_path = paths.splits / f"{split}.json"
@@ -77,6 +104,8 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
         },
         "source_documents": len(document_files),
         "source_pdf_files": len(document_files) - len(missing_files),
+        "verified_pdf_sha256": verified_hashes,
+        "canonical_rule_groups": len(group_splits),
         "splits": split_summary,
         "application_scenarios": [case.scenario_id for case in application],
     }
