@@ -107,7 +107,10 @@ async def create_user(payload: UserCreate, request: Request, admin: CurrentUser,
     email = payload.email.lower()
     if await session.scalar(select(User.id).where(func.lower(User.email) == email)):
         raise HTTPException(status_code=409, detail="An account with this email already exists.")
-    full_name = payload.full_name.strip()\n    if len(full_name) < 2:\n        raise HTTPException(status_code=422, detail="Full name must contain at least two non-space characters.")\n    user = User(email=email, full_name=full_name, role=payload.role, is_active=True, invitation_status="pending")
+    full_name = payload.full_name.strip()
+    if len(full_name) < 2:
+        raise HTTPException(status_code=422, detail="Full name must contain at least two non-space characters.")
+    user = User(email=email, full_name=full_name, role=payload.role, is_active=True, invitation_status="pending")
     session.add(user)
     try:
         await session.flush()
