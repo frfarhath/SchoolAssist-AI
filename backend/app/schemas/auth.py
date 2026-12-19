@@ -9,7 +9,7 @@ class LoginRequest(BaseModel):
 
 
 class UserCreate(BaseModel):
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=320, pattern=r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
     full_name: str = Field(min_length=2, max_length=160)
     role: Literal["teacher", "staff"]
     
