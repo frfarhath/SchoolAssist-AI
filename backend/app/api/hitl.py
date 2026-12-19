@@ -1,7 +1,7 @@
 import asyncio
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, HTTPException, Query, Request, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,12 +10,19 @@ from app.agentic.hitl import HumanInTheLoopManager
 from app.core.config import get_settings
 from app.db.models import HumanRunOwner, User
 from app.db.session import get_db_session
-from app.schemas.hitl import HumanClarificationRequest, HumanReviewRequest, HumanRunCreate, HumanRunResponse
+from app.schemas.hitl import (
+    HumanClarificationRequest,
+    HumanReviewRequest,
+    HumanRunCreate,
+    HumanRunResponse,
+)
 from app.security.prompt_safety import PromptInjectionError
 from app.security.session_auth import CurrentUser
 
 router = APIRouter(prefix="/agentic/runs", tags=["Human-in-the-Loop"])
 Session = Annotated[AsyncSession, Depends(get_db_session)]
+
+
 async def get_hitl_manager(request: Request) -> HumanInTheLoopManager:
     lock = getattr(request.app.state, "hitl_manager_lock", None)
     if lock is None:
@@ -38,11 +45,19 @@ async def get_hitl_manager(request: Request) -> HumanInTheLoopManager:
 Manager = Annotated[HumanInTheLoopManager, Depends(get_hitl_manager)]
 
 
-async def _owned_run(run_id: str, user: User, session: AsyncSession, *, administrator_read: bool = False) -> None:
+async def _owned_run(
+    run_id: str,
+    user: User,
+    session: AsyncSession,
+    *,
+    administrator_read: bool = False,
+) -> None:
     owner = await session.get(HumanRunOwner, run_id)
     if owner is None:
         raise HTTPException(status_code=404, detail="Workflow run not found.")
-    if owner.user_id != user.id and not (administrator_read and user.role == "administrator"):
+    if owner.user_id != user.id and not (
+        administrator_read and user.role == "administrator"
+    ):
         raise HTTPException(status_code=404, detail="Workflow run not found.")
 
 
@@ -64,25 +79,40 @@ async def list_runs(
     runs: list[HumanRunResponse] = []
     for owner in owners:
         try:
-            runs.append(HumanRunResponse.model_validate(await manager.get_run(owner.run_id)))
+            runs.append(
+                HumanRunResponse.model_validate(await manager.get_run(owner.run_id))
+            )
         except KeyError:
             continue
     return runs
 
 
 @router.post("", response_model=HumanRunResponse, status_code=status.HTTP_201_CREATED)
-async def create_run(payload: HumanRunCreate, user: CurrentUser, manager: Manager, session: Session) -> HumanRunResponse:
+async def create_run(
+    payload: HumanRunCreate,
+    user: CurrentUser,
+    manager: Manager,
+    session: Session,
+) -> HumanRunResponse:
     try:
         run_id = await manager.start(payload.question)
         session.add(HumanRunOwner(run_id=run_id, user_id=user.id))
         await session.commit()
         return HumanRunResponse.model_validate(await manager.get_run(run_id))
     except PromptInjectionError as exc:
-        raise HTTPException(status_code=400, detail="The question contains instruction-like content that cannot be processed.") from exc
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The question contains instruction-like content that cannot be processed.",
+        ) from exc
 
 
 @router.get("/{run_id}", response_model=HumanRunResponse)
-async def read_run(run_id: str, user: CurrentUser, manager: Manager, session: Session) -> HumanRunResponse:
+async def read_run(
+    run_id: str,
+    user: CurrentUser,
+    manager: Manager,
+    session: Session,
+) -> HumanRunResponse:
     await _owned_run(run_id, user, session, administrator_read=True)
     try:
         return HumanRunResponse.model_validate(await manager.get_run(run_id))
@@ -92,14 +122,25 @@ async def read_run(run_id: str, user: CurrentUser, manager: Manager, session: Se
 
 @router.post("/{run_id}/clarification", response_model=HumanRunResponse)
 async def submit_clarification(
-    run_id: str, payload: HumanClarificationRequest, user: CurrentUser, manager: Manager, session: Session
+    run_id: str,
+    payload: HumanClarificationRequest,
+    user: CurrentUser,
+    manager: Manager,
+    session: Session,
 ) -> HumanRunResponse:
     await _owned_run(run_id, user, session)
     try:
-        result = await manager.resume(run_id, "clarification", {"clarification": payload.clarification})
+        result = await manager.resume(
+            run_id,
+            "clarification",
+            {"clarification": payload.clarification},
+        )
         return HumanRunResponse.model_validate(result)
     except PromptInjectionError as exc:
-        raise HTTPException(status_code=400, detail="The clarification contains instruction-like content that cannot be processed.") from exc
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The clarification contains instruction-like content that cannot be processed.",
+        ) from exc
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="Workflow run not found.") from exc
     except ValueError as exc:
@@ -108,13 +149,21 @@ async def submit_clarification(
 
 @router.post("/{run_id}/review", response_model=HumanRunResponse)
 async def submit_review(
-    run_id: str, payload: HumanReviewRequest, user: CurrentUser, manager: Manager, session: Session
+    run_id: str,
+    payload: HumanReviewRequest,
+    user: CurrentUser,
+    manager: Manager,
+    session: Session,
 ) -> HumanRunResponse:
     if user.role != "administrator":
         raise HTTPException(status_code=403, detail="Administrator access required.")
     await _owned_run(run_id, user, session, administrator_read=True)
     try:
-        result = await manager.resume(run_id, "administrator_review", payload.model_dump(mode="json"))
+        result = await manager.resume(
+            run_id,
+            "administrator_review",
+            payload.model_dump(mode="json"),
+        )
         return HumanRunResponse.model_validate(result)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="Workflow run not found.") from exc
