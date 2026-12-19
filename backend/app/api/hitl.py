@@ -55,9 +55,7 @@ async def _owned_run(
     owner = await session.get(HumanRunOwner, run_id)
     if owner is None:
         raise HTTPException(status_code=404, detail="Workflow run not found.")
-    if owner.user_id != user.id and not (
-        administrator_read and user.role == "administrator"
-    ):
+    if owner.user_id != user.id and not (administrator_read and user.role == "administrator"):
         raise HTTPException(status_code=404, detail="Workflow run not found.")
 
 
@@ -72,16 +70,12 @@ async def list_runs(
     if user.role != "administrator":
         statement = statement.where(HumanRunOwner.user_id == user.id)
     owners = (
-        await session.scalars(
-            statement.order_by(HumanRunOwner.created_at.desc()).limit(limit)
-        )
+        await session.scalars(statement.order_by(HumanRunOwner.created_at.desc()).limit(limit))
     ).all()
     runs: list[HumanRunResponse] = []
     for owner in owners:
         try:
-            runs.append(
-                HumanRunResponse.model_validate(await manager.get_run(owner.run_id))
-            )
+            runs.append(HumanRunResponse.model_validate(await manager.get_run(owner.run_id)))
         except KeyError:
             continue
     return runs

@@ -25,9 +25,7 @@ async def list_history(
         statement = statement.where(QueryHistory.user_id == user.id)
     records = (
         await session.scalars(
-            statement.order_by(QueryHistory.created_at.desc())
-            .limit(limit)
-            .offset(offset)
+            statement.order_by(QueryHistory.created_at.desc()).limit(limit).offset(offset)
         )
     ).all()
     return [QueryHistoryResponse.model_validate(item) for item in records]

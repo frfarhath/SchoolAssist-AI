@@ -13,9 +13,7 @@ logger = logging.getLogger(__name__)
 def _send_resend(to_email: str, full_name: str, role: str, setup_url: str) -> str:
     settings = get_settings()
     if not settings.resend_api_key or not settings.resend_from_email:
-        raise RuntimeError(
-            "Resend is not configured. Set RESEND_API_KEY and RESEND_FROM_EMAIL."
-        )
+        raise RuntimeError("Resend is not configured. Set RESEND_API_KEY and RESEND_FROM_EMAIL.")
     payload = {
         "from": settings.resend_from_email,
         "to": [to_email],
@@ -53,7 +51,5 @@ def _send_resend(to_email: str, full_name: str, role: str, setup_url: str) -> st
         raise RuntimeError("Invitation email could not be sent.") from exc
 
 
-async def send_invitation(
-    to_email: str, full_name: str, role: str, setup_url: str
-) -> str:
+async def send_invitation(to_email: str, full_name: str, role: str, setup_url: str) -> str:
     return await asyncio.to_thread(_send_resend, to_email, full_name, role, setup_url)

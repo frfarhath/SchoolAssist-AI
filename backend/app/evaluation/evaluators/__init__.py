@@ -1,0 +1,1 @@
+"""SchoolAssist AI evaluation package."""

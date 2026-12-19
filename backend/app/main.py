@@ -7,8 +7,8 @@ from urllib.parse import urlsplit
 from fastapi import FastAPI, Request, Response
 from starlette.middleware.base import RequestResponseEndpoint
 
-from app.api.auth import router as auth_router
 from app.api.agentic import router as agentic_router
+from app.api.auth import router as auth_router
 from app.api.documents import router as documents_router
 from app.api.history import router as history_router
 from app.api.hitl import router as hitl_router
@@ -61,6 +61,7 @@ app.add_middleware(
     window_seconds=settings.api_rate_limit_window_seconds,
 )
 
+
 @app.middleware("http")
 async def enforce_request_origin(request: Request, call_next: RequestResponseEndpoint) -> Response:
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
@@ -70,6 +71,7 @@ async def enforce_request_origin(request: Request, call_next: RequestResponseEnd
             supplied = urlsplit(origin)
             if (supplied.scheme, supplied.netloc) != (expected.scheme, expected.netloc):
                 from fastapi.responses import JSONResponse
+
                 return JSONResponse(
                     status_code=403,
                     content={"detail": "Cross-origin request rejected."},

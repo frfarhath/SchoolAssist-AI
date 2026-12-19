@@ -1,0 +1,40 @@
+﻿source_document_id,related_document_id,relationship
+RIS-SH-2026,RIS-ATT-2026,Handbook attendance minimum and summary defer to detailed attendance rules.
+RIS-SH-2026,RIS-LV-2026,Handbook says planned/medical absences must follow Student Leave Policy.
+RIS-SH-2026,RIS-EX-2026,"Formal examination rules, make-up eligibility and appeals are governed by Examination Policy."
+RIS-SH-2026,RIS-IT-2026,Academic honesty and generative AI use are cross-referenced.
+RIS-SH-2026,RIS-DP-2026,Academic honesty/behavior breaches are addressed through discipline policy.
+RIS-SH-2026,RIS-WS-2026,"Clinic, medication and allergy provisions cross-reference welfare policy."
+RIS-SH-2026,RIS-HS-2026,"Fire, lockdown and weather shelter drills follow emergency policy."
+RIS-ATT-2026,RIS-LV-2026,Excused absence categories and formal leave approvals depend on leave policy.
+RIS-ATT-2026,RIS-TR-2026,Official bus breakdown/traffic/weather delay receives Present (Bus Delay) status.
+RIS-ATT-2026,RIS-DP-2026,Tardiness and truancy interventions include disciplinary levels.
+RIS-ATT-2026,RIS-EX-2026,85% attendance affects final examination eligibility.
+RIS-LV-2026,RIS-EX-2026,Medical exemption documentation and exam-week leave connect to make-up exam rules.
+RIS-EX-2026,RIS-AR-2026,Assessment grading and passing thresholds relate to promotion and academic rules.
+RIS-EX-2026,RIS-IT-2026,Unauthorized AI use during examinations and assignment AI tiers require coordinated interpretation.
+RIS-EX-2026,RIS-DP-2026,Exam malpractice is escalated under disciplinary procedures.
+RIS-EX-2026,RIS-WS-2026,Exam accommodations rely on welfare/IEP support context.
+RIS-AR-2026,RIS-ATT-2026,Promotion requires 85% attendance; attendance policy gives detailed threshold.
+RIS-AR-2026,RIS-ADM-2026,Transfer-credit residency requirement references admissions policy.
+RIS-AR-2026,RIS-FP-2026,Academic policy cross-references fee policy; specific relationship beyond general coordination not elaborated.
+RIS-CC-2026,RIS-DP-2026,Conduct violations are classified and sanctioned under disciplinary policy.
+RIS-CC-2026,RIS-IT-2026,"Digital citizenship, phones and network use are detailed in IT policy."
+RIS-CC-2026,RIS-TR-2026,Bus conduct and prohibited substances extend to school transport.
+RIS-CC-2026,RIS-WS-2026,"Bullying, harassment and safeguarding concerns connect to welfare procedures."
+RIS-DP-2026,RIS-IT-2026,VPN/filter bypass is classified as Level 3 in IT policy and sanctions are in discipline matrix.
+RIS-DP-2026,RIS-TR-2026,Bus conduct sanctions may be escalated for Level 3/4 review.
+RIS-WS-2026,RIS-HS-2026,"Medical emergencies, AED/EMS and crisis response connect to safeguarding/welfare."
+RIS-WS-2026,RIS-PCE-2026,Volunteer safeguarding vetting and parent/community volunteering overlap.
+RIS-WS-2026,RIS-TSH-2026,Employee safeguarding training and staff obligations connect to staff handbook.
+RIS-WS-2026,RIS-IT-2026,"Cyberbullying, privacy and incident response overlap with acceptable-use policy."
+RIS-TSH-2026,RIS-EX-2026,Teacher grade turnaround deadlines explicitly refer to exam policy.
+RIS-ADM-2026,RIS-AR-2026,Admission/transfer residency requirements coordinate with academic rules.
+RIS-ADM-2026,RIS-FP-2026,"Application fee, seat deposit and withdrawal refund provisions overlap with finance policy."
+RIS-FP-2026,RIS-TR-2026,Bus fee refund timing is tied to fee policy.
+RIS-IT-2026,RIS-DP-2026,Network filter bypass and unauthorized AI use link to disciplinary tiers.
+RIS-TR-2026,RIS-ATT-2026,Bus delay exceptions affect attendance recording.
+RIS-HS-2026,RIS-TR-2026,Campus emergency procedures and bus fleet/weather delays relate to transport safety.
+RIS-PCE-2026,RIS-WS-2026,Volunteer briefing/background checks cross-reference safeguarding.
+RIS-PCE-2026,RIS-HS-2026,Volunteer/visitor check-in requirements cross-reference visitor access.
+RIS-PCE-2026,RIS-TSH-2026,Parent email response standards are staff communication expectations.

@@ -1,0 +1,182 @@
+{
+  "project": "SchoolAssist AI",
+  "collection": "Royal International School Policy Documents",
+  "manifest_version": "1.0",
+  "generated_at": "2026-12-19T07:06:45.348850+00:00",
+  "extraction_library": "PyMuPDF",
+  "extraction_method": "page.get_text(text, sort=True)",
+  "page_numbering": "Original PDF page numbers, starting at 1",
+  "source_directory": "evaluation/documents/source_documents",
+  "output_directory": "evaluation/documents/extracted_text",
+  "expected_document_count": 15,
+  "successfully_extracted_count": 15,
+  "failed_document_count": 0,
+  "documents": [
+    {
+      "document_id": "RIS-SH-2026",
+      "title": "Student Handbook",
+      "source_pdf": "01_Student_Handbook.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/01_Student_Handbook.txt",
+      "page_count": 10,
+      "extracted_characters": 20915,
+      "empty_text_pages": [],
+      "sha256": "4b7c94d3ddb16d1651e656d2dda3bff4d48b8bce1278ca26f890fd3e1d848414",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-ATT-2026",
+      "title": "Student Attendance Policy",
+      "source_pdf": "02_Student_Attendance_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/02_Student_Attendance_Policy.txt",
+      "page_count": 7,
+      "extracted_characters": 13863,
+      "empty_text_pages": [],
+      "sha256": "d2971da85d5c9697f51c02e406329cca9f9618ef69da30280a7de3dee02ff203",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-LV-2026",
+      "title": "Student Leave Policy",
+      "source_pdf": "03_Student_Leave_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/03_Student_Leave_Policy.txt",
+      "page_count": 6,
+      "extracted_characters": 10754,
+      "empty_text_pages": [],
+      "sha256": "2827c9efc0d01a43c6b7c40194da8982b6dbf79b2e7b4eacd08a82c72599a0b9",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-EX-2026",
+      "title": "Examination and Assessment Policy",
+      "source_pdf": "04_Examination_and_Assessment_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/04_Examination_and_Assessment_Policy.txt",
+      "page_count": 7,
+      "extracted_characters": 13569,
+      "empty_text_pages": [],
+      "sha256": "7ff993b3b18e454998fdd6a8689736e74db472478ec6ee17bc044477bff936b7",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-AR-2026",
+      "title": "Academic Rules and Regulations",
+      "source_pdf": "05_Academic_Rules_and_Regulations.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/05_Academic_Rules_and_Regulations.txt",
+      "page_count": 6,
+      "extracted_characters": 11059,
+      "empty_text_pages": [],
+      "sha256": "3fc551dd478b27a671edc22b32cc1b642077470995f52999c6edaf399b5ed57a",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-CC-2026",
+      "title": "Student Code of Conduct",
+      "source_pdf": "06_Student_Code_of_Conduct.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/06_Student_Code_of_Conduct.txt",
+      "page_count": 6,
+      "extracted_characters": 10232,
+      "empty_text_pages": [],
+      "sha256": "013b6e3d74fcc98f26832654793e421bbcf2ceff3fcc5770fe512460b4c6a8e7",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-DP-2026",
+      "title": "Disciplinary Procedures Policy",
+      "source_pdf": "07_Disciplinary_Procedures_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/07_Disciplinary_Procedures_Policy.txt",
+      "page_count": 5,
+      "extracted_characters": 8928,
+      "empty_text_pages": [],
+      "sha256": "0c43bfee55143d2b2775f9dcc5fe2fb30f340048006e1c174dbcfd265d6d90d4",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-WS-2026",
+      "title": "Student Welfare and Safeguarding Policy",
+      "source_pdf": "08_Student_Welfare_and_Safeguarding_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/08_Student_Welfare_and_Safeguarding_Policy.txt",
+      "page_count": 7,
+      "extracted_characters": 12526,
+      "empty_text_pages": [],
+      "sha256": "234ba3499b55ad5f2c7921499ce48d948398c611a0dff1bcacb38d107dbfe75f",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-TSH-2026",
+      "title": "Teacher and Staff Handbook",
+      "source_pdf": "09_Teacher_and_Staff_Handbook.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/09_Teacher_and_Staff_Handbook.txt",
+      "page_count": 7,
+      "extracted_characters": 13343,
+      "empty_text_pages": [],
+      "sha256": "748a77f1e31cdeb1e78365daa420d8a02cc7902ec71d5be5ee0f3695a8e9c1e8",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-ADM-2026",
+      "title": "Admissions and Enrollment Policy",
+      "source_pdf": "10_Admissions_and_Enrollment_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/10_Admissions_and_Enrollment_Policy.txt",
+      "page_count": 6,
+      "extracted_characters": 10525,
+      "empty_text_pages": [],
+      "sha256": "f68ccbb4169a2dc7dcee579d127184ee0db742cf97b883f3de1f8dd6edca57be",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-FP-2026",
+      "title": "School Fees and Payment Policy",
+      "source_pdf": "11_School_Fees_and_Payment_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/11_School_Fees_and_Payment_Policy.txt",
+      "page_count": 5,
+      "extracted_characters": 8648,
+      "empty_text_pages": [],
+      "sha256": "32d3cda097299d6a0ce563180d4262a910277de9d687e207c576bd0ed6b6d4d7",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-IT-2026",
+      "title": "IT and Acceptable Use Policy",
+      "source_pdf": "12_IT_and_Acceptable_Use_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/12_IT_and_Acceptable_Use_Policy.txt",
+      "page_count": 6,
+      "extracted_characters": 10533,
+      "empty_text_pages": [],
+      "sha256": "6b418e0d001be933f971e1925e78f5dcd9b7663c43388fd48798689ce804f044",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-TR-2026",
+      "title": "School Transport and Bus Safety Policy",
+      "source_pdf": "13_School_Transport_and_Bus_Safety_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/13_School_Transport_and_Bus_Safety_Policy.txt",
+      "page_count": 6,
+      "extracted_characters": 10130,
+      "empty_text_pages": [],
+      "sha256": "6eb33c18f5230757a113f4ce497679b31cb14b9f36f6a1b1eda6940ed03e716d",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-HS-2026",
+      "title": "Health Safety and Emergency Policy",
+      "source_pdf": "14_Health_Safety_and_Emergency_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/14_Health_Safety_and_Emergency_Policy.txt",
+      "page_count": 6,
+      "extracted_characters": 10864,
+      "empty_text_pages": [],
+      "sha256": "907d2f170290c69fce866a7bcf1a7ceaaa13e0fc2d30fe12567c18db138c8dbb",
+      "extraction_status": "success"
+    },
+    {
+      "document_id": "RIS-PCE-2026",
+      "title": "Parent and Community Engagement Policy",
+      "source_pdf": "15_Parent_and_Community_Engagement_Policy.pdf",
+      "extracted_text_file": "evaluation/documents/extracted_text/15_Parent_and_Community_Engagement_Policy.txt",
+      "page_count": 6,
+      "extracted_characters": 10815,
+      "empty_text_pages": [],
+      "sha256": "ed56396149f07b0fc484b9a27f730495c6eae0a940be5278e52bfd1d6594fd70",
+      "extraction_status": "success"
+    }
+  ],
+  "failures": []
+}

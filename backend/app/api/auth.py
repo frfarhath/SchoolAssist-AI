@@ -58,9 +58,7 @@ async def login(
     payload: LoginRequest, request: Request, response: Response, session: Session
 ) -> SessionUser:
     await enforce_same_origin(request)
-    user = await session.scalar(
-        select(User).where(func.lower(User.email) == payload.email.lower())
-    )
+    user = await session.scalar(select(User).where(func.lower(User.email) == payload.email.lower()))
     if (
         user is None
         or not user.is_active
@@ -88,9 +86,7 @@ async def me(user: CurrentUser) -> SessionUser:
 
 
 @router.post("/logout", status_code=204)
-async def logout(
-    request: Request, response: Response, user: CurrentUser, session: Session
-) -> None:
+async def logout(request: Request, response: Response, user: CurrentUser, session: Session) -> None:
     await enforce_same_origin(request)
     token = request.cookies.get(COOKIE_NAME)
     if token:
@@ -270,8 +266,7 @@ async def update_user(
     if user is None:
         raise HTTPException(status_code=404, detail="User not found.")
     if user.id == admin.id and (
-        payload.is_active is False
-        or (payload.role is not None and payload.role != "administrator")
+        payload.is_active is False or (payload.role is not None and payload.role != "administrator")
     ):
         raise HTTPException(
             status_code=409,
@@ -294,7 +289,7 @@ async def update_user(
             .select_from(User)
             .where(User.role == "administrator", User.is_active.is_(True))
         )
-        if active_admins <= 1:
+        if (active_admins or 0) <= 1:
             raise HTTPException(
                 status_code=409,
                 detail="The last active administrator cannot be demoted.",
