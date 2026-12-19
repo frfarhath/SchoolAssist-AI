@@ -40,6 +40,7 @@ async def run_answer_evaluation(
             response.insufficient_evidence,
             cited_pages,
         )
+        judged = None
         if judge is not None:
             judged = await judge.judge(
                 case.user_question,
@@ -84,10 +85,10 @@ async def run_answer_evaluation(
                     "reference_answer": case.reference_answer,
                     "required_facts": case.required_facts,
                     "llm_judge_rationale": (
-                        judged.rationale if judge is not None else None
+                        judged.rationale if judged is not None else None
                     ),
                     "unsupported_claims": (
-                        judged.unsupported_claims if judge is not None else []
+                        judged.unsupported_claims if judged is not None else []
                     ),
                     "review_required": judge is None,
                 },
