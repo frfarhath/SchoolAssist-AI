@@ -82,7 +82,7 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
             expected = [
                 str(getattr(record, id_field))
                 for record in records
-                if getattr(record, "split") == split
+                if record.split == split
             ]
             actual = manifest.get("datasets", {}).get(dataset_name, [])
             if set(expected) != set(actual):
@@ -127,7 +127,7 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
     requested = args.command
 
     if requested in {"retrieval", "all"}:
-        cases = filter_split(load_jsonl(paths.retrieval_dataset, RetrievalBenchmarkCase), args.split)
+        cases = filter_split(\n            load_jsonl(paths.retrieval_dataset, RetrievalBenchmarkCase), args.split\n        )
         from app.vectorstore.factory import create_vector_store
         from app.evaluation.runners.retrieval_runner import run_retrieval_evaluation
 
@@ -137,7 +137,7 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         _write(paths, report, "retrieval", args.split)
 
     if requested in {"answers", "all"}:
-        cases = filter_split(load_jsonl(paths.answer_dataset, AnswerBenchmarkCase), args.split)
+        cases = filter_split(\n            load_jsonl(paths.answer_dataset, AnswerBenchmarkCase), args.split\n        )
         from app.rag.factory import create_rag_service
         from app.evaluation.runners.answer_runner import run_answer_evaluation
 
@@ -153,7 +153,7 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         _write(paths, report, "answers", args.split)
 
     if requested in {"agentic", "all"}:
-        cases = filter_split(load_jsonl(paths.workflow_dataset, WorkflowBenchmarkCase), args.split)
+        cases = filter_split(\n            load_jsonl(paths.workflow_dataset, WorkflowBenchmarkCase), args.split\n        )
         from app.agentic.factory import create_agentic_rag_workflow
         from app.evaluation.runners.agentic_runner import run_agentic_evaluation
 
