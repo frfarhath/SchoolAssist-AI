@@ -17,5 +17,5 @@ def evaluate_application_case(
         "observed_status": float(observed_status) if observed_status is not None else -1.0,
         "expected_status_match": float(passed),
         "security_property": case.security_property,
-        "notes": "" if passed else "Observed response did not match the expected authorization outcome.",
+        "notes": (\n            ""\n            if passed\n            else "Observed response did not match the expected authorization outcome."\n        ),
     }
