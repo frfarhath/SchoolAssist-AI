@@ -112,8 +112,14 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         from app.rag.factory import create_rag_service
         from app.evaluation.runners.answer_runner import run_answer_evaluation
 
+        service = create_rag_service()
+        judge = None
+        if args.llm_judge:
+            from app.evaluation.judges.llm_judge import LLMJudge
+
+            judge = LLMJudge(service.answer_generator)
         report = await run_answer_evaluation(
-            create_rag_service(), cases, document_files, args.split
+            service, cases, document_files, args.split, judge=judge
         )
         _write(paths, report, "answers", args.split)
 
@@ -144,6 +150,11 @@ def main() -> int:
     )
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--observations", type=Path)
+    parser.add_argument(
+        "--llm-judge",
+        action="store_true",
+        help="Use the configured answer model as a rubric judge (additional model calls).",
+    )
     args = parser.parse_args()
     if args.top_k <= 0:
         parser.error("--top-k must be greater than zero")
