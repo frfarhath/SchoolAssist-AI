@@ -4,10 +4,10 @@ from app.evaluation.cli import validate_datasets
 from app.evaluation.config import EvaluationPaths
 from app.evaluation.dataset import (
     AnswerBenchmarkCase,
-    RetrievalBenchmarkCase,
-    WorkflowBenchmarkCase,
     filter_split,
     load_jsonl,
+    RetrievalBenchmarkCase,
+    WorkflowBenchmarkCase,
 )
 from app.evaluation.reporting import build_report, write_report
 
@@ -65,7 +65,7 @@ def test_report_writer_creates_json_and_markdown(tmp_path: Path) -> None:
             {
                 "case_id": "RET-TEST-001",
                 "status": "completed",
-                "metrics": {"recall_at_5": 1.0, "mrr": 0.5},
+                "metrics": {"recall_at_k": 1.0, "mrr": 0.5},
                 "details": {"retrieved_page_ids": ["RIS-SH-2026:p4"]},
             }
         ],
@@ -74,5 +74,5 @@ def test_report_writer_creates_json_and_markdown(tmp_path: Path) -> None:
     json_path, markdown_path = write_report(report, tmp_path / "report")
     assert json_path.is_file()
     assert markdown_path.is_file()
-    assert "recall_at_5" in json_path.read_text(encoding="utf-8")
+    assert "recall_at_k" in json_path.read_text(encoding="utf-8")
     assert "Retrieval Evaluation" in markdown_path.read_text(encoding="utf-8")
