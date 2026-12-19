@@ -45,7 +45,7 @@ def _session_user(user: User) -> SessionUser:
 
 @router.get("/bootstrap-status")
 async def bootstrap_status(session: Session) -> dict[str, bool]:
-    count = await session.scalar(select(func.count()).select_from(User))
+    count = await session.scalar(select(func.count()).select_from(User).where(User.role == "administrator", User.is_active.is_(True)))
     return {"administrator_exists": bool(count)}
 
 
@@ -218,7 +218,7 @@ async def resend_invitation(
     if admin.role != "administrator":
         raise HTTPException(status_code=403, detail="Administrator access required.")
     user = await session.get(User, user_id)
-    if user is None or user.invitation_status == "accepted":
+    if user is None or not user.is_active or user.invitation_status == "accepted":
         raise HTTPException(status_code=404, detail="Pending invitation not found.")
     old_invitations = (
         await session.scalars(
