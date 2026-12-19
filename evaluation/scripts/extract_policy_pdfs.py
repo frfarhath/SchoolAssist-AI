@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pymupdf
 
-
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = ROOT / "evaluation" / "documents" / "source_documents"
 OUTPUT_DIR = ROOT / "evaluation" / "documents" / "extracted_text"
