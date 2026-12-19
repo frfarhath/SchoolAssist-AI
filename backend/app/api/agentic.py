@@ -11,7 +11,7 @@ from app.db.session import record_query
 from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.schemas.agentic import AgenticRAGResponse
 from app.schemas.rag import RAGAskRequest
-from app.security.prompt_safety import PromptInjectionError
+from app.security.prompt_safety import PromptInjectionError\nfrom app.security.session_auth import CurrentUser
 
 router = APIRouter(prefix="/agentic/ask", tags=["Agentic RAG"])
 
