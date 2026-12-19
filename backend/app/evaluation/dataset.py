@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -21,7 +20,7 @@ class EvaluationCase(BaseModel):
     expected_answer_keywords: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def validate_expected_chunk_ids(self) -> "EvaluationCase":
+    def validate_expected_chunk_ids(self) -> EvaluationCase:
         if any(not chunk_id.strip() for chunk_id in self.expected_relevant_chunk_ids):
             raise ValueError("Expected chunk IDs cannot be empty.")
         if len(set(self.expected_relevant_chunk_ids)) != len(self.expected_relevant_chunk_ids):
@@ -39,7 +38,7 @@ class EvaluationDataset(BaseModel):
     cases: list[EvaluationCase] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def validate_case_ids(self) -> "EvaluationDataset":
+    def validate_case_ids(self) -> EvaluationDataset:
         case_ids = [case.case_id for case in self.cases]
         if len(set(case_ids)) != len(case_ids):
             raise ValueError("Evaluation case IDs must be unique.")
@@ -123,10 +122,7 @@ class ApplicationBenchmarkCase(BaseModel):
     notes: str = ""
 
 
-T = TypeVar("T", bound=BaseModel)
-
-
-def load_jsonl(path: str | Path, model: type[T]) -> list[T]:
+def load_jsonl[T: BaseModel](path: str | Path, model: type[T]) -> list[T]:
     """Load a JSON Lines file and report precise file/line validation errors."""
 
     source = Path(path)
@@ -155,7 +151,7 @@ def load_jsonl(path: str | Path, model: type[T]) -> list[T]:
     return records
 
 
-def filter_split(records: list[T], split: str) -> list[T]:
+def filter_split[T: BaseModel](records: list[T], split: str) -> list[T]:
     """Filter a benchmark to one split; 'all' preserves the supplied order."""
 
     if split == "all":
