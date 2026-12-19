@@ -1,7 +1,6 @@
 from datetime import UTC, datetime, timedelta
 import hashlib
 import secrets
-from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import func, select
@@ -18,8 +17,6 @@ from app.security.session_auth import (
 from app.services.email import send_invitation
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
-Session = Annotated[object, Depends(get_db_session)]
-
 
 def _hash(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
@@ -84,7 +81,9 @@ async def setup_password(payload: SetupPasswordRequest, request: Request, respon
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     user.invitation_status = "accepted"
-    invitation.used_at = datetime.now(UTC)
+    outstanding = (await session.scalars(select(Invitation).where(Invitation.user_id == user.id, Invitation.used_at.is_(None)))).all()
+    for item in outstanding:
+        item.used_at = datetime.now(UTC)
     token = issue_session_token()
     session.add(AuthSession(user_id=user.id, token_hash=_hash(token), expires_at=datetime.now(UTC) + timedelta(days=14)))
     await session.commit()
@@ -139,6 +138,9 @@ async def resend_invitation(user_id: str, request: Request, admin: CurrentUser, 
     user = await session.get(User, user_id)
     if user is None or user.invitation_status == "accepted":
         raise HTTPException(status_code=404, detail="Pending invitation not found.")
+    old_invitations = (await session.scalars(select(Invitation).where(Invitation.user_id == user.id, Invitation.used_at.is_(None)))).all()
+    for old_invitation in old_invitations:
+        old_invitation.used_at = datetime.now(UTC)
     raw_token = secrets.token_urlsafe(40)
     session.add(Invitation(user_id=user.id, token_hash=_hash(raw_token), expires_at=datetime.now(UTC) + timedelta(hours=24)))
     user.invitation_status = "pending"
