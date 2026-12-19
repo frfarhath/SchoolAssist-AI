@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.agentic import router as agentic_router
+from app.api.auth import router as auth_router\nfrom app.api.agentic import router as agentic_router
 from app.api.documents import router as documents_router
 from app.api.history import router as history_router
 from app.api.hitl import router as hitl_router
@@ -58,7 +58,7 @@ app.add_middleware(
     window_seconds=settings.api_rate_limit_window_seconds,
 )
 
-app.include_router(rag_router, prefix=settings.api_v1_prefix)
+app.include_router(auth_router, prefix=settings.api_v1_prefix)\napp.include_router(rag_router, prefix=settings.api_v1_prefix)
 app.include_router(agentic_router, prefix=settings.api_v1_prefix)
 app.include_router(hitl_router, prefix=settings.api_v1_prefix)
 app.include_router(documents_router, prefix=settings.api_v1_prefix)
