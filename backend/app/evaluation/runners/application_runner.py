@@ -40,7 +40,11 @@ def run_application_evaluation(
                     "expected_status_codes": case.expected_status_codes,
                     "observed_status": observed,
                 },
-                "notes": metrics["notes"],
+                "notes": (
+                    metrics["notes"]
+                    if observed is not None
+                    else "No observed HTTP status; this scenario was not executed."
+                ),
             }
         )
     return build_report(
