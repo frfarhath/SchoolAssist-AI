@@ -39,11 +39,6 @@ jobs:
       - name: Install locked dependencies
         run: uv sync --frozen --group dev
 
-      - name: Apply safe Ruff fixes and show proposed diff
-        run: |
-          uv run ruff check backend evaluation/scripts --fix || true
-          git diff -- backend evaluation/scripts
-
       - name: Ruff
         run: uv run ruff check backend evaluation/scripts
 
