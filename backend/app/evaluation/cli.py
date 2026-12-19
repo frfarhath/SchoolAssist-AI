@@ -1,0 +1,177 @@
+"""Command-line entry point for SchoolAssist AI benchmark evaluation."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from app.evaluation.config import EvaluationPaths
+from app.evaluation.dataset import (
+    AnswerBenchmarkCase,
+    ApplicationBenchmarkCase,
+    RetrievalBenchmarkCase,
+    WorkflowBenchmarkCase,
+    filter_split,
+    load_jsonl,
+)
+from app.evaluation.evaluators.retrieval import load_document_register
+from app.evaluation.reporting import write_report
+
+
+def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
+    """Validate benchmark records, document references and split manifests."""
+
+    retrieval = load_jsonl(paths.retrieval_dataset, RetrievalBenchmarkCase)
+    answers = load_jsonl(paths.answer_dataset, AnswerBenchmarkCase)
+    workflow = load_jsonl(paths.workflow_dataset, WorkflowBenchmarkCase)
+    application = load_jsonl(paths.application_dataset, ApplicationBenchmarkCase)
+    document_files = load_document_register(paths.document_register)
+
+    source_directory = paths.root / "documents" / "source_documents"
+    missing_files = [
+        filename for filename in document_files.values()
+        if not (source_directory / filename).is_file()
+    ]
+    if missing_files:
+        raise ValueError(f"Source PDFs missing from source_documents/: {missing_files}")
+
+    split_sources = {
+        "retrieval": (retrieval, "question_id"),
+        "answers": (answers, "question_id"),
+        "agentic": (workflow, "scenario_id"),
+    }
+    split_summary: dict[str, Any] = {}
+    for split in ("development", "validation", "test"):
+        manifest_path = paths.splits / f"{split}.json"
+        if not manifest_path.is_file():
+            raise FileNotFoundError(f"Missing split manifest: {manifest_path}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for dataset_name, (records, id_field) in split_sources.items():
+            expected = [
+                str(getattr(record, id_field))
+                for record in records
+                if getattr(record, "split") == split
+            ]
+            actual = manifest.get("datasets", {}).get(dataset_name, [])
+            if set(expected) != set(actual):
+                raise ValueError(
+                    f"{split} split mismatch for {dataset_name}: "
+                    f"expected {len(expected)} IDs, found {len(actual)}."
+                )
+        split_summary[split] = {
+            name: len(manifest["datasets"][name]) for name in split_sources
+        }
+
+    return {
+        "status": "valid",
+        "datasets": {
+            "retrieval": len(retrieval),
+            "answers": len(answers),
+            "agentic": len(workflow),
+            "application": len(application),
+        },
+        "source_documents": len(document_files),
+        "source_pdf_files": len(document_files) - len(missing_files),
+        "splits": split_summary,
+        "application_scenarios": [case.scenario_id for case in application],
+    }
+
+
+def _output_prefix(paths: EvaluationPaths, name: str, split: str) -> Path:
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    return paths.reports / f"{name}_{split}_{stamp}"
+
+
+def _write(paths: EvaluationPaths, report: dict[str, Any], name: str, split: str) -> None:
+    json_path, markdown_path = write_report(report, _output_prefix(paths, name, split))
+    print(f"JSON report: {json_path}")
+    print(f"Markdown report: {markdown_path}")
+
+
+async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
+    document_files = load_document_register(paths.document_register)
+    requested = args.command
+
+    if requested in {"retrieval", "all"}:
+        cases = filter_split(load_jsonl(paths.retrieval_dataset, RetrievalBenchmarkCase), args.split)
+        from app.vectorstore.factory import create_vector_store
+        from app.evaluation.runners.retrieval_runner import run_retrieval_evaluation
+
+        report = run_retrieval_evaluation(
+            create_vector_store(), cases, document_files, args.split, args.top_k
+        )
+        _write(paths, report, "retrieval", args.split)
+
+    if requested in {"answers", "all"}:
+        cases = filter_split(load_jsonl(paths.answer_dataset, AnswerBenchmarkCase), args.split)
+        from app.rag.factory import create_rag_service
+        from app.evaluation.runners.answer_runner import run_answer_evaluation
+
+        report = await run_answer_evaluation(
+            create_rag_service(), cases, document_files, args.split
+        )
+        _write(paths, report, "answers", args.split)
+
+    if requested in {"agentic", "all"}:
+        cases = filter_split(load_jsonl(paths.workflow_dataset, WorkflowBenchmarkCase), args.split)
+        from app.agentic.factory import create_agentic_rag_workflow
+        from app.evaluation.runners.agentic_runner import run_agentic_evaluation
+
+        report = await run_agentic_evaluation(
+            create_agentic_rag_workflow(), cases, args.split
+        )
+        _write(paths, report, "agentic", args.split)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="SchoolAssist AI evaluation runner")
+    parser.add_argument(
+        "command",
+        choices=("validate", "retrieval", "answers", "agentic", "all", "application"),
+        nargs="?",
+        default="validate",
+    )
+    parser.add_argument("--root", type=Path, default=Path("evaluation"))
+    parser.add_argument(
+        "--split",
+        choices=("development", "validation", "test", "all"),
+        default="development",
+    )
+    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--observations", type=Path)
+    args = parser.parse_args()
+    if args.top_k <= 0:
+        parser.error("--top-k must be greater than zero")
+
+    paths = EvaluationPaths(args.root)
+    try:
+        if args.command == "validate":
+            print(json.dumps(validate_datasets(paths), indent=2))
+            return 0
+        if args.command == "application":
+            if args.observations is None:
+                raise ValueError(
+                    "application requires --observations containing a JSON object "
+                    "mapping scenario IDs to observed HTTP status codes."
+                )
+            observations = json.loads(args.observations.read_text(encoding="utf-8"))
+            cases = load_jsonl(paths.application_dataset, ApplicationBenchmarkCase)
+            from app.evaluation.runners.application_runner import run_application_evaluation
+
+            report = run_application_evaluation(cases, observations)
+            _write(paths, report, "application", "all")
+            return 0
+        asyncio.run(_run_async(args, paths))
+        return 0
+    except Exception as exc:
+        print(f"Evaluation failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
