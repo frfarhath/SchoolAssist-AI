@@ -18,14 +18,19 @@ def run_application_evaluation(
     for case in cases:
         observed = observations.get(case.scenario_id)
         metrics = evaluate_application_case(case, observed)
+        numeric_metrics = (
+            {
+                key: value for key, value in metrics.items()
+                if isinstance(value, (int, float)) and not isinstance(value, bool)
+            }
+            if observed is not None
+            else {}
+        )
         results.append(
             {
                 "case_id": case.scenario_id,
                 "status": "completed" if observed is not None else "not_executed",
-                "metrics": {
-                    key: value for key, value in metrics.items()
-                    if isinstance(value, (int, float)) and not isinstance(value, bool)
-                },
+                "metrics": numeric_metrics,
                 "details": {
                     "description": case.description,
                     "method": case.method,
