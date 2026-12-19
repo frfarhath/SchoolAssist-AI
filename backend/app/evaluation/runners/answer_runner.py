@@ -1,5 +1,6 @@
 """Execution runner for the answer-quality benchmark."""
 
+from pathlib import Path
 from typing import Any
 
 from app.evaluation.dataset import AnswerBenchmarkCase
@@ -16,7 +17,7 @@ async def run_answer_evaluation(
 ) -> dict[str, Any]:
     """Run retrieval plus grounded generation and score facts, citations and abstention."""
 
-    filename_to_id = {name.casefold(): doc_id for doc_id, name in document_files.items()}
+    filename_to_id = {Path(name).name.casefold(): doc_id for doc_id, name in document_files.items()}
     results: list[dict[str, Any]] = []
     for case in cases:
         candidates = rag_service.vector_store.search(
@@ -30,7 +31,7 @@ async def run_answer_evaluation(
         response = await rag_service.answer_from_evidence(case.user_question, evidence)
         cited_pages: list[str] = []
         for citation in response.citations:
-            doc_id = filename_to_id.get((citation.source_file or "").casefold())
+            doc_id = filename_to_id.get(Path(citation.source_file or "").name.casefold())
             if doc_id and citation.page_number is not None:
                 cited_pages.append(f"{doc_id}:p{citation.page_number}")
         metrics = evaluate_answer_case(
