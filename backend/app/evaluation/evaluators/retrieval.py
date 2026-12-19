@@ -32,7 +32,7 @@ def evaluate_retrieval_case(
 ) -> dict[str, Any]:
     """Score unique source pages and text overlap, never unstable chunk IDs."""
 
-    filename_to_id = {Path(filename).name.casefold(): doc_id for doc_id, filename in document_files.items()}
+    filename_to_id = {\n        Path(filename).name.casefold(): doc_id\n        for doc_id, filename in document_files.items()\n    }
     page_text: dict[str, list[str]] = {}
     ranked_pages: list[str] = []
     for chunk in chunks:
@@ -63,10 +63,10 @@ def evaluate_retrieval_case(
         "evidence_coverage": evidence_coverage,
         "abstention_expected": float(case.abstention_expected),
         "retrieved_page_ids": ranked_pages[:k],
-        "retrieved_document_ids": list(dict.fromkeys(page.split(":p", 1)[0] for page in ranked_pages)),
+        "retrieved_document_ids": list(\n            dict.fromkeys(page.split(":p", 1)[0] for page in ranked_pages)\n        ),
         "passage_overlap": passage_scores,
         "notes": (
-            "No gold page is defined; retrieval metrics are excluded and abstention is assessed separately."
+            (\n                "No gold page is defined; retrieval metrics are excluded and abstention "\n                "is assessed separately."\n            )
             if not expected_pages
             else ""
         ),
