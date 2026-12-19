@@ -11,7 +11,8 @@ from app.db.session import record_query
 from app.rag.exceptions import AnswerGenerationError, RAGConfigurationError
 from app.schemas.agentic import AgenticRAGResponse
 from app.schemas.rag import RAGAskRequest
-from app.security.prompt_safety import PromptInjectionError\nfrom app.security.session_auth import CurrentUser
+from app.security.prompt_safety import PromptInjectionError
+from app.security.session_auth import CurrentUser
 
 router = APIRouter(prefix="/agentic/ask", tags=["Agentic RAG"])
 
@@ -32,6 +33,7 @@ async def ask_agentic_question(
     request: RAGAskRequest,
     request_scope: Request,
     workflow: Annotated[AgenticRAGWorkflow, Depends(get_agentic_workflow)],
+    user: CurrentUser,
 ) -> AgenticRAGResponse:
     """Answer a student question using the LangGraph workflow."""
 
@@ -42,6 +44,7 @@ async def ask_agentic_question(
             question=request.question,
             answer=response.model_dump(mode="json"),
             mode="agentic",
+            user_id=user.id,
         )
         return response
     except PromptInjectionError as exc:
