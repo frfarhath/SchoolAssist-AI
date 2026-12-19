@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     api_rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
 
     frontend_url: str = "http://localhost:5173"
-    cookie_secure: bool = False
+    cookie_secure: bool = True
     resend_api_key: SecretStr | None = None
     resend_from_email: str | None = None
 
