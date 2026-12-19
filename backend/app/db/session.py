@@ -69,6 +69,7 @@ async def record_query(
     question: str,
     answer: dict[str, Any],
     mode: str,
+    user_id: str | None = None,
 ) -> None:
     """Persist history without making successful RAG answers depend on the DB."""
 
@@ -84,6 +85,7 @@ async def record_query(
                     question=question,
                     answer=answer,
                     mode=mode,
+                    user_id=user_id,
                 )
             )
             await session.commit()

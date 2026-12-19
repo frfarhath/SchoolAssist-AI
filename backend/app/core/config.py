@@ -36,12 +36,14 @@ class Settings(BaseSettings):
 
     hitl_checkpoint_path: str = "backend/data/checkpoints/hitl.sqlite"
     hitl_max_clarifications: int = Field(default=2, ge=0, le=5)
-    hitl_access_token: SecretStr | None = None
-    hitl_admin_token: SecretStr | None = None
-    api_admin_token: SecretStr | None = None
 
     api_rate_limit_requests: int = Field(default=60, ge=1, le=10000)
     api_rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
+
+    frontend_url: str = "http://localhost:5173"
+    cookie_secure: bool = True
+    resend_api_key: SecretStr | None = None
+    resend_from_email: str | None = None
 
     database_url: str | None = None
     database_pool_size: int = Field(default=5, ge=1, le=50)

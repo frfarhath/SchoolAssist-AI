@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "split": "validation",
+  "datasets": {
+    "retrieval": [
+      "RET-011",
+      "RET-013",
+      "RET-014",
+      "RET-015",
+      "RET-017",
+      "RET-029"
+    ],
+    "answers": [
+      "ANS-011",
+      "ANS-013",
+      "ANS-014",
+      "ANS-015",
+      "ANS-017",
+      "ANS-029"
+    ],
+    "agentic": [
+      "WF-002",
+      "WF-010",
+      "WF-020",
+      "WF-021",
+      "WF-023"
+    ]
+  }
+}

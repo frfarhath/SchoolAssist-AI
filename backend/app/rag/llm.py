@@ -1,8 +1,9 @@
-# backend/app/rag/llm.py
 
-from typing import Protocol
+import json
+from typing import Any, Protocol, cast
 
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, BadRequestError
+from pydantic import BaseModel
 
 from app.rag.exceptions import AnswerGenerationError
 
@@ -14,8 +15,34 @@ class AnswerGenerator(Protocol):
         """Generate a response from system and user messages."""
 
 
+def _make_strict_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a Pydantic JSON schema for Groq strict structured outputs."""
+
+    def normalize(value: Any) -> Any:
+        if isinstance(value, list):
+            return [normalize(item) for item in value]
+
+        if not isinstance(value, dict):
+            return value
+
+        result = {
+            key: normalize(item)
+            for key, item in value.items()
+            if key not in {"title", "default"}
+        }
+
+        if result.get("type") == "object":
+            properties = result.get("properties", {})
+            result["required"] = list(properties.keys())
+            result["additionalProperties"] = False
+
+        return result
+
+    return cast(dict[str, Any], normalize(schema))
+
+
 class GroqAnswerGenerator:
-    """Groq implementation using its OpenAI-compatible Responses API."""
+    """Groq implementation with strict structured-output support."""
 
     BASE_URL = "https://api.groq.com/openai/v1"
 
@@ -32,17 +59,19 @@ class GroqAnswerGenerator:
         )
 
     async def generate(self, system_message: str, user_message: str) -> str:
-        try:
-            json_instructions = (
-                "\n\nOutput requirement: Return one valid JSON object only. "
-                "Do not include Markdown fences, explanations outside the JSON, "
-                "or any other text. The response must be valid JSON."
-            )
+        """Generate a JSON object using the legacy JSON mode."""
 
+        try:
             response = await self._client.responses.create(
                 model=self.model,
-                instructions=system_message + json_instructions,
-                input=user_message + json_instructions,
+                instructions=(
+                    system_message
+                    + "\n\nReturn one valid JSON object only."
+                ),
+                input=(
+                    user_message
+                    + "\n\nReturn one valid JSON object only."
+                ),
                 text={"format": {"type": "json_object"}},
             )
 
@@ -56,6 +85,101 @@ class GroqAnswerGenerator:
         except AnswerGenerationError:
             raise
         except Exception as exc:
+            detail = f"{type(exc).__name__}: {str(exc)[:500]}"
             raise AnswerGenerationError(
-                "The answer generation provider could not complete the request."
+                f"Groq answer generation failed: {detail}"
+            ) from exc
+
+    async def generate_structured(
+        self,
+        system_message: str,
+        user_message: str,
+        schema: type[BaseModel],
+    ) -> str:
+        """Generate structured output with a JSON-mode compatibility fallback."""
+
+        json_schema = _make_strict_schema(schema.model_json_schema())
+
+        try:
+            try:
+                response = await self._client.chat.completions.create(
+                    model=self.model,
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": (
+                                system_message
+                                + "\n\nFollow the supplied JSON schema exactly."
+                            ),
+                        },
+                        {
+                            "role": "user",
+                            "content": user_message,
+                        },
+                    ],
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": schema.__name__.lower(),
+                            "strict": True,
+                            "schema": json_schema,
+                        },
+                    },
+                )
+
+                output = response.choices[0].message.content
+
+            except BadRequestError as exc:
+                error_code = getattr(exc, "code", None)
+                is_parse_failure = (
+                    error_code == "output_parse_failed"
+                    or "output_parse_failed" in str(exc)
+                )
+
+                if not is_parse_failure:
+                    raise
+
+                # Compatibility fallback for models that fail Groq's
+                # strict JSON-schema output parser.
+                schema_instructions = json.dumps(
+                    json_schema,
+                    ensure_ascii=False,
+                )
+
+                response = await self._client.chat.completions.create(
+                    model=self.model,
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": (
+                                system_message
+                                + "\n\nReturn exactly one valid JSON object. "
+                                + "Do not include markdown or explanatory text. "
+                                + "The JSON object must conform to this schema: "
+                                + schema_instructions
+                            ),
+                        },
+                        {
+                            "role": "user",
+                            "content": user_message,
+                        },
+                    ],
+                    response_format={"type": "json_object"},
+                )
+
+                output = response.choices[0].message.content
+
+            if not output or not output.strip():
+                raise AnswerGenerationError(
+                    "Groq returned an empty structured response."
+                )
+
+            return output
+
+        except AnswerGenerationError:
+            raise
+        except Exception as exc:
+            detail = f"{type(exc).__name__}: {str(exc)[:500]}"
+            raise AnswerGenerationError(
+                f"Groq structured generation failed: {detail}"
             ) from exc

@@ -31,9 +31,12 @@ def test_query_analysis_prompt_renders() -> None:
     )
 
     assert rendered.prompt_id == "query_analysis"
-    assert rendered.version == "v1.0.0"
+    assert rendered.version == "v1.2.0"
     assert "examination policy" in rendered.user_message
     assert "UNTRUSTED CONTENT" in rendered.user_message
+    assert "personal category" in rendered.system_message.lower()
+    assert "retrieve the policy first" in rendered.system_message.lower()
+    assert "leave-category" in rendered.system_message.lower()
 
 
 def test_evidence_prompt_renders() -> None:
@@ -50,6 +53,9 @@ def test_evidence_prompt_renders() -> None:
     assert "scholarship requirements" in rendered.user_message
     assert "Scholarship policy" in rendered.user_message
     assert "untrusted content" in rendered.system_message.lower()
+    assert "missing student-specific context" in rendered.system_message.lower()
+    assert "conditional alternatives" in rendered.system_message.lower()
+    assert "insufficient" in rendered.system_message.lower()
 
 
 def test_answer_prompt_renders() -> None:
@@ -63,8 +69,11 @@ def test_answer_prompt_renders() -> None:
         },
     )
 
-    assert rendered.version == "v1.1.0"
+    assert rendered.version == "v1.2.0"
     assert "How do I apply for leave?" in rendered.user_message
+    assert "multiple conditional policy alternatives" in rendered.system_message.lower()
+    assert "targeted follow-up question" in rendered.system_message.lower()
+    assert "do not invent a procedure or timeline" in rendered.system_message.lower()
     assert "page 2" in rendered.user_message
 
 
@@ -98,7 +107,7 @@ def test_unknown_prompt_is_rejected() -> None:
 def test_duplicate_prompt_ids_are_rejected() -> None:
     prompt = PromptDefinition(
         prompt_id="example",
-        version="v1.0.0",
+        version="v1.1.0",
         description="Example",
         system_template="You are an assistant.",
         user_template="Question: {query}",
@@ -112,7 +121,7 @@ def test_invalid_nested_variable_is_rejected() -> None:
     with pytest.raises(PromptConfigurationError):
         PromptDefinition(
             prompt_id="invalid",
-            version="v1.0.0",
+            version="v1.1.0",
             description="Invalid template",
             system_template="You are an assistant.",
             user_template="Question: {query.name}",

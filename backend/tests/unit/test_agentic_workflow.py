@@ -213,6 +213,44 @@ async def test_agentic_workflow_does_not_retry_conflicting_evidence():
 
 
 @pytest.mark.asyncio
+async def test_agentic_workflow_retrieves_conditional_policy_when_category_is_unknown():
+    conditional_analysis = json.dumps(
+        {
+            "intent": "policy_information",
+            "search_query": (
+                "student leave categories notice deadlines medical sick "
+                "extended medical planned religious bereavement family emergency"
+            ),
+            "requires_clarification": False,
+            "clarification_reason": None,
+        }
+    )
+
+    workflow, store, generator = build_workflow(
+        [chunk()],
+        [conditional_analysis, evaluation(sufficient=True), answer()],
+    )
+
+    result = await workflow.ask(
+        "What is the notice deadline for student leave?"
+    )
+
+    assert result.insufficient_evidence is False
+    assert result.retrieval_attempts == 1
+    assert len(store.queries) == 1
+    assert "medical" in store.queries[0]
+    assert "planned religious" in store.queries[0]
+    assert generator.calls == 3
+    assert result.workflow_steps == [
+        "analyze_query",
+        "retrieve_documents",
+        "evaluate_evidence",
+        "generate_answer",
+        "validate_answer",
+    ]
+
+
+@pytest.mark.asyncio
 async def test_agentic_workflow_stops_for_clarification():
     clarification = json.dumps(
         {

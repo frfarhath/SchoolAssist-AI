@@ -1,0 +1,920 @@
+{
+  "audit": "benchmark_source_evidence",
+  "manifest_document_count": 15,
+  "datasets": [
+    "retrieval_golden.jsonl",
+    "answer_golden.jsonl",
+    "workflow_scenarios.jsonl"
+  ],
+  "summary": {
+    "evidence_items": 113,
+    "PASS": 113,
+    "records_without_evidence": 1
+  },
+  "results": [
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-001",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-002",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-003",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-004",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-005",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-006",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-006",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-006",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-007",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-008",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-009",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-010",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-011",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-011",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-012",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-012",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-013",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-013",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-014",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-015",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-015",
+      "document_id": "RIS-DP-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-016",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-017",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-017",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-018",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-019",
+      "document_id": "RIS-CC-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-020",
+      "document_id": "RIS-DP-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-021",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-022",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-022",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 10,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-023",
+      "document_id": "RIS-TSH-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-024",
+      "document_id": "RIS-ADM-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-025",
+      "document_id": "RIS-ADM-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-026",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-027",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-028",
+      "document_id": "RIS-IT-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-029",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "retrieval_golden.jsonl",
+      "record_id": "RET-030",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-001",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-002",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-003",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-004",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-005",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-006",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-006",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-006",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-007",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-008",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-009",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-009",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-010",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-011",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-011",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-012",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-012",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-013",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-013",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-014",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-015",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-015",
+      "document_id": "RIS-DP-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-016",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-017",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-017",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-018",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-019",
+      "document_id": "RIS-CC-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-020",
+      "document_id": "RIS-DP-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-021",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-022",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-022",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 10,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-023",
+      "document_id": "RIS-TSH-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-024",
+      "document_id": "RIS-ADM-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-025",
+      "document_id": "RIS-ADM-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-026",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-027",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-028",
+      "document_id": "RIS-IT-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-029",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-030",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "answer_golden.jsonl",
+      "record_id": "ANS-030",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-001",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-002",
+      "document_id": "RIS-EX-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-002",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-003",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-004",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-005",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-005",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-006",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-006",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-006",
+      "document_id": "RIS-AR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-007",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-008",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-009",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-010",
+      "document_id": "RIS-LV-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-011",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-011",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-012",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-012",
+      "document_id": "RIS-PCE-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-013",
+      "document_id": "RIS-ATT-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-013",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-014",
+      "document_id": "RIS-HS-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-015",
+      "document_id": "RIS-PCE-2026",
+      "original_pdf_page": 6,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-016",
+      "document_id": "RIS-IT-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-016",
+      "document_id": "RIS-DP-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-017",
+      "document_id": "RIS-PCE-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-018",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-019",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-020",
+      "document_id": "RIS-TR-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-021",
+      "document_id": "RIS-PCE-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-021",
+      "document_id": "RIS-WS-2026",
+      "original_pdf_page": 7,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-022",
+      "document_id": "RIS-TSH-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-024",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 3,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-024",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 4,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-024",
+      "document_id": "RIS-FP-2026",
+      "original_pdf_page": 5,
+      "status": "PASS",
+      "reason": ""
+    },
+    {
+      "dataset": "workflow_scenarios.jsonl",
+      "record_id": "WF-025",
+      "document_id": "RIS-SH-2026",
+      "original_pdf_page": 9,
+      "status": "PASS",
+      "reason": ""
+    }
+  ]
+}
