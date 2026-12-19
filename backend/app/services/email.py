@@ -1,5 +1,6 @@
 import asyncio
 import json
+from html import escape
 import logging
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -20,8 +21,8 @@ def _send_resend(to_email: str, full_name: str, role: str, setup_url: str) -> st
         "html": f"""
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#24364b">
           <h2>Welcome to SchoolAssist AI</h2>
-          <p>Hello {full_name},</p>
-          <p>Your school has created a <strong>{role.title()}</strong> account for {to_email}.</p>
+          <p>Hello {escape(full_name)},</p>
+          <p>Your school has created a <strong>{escape(role.title())}</strong> account for {escape(to_email)}.</p>
           <p>Use the secure button below to set your password and activate your account.</p>
           <p><a href="{setup_url}" style="display:inline-block;padding:12px 20px;background:#3975a8;color:white;text-decoration:none;border-radius:6px">Set up your account</a></p>
           <p>This one-time link expires in 24 hours. If you did not expect this invitation, contact your school administrator.</p>
