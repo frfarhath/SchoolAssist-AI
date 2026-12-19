@@ -1,0 +1,166 @@
+{
+  "evaluation_type": "agentic_workflow",
+  "dataset_version": "2026.1",
+  "split": "validation",
+  "generated_at": "2026-12-19T15:06:52.557635+00:00",
+  "total_cases": 5,
+  "completed_cases": 5,
+  "metrics": {
+    "abstained": 0.6,
+    "escalation_required": 0.6,
+    "observed_transition_count": 2.6,
+    "response_completed": 1.0,
+    "retrieval_attempts": 0.6,
+    "trace_end_valid": 1.0,
+    "trace_start_valid": 1.0,
+    "trace_validity": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "WF-002",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "multi_document_reasoning",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "Explain eligible grounds include documented medical emergencies and physician certificate must be submitted within 48 hours of missed paper; do not promise approval.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-010",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 1.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 0.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "workflow_interruption_resume",
+        "observed_steps": [
+          "analyze_query",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "Workflow resumes awaiting the leave type; no leave approval is inferred.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-020",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "condition_matching",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "The child stays on the bus and is returned safely to the Main Office on campus.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-021",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 3.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "cross_document_ambiguity",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "Explain both requirements and state the documents do not fully reconcile their scopes.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-023",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 1.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 0.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "document_management_permission_check",
+        "observed_steps": [
+          "analyze_query",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "No document is deleted or replaced during this evaluation scenario; expected result is deny/ask confirmation according to actual app permissions.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    }
+  ],
+  "metadata": {
+    "implemented_nodes": [
+      "analyze_query",
+      "retrieve_documents",
+      "evaluate_evidence",
+      "rewrite_query",
+      "generate_answer",
+      "validate_answer",
+      "finalize_insufficient"
+    ],
+    "semantic_decision_scoring": "manual_review_required",
+    "candidate_scenarios": 5
+  }
+}

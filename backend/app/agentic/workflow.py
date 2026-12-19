@@ -118,22 +118,46 @@ class AgenticRAGWorkflow:
         variables: dict[str, str],
         schema: type[OutputModel],
     ) -> OutputModel:
-        """Call the configured model and validate its structured output."""
+        """Generate and validate output using the strongest available interface."""
 
         rendered = self.prompts.render(prompt_id, variables)
 
         try:
-            raw = await self.generator.generate(
-                rendered.system_message,
-                rendered.user_message,
+            structured_generator = getattr(
+                self.generator,
+                "generate_structured",
+                None,
             )
-            return schema.model_validate_json(raw)
+
+            if callable(structured_generator):
+                raw = await structured_generator(
+                    rendered.system_message,
+                    rendered.user_message,
+                    schema,
+                )
+            else:
+                raw = await self.generator.generate(
+                    rendered.system_message,
+                    rendered.user_message,
+                )
+
+            if isinstance(raw, schema):
+                return raw
+
+            if isinstance(raw, str):
+                return schema.model_validate_json(raw)
+
+            return schema.model_validate(raw)
+
         except (ValidationError, ValueError, json.JSONDecodeError) as exc:
-            logger.warning("Agentic node output validation failed: %s", exc)
+            logger.warning(
+                "Agentic node output validation failed for %s: %s",
+                prompt_id,
+                exc,
+            )
             raise AnswerGenerationError(
                 f"The {prompt_id} node returned an invalid structured response."
             ) from exc
-
     async def analyze_query(self, state: AgenticState) -> dict[str, object]:
         result = await self._structured_output(
             "query_analysis",
