@@ -1,14 +1,14 @@
 """Add role-based accounts, sessions, invitations and ownership.
 
 Revision ID: d7a1c4e8f920
-Revises: c92e6b41a8f3
+Revises: 93d7a81488fb
 """
 
 from alembic import op
 import sqlalchemy as sa
 
 revision = "d7a1c4e8f920"
-down_revision = "c92e6b41a8f3"
+down_revision = "93d7a81488fb"
 branch_labels = None
 depends_on = None
 
