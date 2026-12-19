@@ -40,6 +40,8 @@ def test_validation_command_checks_split_manifests_and_original_pdfs() -> None:
     }
     assert result["source_documents"] == 15
     assert result["source_pdf_files"] == 15
+    assert result["verified_pdf_sha256"] == 15
+    assert result["verified_extracted_text_files"] == 15
     assert result["splits"]["development"] == {
         "retrieval": 18,
         "answers": 18,
