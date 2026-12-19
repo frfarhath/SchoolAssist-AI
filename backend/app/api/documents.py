@@ -23,7 +23,7 @@ from app.db.models import AuditEvent, Document, IngestionJob
 from app.db.session import get_db_session
 from app.ingestion.pipeline import DocumentIngestionPipeline
 from app.schemas.documents import DocumentResponse, IngestionJobResponse
-from app.security.api_admin import require_api_admin
+from app.security.session_auth import require_roles
 from app.vectorstore.factory import create_vector_store
 
 logger = logging.getLogger(__name__)
@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(
     prefix="/documents",
     tags=["Documents"],
-    dependencies=[Depends(require_api_admin)],
+    dependencies=[Depends(require_roles("administrator"))],
 )
 
 Session = Annotated[AsyncSession, Depends(get_db_session)]
