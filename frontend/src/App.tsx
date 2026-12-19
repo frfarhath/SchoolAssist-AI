@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, FileText, FolderOpen, History, Home, LockKeyhole, Menu, MessageCircle, Plus, RefreshCw, Search, Send, Settings, ShieldCheck, Sparkles, Trash2, UploadCloud, X } from "lucide-react";
-import { api, type AuthTokens, type SessionUser } from "./services/api";
+import { api, type SessionUser } from "./services/api";
 import { AuthPage, UserManagement } from "./AuthPage";
 import type { DocumentRecord, HealthResponse, HistoryRecord, HumanRun, IngestionJob, RAGResponse } from "./types/api";
 
@@ -34,7 +34,6 @@ function answerText(value: Record<string, unknown> | null) {
 function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void }) {
   const [page, setPage] = useState<Page>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [tokens] = useState<AuthTokens>({ apiAdmin: "session", hitlAccess: "session", hitlAdmin: user.role === "administrator" ? "session" : "" });
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthError, setHealthError] = useState("");
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
@@ -71,22 +70,22 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   const refreshDocuments = useCallback(async () => {
     if (user.role !== "administrator") { setDocuments([]); return; }
     setDocumentsBusy(true); setDocumentError("");
-    try { setDocuments(await api.documents(tokens)); }
+    try { setDocuments(await api.documents()); }
     catch (error) { setDocumentError(friendlyError(error)); }
     finally { setDocumentsBusy(false); }
-  }, [tokens, user.role]);
+  }, [user.role]);
   const refreshHistory = useCallback(async () => {
-    if (!tokens.apiAdmin) { setHistory([]); return; }
     setHistoryBusy(true); setHistoryError("");
-    try { setHistory(await api.history(tokens)); }
+    try { setHistory(await api.history()); }
     catch (error) { setHistoryError(friendlyError(error)); }
     finally { setHistoryBusy(false); }
-  }, [tokens]);
+  }, []);
   useEffect(() => { void refreshHealth(); }, [refreshHealth]);
   useEffect(() => {
-    if (tokens.apiAdmin) { if (user.role === "administrator") void refreshDocuments(); void refreshHistory(); }
-    else { setDocuments([]); setHistory([]); }
-  }, [tokens.apiAdmin, user.role, refreshDocuments, refreshHistory]);
+    if (user.role === "administrator") void refreshDocuments();
+    else setDocuments([]);
+    void refreshHistory();
+  }, [user.role, refreshDocuments, refreshHistory]);
 
   const go = (next: Page) => { setPage(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const submitQuestion = async (event: FormEvent) => {
@@ -103,11 +102,11 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     const input = form.elements.namedItem("school-file");
     const file = input instanceof HTMLInputElement ? input.files?.[0] : undefined;
     if (!file) { setUploadMessage("Choose a PDF or Word document first."); return; }
-    if (!tokens.apiAdmin) { setUploadMessage("Administrator access is needed to add school documents."); return; }
+    if (user.role !== "administrator") { setUploadMessage("Administrator access is needed to add school documents."); return; }
     if (!/\.(pdf|docx)$/i.test(file.name)) { setUploadMessage("Please choose a PDF or DOCX file."); return; }
     setUploadBusy(true); setUploadMessage("");
     try {
-      const result = await api.uploadDocument(file, tokens);
+      const result = await api.uploadDocument(file);
       setUploadMessage(result.filename + " was received. Current status: " + statusLabel(result.status) + ".");
       await refreshDocuments(); form.reset();
     } catch (error) { setUploadMessage(friendlyError(error)); }
@@ -115,12 +114,12 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   };
   const removeDocument = async (document: DocumentRecord) => {
     if (!window.confirm("Remove " + document.filename + " from the school knowledge base? This cannot be undone.")) return;
-    try { await api.deleteDocument(document.id, tokens); await refreshDocuments(); }
+    try { await api.deleteDocument(document.id); await refreshDocuments(); }
     catch (error) { setDocumentError(friendlyError(error)); }
   };
   const showJobs = async (id: string) => {
     setJobsFor(id); setJobsBusy(true); setJobs([]);
-    try { setJobs(await api.documentJobs(id, tokens)); }
+    try { setJobs(await api.documentJobs(id)); }
     catch (error) { setDocumentError(friendlyError(error)); }
     finally { setJobsBusy(false); }
   };
@@ -128,28 +127,28 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     event.preventDefault();
     if (runQuestion.trim().length < 3) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { const result = await api.startHumanRun(runQuestion.trim(), tokens); setRun(result); setRunId(result.run_id); setReviewMessage("Your request has been started. Keep the reference to continue later."); }
+    try { const result = await api.startHumanRun(runQuestion.trim()); setRun(result); setRunId(result.run_id); setReviewMessage("Your request has been started. Keep the reference to continue later."); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
   const loadRun = async (event: FormEvent) => {
     event.preventDefault(); if (!runId.trim()) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { setRun(await api.getHumanRun(runId.trim(), tokens)); }
+    try { setRun(await api.getHumanRun(runId.trim())); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
   const sendClarification = async (event: FormEvent) => {
     event.preventDefault(); if (!run || clarification.trim().length < 3) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { setRun(await api.clarifyHumanRun(run.run_id, clarification.trim(), tokens)); setClarification(""); setReviewMessage("Your additional information has been sent."); }
+    try { setRun(await api.clarifyHumanRun(run.run_id, clarification.trim())); setClarification(""); setReviewMessage("Your additional information has been sent."); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
   const sendReview = async (event: FormEvent) => {
     event.preventDefault(); if (!run) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { setRun(await api.reviewHumanRun(run.run_id, decision, reviewNotes, tokens)); setReviewMessage("The review decision has been recorded."); }
+    try { setRun(await api.reviewHumanRun(run.run_id, decision, reviewNotes)); setReviewMessage("The review decision has been recorded."); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
@@ -206,13 +205,13 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
           </>}
         </section>}
         {page === "reviews" && <section className="sa-page sa-narrow"><div className="sa-page-intro"><span className="sa-eyebrow">STAFF SUPPORT</span><h2>Reviews and follow-up</h2><p>Some questions need additional information or a staff decision. Start a request or continue one using its reference.</p></div>
-          {!tokens.hitlAccess && <div className="sa-access-card"><LockKeyhole size={24} /><div><h3>Staff access is needed</h3><p>Ask your school administrator to provide review access details. They can be entered on the Administration page.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div>}
-          {tokens.hitlAccess && <><div className="sa-panel"><h3><Plus size={19} /> Start a new review request</h3><p>Describe the question that needs follow-up.</p><form onSubmit={(event) => { void startRun(event); }}><label htmlFor="review-question">Question or situation</label><textarea id="review-question" value={runQuestion} onChange={(event) => setRunQuestion(event.target.value)} rows={3} minLength={3} maxLength={2000} placeholder="Explain what needs staff attention…" required /><button className="sa-primary" disabled={reviewBusy || runQuestion.trim().length < 3}>Start request <ArrowRight size={17} /></button></form></div>
+          {!user.id && <div className="sa-access-card"><LockKeyhole size={24} /><div><h3>Staff access is needed</h3><p>Ask your school administrator to provide review access details. They can be entered on the Administration page.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div>}
+          {user.id && <><div className="sa-panel"><h3><Plus size={19} /> Start a new review request</h3><p>Describe the question that needs follow-up.</p><form onSubmit={(event) => { void startRun(event); }}><label htmlFor="review-question">Question or situation</label><textarea id="review-question" value={runQuestion} onChange={(event) => setRunQuestion(event.target.value)} rows={3} minLength={3} maxLength={2000} placeholder="Explain what needs staff attention…" required /><button className="sa-primary" disabled={reviewBusy || runQuestion.trim().length < 3}>Start request <ArrowRight size={17} /></button></form></div>
             <div className="sa-panel"><h3>Continue an existing request</h3><p>Enter the reference number you received when the request was started.</p><form className="sa-inline-form" onSubmit={(event) => { void loadRun(event); }}><label className="sa-grow" htmlFor="run-reference">Request reference<input id="run-reference" value={runId} onChange={(event) => setRunId(event.target.value)} placeholder="Paste request reference" required /></label><button className="sa-secondary" disabled={reviewBusy || !runId.trim()}>Find request</button></form></div></>}
           {reviewError && <div className="sa-alert danger" role="alert">{reviewError}</div>}{reviewMessage && <div className="sa-alert success" role="status"><CheckCircle2 size={18} />{reviewMessage}</div>}
           {run && <article className="sa-panel sa-run-card"><div className="sa-run-head"><div><span className="sa-eyebrow">REQUEST DETAILS</span><h3>{statusLabel(run.status)}</h3></div><span className={"sa-status " + run.status}>{statusLabel(run.status)}</span></div><div className="sa-run-reference"><span>Reference</span><strong>{run.run_id}</strong><button className="sa-small-btn" onClick={() => { void navigator.clipboard?.writeText(run.run_id); }}>Copy</button></div><div className="sa-run-question"><small>Original question</small><p>{run.question}</p></div>
             {run.status === "pending_clarification" && <form onSubmit={(event) => { void sendClarification(event); }} className="sa-action-form"><h4>More information is needed</h4><p>Please provide the additional details requested by the review process.</p><label htmlFor="clarification">Your response</label><textarea id="clarification" value={clarification} onChange={(event) => setClarification(event.target.value)} rows={3} minLength={3} maxLength={2000} required /><button className="sa-primary" disabled={reviewBusy || clarification.trim().length < 3}>Send information</button></form>}
-            {run.status === "pending_admin_review" && <div className="sa-action-form"><h4>Waiting for an administrator</h4><p>This request needs a staff decision. An authorised administrator can record it below.</p>{tokens.hitlAdmin ? <form onSubmit={(event) => { void sendReview(event); }}><label htmlFor="review-decision">Decision</label><select id="review-decision" value={decision} onChange={(event) => setDecision(event.target.value as typeof decision)}><option value="acknowledge">Acknowledge</option><option value="reject">Reject</option><option value="escalate">Escalate</option></select><label htmlFor="review-notes">Notes (optional)</label><textarea id="review-notes" rows={3} maxLength={2000} value={reviewNotes} onChange={(event) => setReviewNotes(event.target.value)} /><button className="sa-primary" disabled={reviewBusy}>Submit decision</button></form> : <p>Administrator review access has not been provided for this session.</p>}</div>}
+            {run.status === "pending_admin_review" && <div className="sa-action-form"><h4>Waiting for an administrator</h4><p>This request needs a staff decision. An authorised administrator can record it below.</p>{user.role === "administrator" ? <form onSubmit={(event) => { void sendReview(event); }}><label htmlFor="review-decision">Decision</label><select id="review-decision" value={decision} onChange={(event) => setDecision(event.target.value as typeof decision)}><option value="acknowledge">Acknowledge</option><option value="reject">Reject</option><option value="escalate">Escalate</option></select><label htmlFor="review-notes">Notes (optional)</label><textarea id="review-notes" rows={3} maxLength={2000} value={reviewNotes} onChange={(event) => setReviewNotes(event.target.value)} /><button className="sa-primary" disabled={reviewBusy}>Submit decision</button></form> : <p>Administrator review access has not been provided for this session.</p>}</div>}
             {run.status === "completed" && <div className="sa-alert success"><CheckCircle2 size={18} />This request has been completed.</div>}{run.response && answerText(run.response) && <div className="sa-run-result"><h4>Response</h4><p>{answerText(run.response)}</p></div>}
           </article>}
         </section>}
