@@ -5,6 +5,7 @@ from uuid import uuid4
 from sqlalchemy import (
     JSON,
     Boolean,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Index,
@@ -107,6 +108,10 @@ class User(Base):
     __tablename__ = "users"
     __table_args__ = (
         UniqueConstraint("email", name="uq_users_email"),
+        CheckConstraint(
+            "role IN ('administrator', 'teacher', 'staff')",
+            name="ck_users_role",
+        ),
         Index("ix_users_role_active", "role", "is_active"),
     )
 
