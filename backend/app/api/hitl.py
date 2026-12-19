@@ -1,14 +1,17 @@
 # backend/app/api/hitl.py
 
 import asyncio
-import hmac
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agentic.factory import create_agentic_rag_workflow
 from app.agentic.hitl import HumanInTheLoopManager
 from app.core.config import get_settings
+from app.db.models import HumanRunOwner
+from app.db.session import get_db_session
+from app.security.session_auth import CurrentUser
 from app.schemas.hitl import (
     HumanClarificationRequest,
     HumanReviewRequest,
@@ -20,30 +23,8 @@ from app.security.prompt_safety import PromptInjectionError
 router = APIRouter(prefix="/agentic/runs", tags=["Human-in-the-Loop"])
 
 
-async def require_hitl_access(
-    x_access_token: Annotated[str | None, Header(alias="X-Access-Token")] = None,
-) -> None:
-    """Require the configured shared access token for every HITL operation."""
-
-    configured = get_settings().hitl_access_token
-
-    if configured is None or not configured.get_secret_value():
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="HITL access is not configured.",
-        )
-
-    expected = configured.get_secret_value()
-
-    if x_access_token is None or not hmac.compare_digest(x_access_token, expected):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="HITL authorization failed.",
-        )
-
-
-AccessDependency = Annotated[None, Depends(require_hitl_access)]
-
+AccessDependency = CurrentUser
+SessionDependency = Annotated[AsyncSession, Depends(get_db_session)]
 
 async def get_hitl_manager(request: Request) -> HumanInTheLoopManager:
     """Lazily initialize one checkpointed workflow manager per application."""
@@ -78,9 +59,12 @@ async def create_run(
     request: HumanRunCreate,
     _access: AccessDependency,
     manager: ManagerDependency,
+    session: SessionDependency,
 ) -> HumanRunResponse:
     try:
         run_id = await manager.start(request.question)
+        session.add(HumanRunOwner(run_id=run_id, user_id=_access.id))
+        await session.commit()
         return HumanRunResponse.model_validate(await manager.get_run(run_id))
     except PromptInjectionError as exc:
         raise HTTPException(
@@ -96,6 +80,9 @@ async def read_run(
     manager: ManagerDependency,
 ) -> HumanRunResponse:
     try:
+        owner = await session.get(HumanRunOwner, run_id)
+        if owner is None or (owner.user_id != _access.id and _access.role != "administrator"):
+            raise HTTPException(status_code=404, detail="Workflow run not found.")
         return HumanRunResponse.model_validate(await manager.get_run(run_id))
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="Workflow run not found.") from exc
@@ -109,6 +96,9 @@ async def submit_clarification(
     manager: ManagerDependency,
 ) -> HumanRunResponse:
     try:
+        owner = await session.get(HumanRunOwner, run_id)
+        if owner is None or owner.user_id != _access.id:
+            raise HTTPException(status_code=404, detail="Workflow run not found.")
         result = await manager.resume(
             run_id,
             "clarification",
@@ -132,26 +122,15 @@ async def submit_review(
     request: HumanReviewRequest,
     _access: AccessDependency,
     manager: ManagerDependency,
-    x_admin_token: Annotated[str | None, Header(alias="X-Admin-Token")] = None,
+    session: SessionDependency,
 ) -> HumanRunResponse:
     """Require both HITL access and administrator authorization."""
 
-    configured = get_settings().hitl_admin_token
-
-    if configured is None or not configured.get_secret_value():
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Administrator review is not configured.",
-        )
-
-    if x_admin_token is None or not hmac.compare_digest(
-        x_admin_token,
-        configured.get_secret_value(),
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Administrator authorization failed.",
-        )
+    if _access.role != "administrator":
+        raise HTTPException(status_code=403, detail="Administrator access required.")
+    owner = await session.get(HumanRunOwner, run_id)
+    if owner is None:
+        raise HTTPException(status_code=404, detail="Workflow run not found.")
 
     try:
         result = await manager.resume(
