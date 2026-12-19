@@ -441,3 +441,47 @@ Evaluation limitations are documented in
 `backend/evaluation/README.md`. Deterministic metrics and citation-ID
 checks do not independently establish semantic correctness or factual
 faithfulness.
+
+
+## Role-based accounts and invitations
+
+SchoolAssist uses individual accounts. Public self-registration is disabled.
+
+### Initial administrator
+
+1. Copy `.env.example` to `.env` and configure `DATABASE_URL`.
+2. Start PostgreSQL and apply migrations from the repository root:
+
+```powershell
+uv run alembic upgrade head
+```
+
+3. Create the first administrator. The command prompts for the password twice so it is not placed in PowerShell history:
+
+```powershell
+uv run python backend/app/cli.py create-admin --email admin@your-school.edu --name "School Administrator"
+```
+
+### Invitation email (Resend)
+
+Configure these values in the root `.env` file. Keep the API key private and do not commit it.
+
+```env
+FRONTEND_URL=http://localhost:5173
+COOKIE_SECURE=false
+RESEND_API_KEY=re_your_private_key
+RESEND_FROM_EMAIL=SchoolAssist <accounts@your-verified-domain.example>
+```
+
+Verify the sending domain in Resend before sending real invitations. In production, set `COOKIE_SECURE=true` and use HTTPS. `FRONTEND_URL` must exactly match the browser origin used to access the frontend.
+
+After the first administrator signs in, open **Staff accounts** to create Teacher and Staff accounts, promote or demote roles, deactivate accounts, and resend pending invitations. Invitation links are single-use and expire after 24 hours. Passwords are never emailed.
+
+### Account security model
+
+- Passwords are stored as salted scrypt hashes; session tokens are random, stored only as SHA-256 hashes, and delivered in HttpOnly, SameSite=Strict cookies.
+- Sessions expire after 14 days. Logout and account deactivation revoke active sessions.
+- RAG, agentic RAG, history, documents and human-in-the-loop routes require authenticated sessions. Document management and administrator review require the Administrator role.
+- Query history is scoped to the signed-in user. Human-in-the-loop run references are checked against their recorded owner.
+- The final active Administrator cannot be demoted or deactivated.
+- Resend delivery failure does not delete the account; the administrator can retry the invitation from Staff accounts.
