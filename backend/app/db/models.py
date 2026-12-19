@@ -75,7 +75,7 @@ class IngestionJob(Base):
 
 class QueryHistory(Base):
     __tablename__ = "query_history"
-    __table_args__ = (Index("ix_query_history_created_at", "created_at"),)
+    __table_args__ = (\n        Index("ix_query_history_created_at", "created_at"),\n        Index("ix_query_history_user_created", "user_id", "created_at"),\n    )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     question: Mapped[str] = mapped_column(Text, nullable=False)
