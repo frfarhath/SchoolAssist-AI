@@ -1,5 +1,6 @@
 from app.evaluation.dataset import ApplicationBenchmarkCase
 from app.evaluation.evaluators.application import evaluate_application_case
+from app.evaluation.runners.application_runner import run_application_evaluation
 
 
 def test_application_evaluator_accepts_expected_authorization_status() -> None:
@@ -28,8 +29,6 @@ def test_application_evaluator_flags_unexpected_authorization_status() -> None:
     )
     result = evaluate_application_case(case, 200)
     assert result["status_code_match"] == 0.0
-
-from app.evaluation.runners.application_runner import run_application_evaluation
 
 
 def test_unexecuted_application_cases_are_not_counted_as_failures() -> None:
