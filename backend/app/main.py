@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI
 
@@ -57,6 +58,19 @@ app.add_middleware(
     max_requests=settings.api_rate_limit_requests,
     window_seconds=settings.api_rate_limit_window_seconds,
 )
+
+@app.middleware("http")
+async def enforce_request_origin(request, call_next):
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        origin = request.headers.get("origin")
+        if origin:
+            expected = urlsplit(settings.frontend_url)
+            supplied = urlsplit(origin)
+            if (supplied.scheme, supplied.netloc) != (expected.scheme, expected.netloc):
+                from fastapi.responses import JSONResponse
+                return JSONResponse(status_code=403, content={"detail": "Cross-origin request rejected."})
+    return await call_next(request)
+
 
 app.include_router(auth_router, prefix=settings.api_v1_prefix)\napp.include_router(rag_router, prefix=settings.api_v1_prefix)
 app.include_router(agentic_router, prefix=settings.api_v1_prefix)
