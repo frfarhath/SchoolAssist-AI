@@ -271,7 +271,7 @@ async def update_user(
             .select_from(User)
             .where(User.role == "administrator", User.is_active.is_(True))
         )
-        if active_admins <= 1:
+        if (active_admins or 0) <= 1:
             raise HTTPException(
                 status_code=409,
                 detail="The last active administrator cannot be deactivated.",
