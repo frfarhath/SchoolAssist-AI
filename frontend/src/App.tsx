@@ -135,7 +135,7 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     event.preventDefault();
     if (runQuestion.trim().length < 3) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { const result = await api.startHumanRun(runQuestion.trim()); setRun(result); setRunId(result.run_id); setReviewMessage("Your request has been started. Keep the reference to continue later."); }
+    try { const result = await api.startHumanRun(runQuestion.trim()); setRun(result); setRunId(result.run_id); setReviewMessage("Your request has been started. Keep the reference to continue later."); void refreshHumanRuns(); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
@@ -155,14 +155,14 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   const sendClarification = async (event: FormEvent) => {
     event.preventDefault(); if (!run || clarification.trim().length < 3) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { setRun(await api.clarifyHumanRun(run.run_id, clarification.trim())); setClarification(""); setReviewMessage("Your additional information has been sent."); }
+    try { setRun(await api.clarifyHumanRun(run.run_id, clarification.trim())); setClarification(""); setReviewMessage("Your additional information has been sent."); void refreshHumanRuns(); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
   const sendReview = async (event: FormEvent) => {
     event.preventDefault(); if (!run) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
-    try { setRun(await api.reviewHumanRun(run.run_id, decision, reviewNotes)); setReviewMessage("The review decision has been recorded."); }
+    try { setRun(await api.reviewHumanRun(run.run_id, decision, reviewNotes)); setReviewMessage("The review decision has been recorded."); void refreshHumanRuns(); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
