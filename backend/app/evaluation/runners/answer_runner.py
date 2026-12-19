@@ -12,13 +12,22 @@ async def run_answer_evaluation(
     cases: list[AnswerBenchmarkCase],
     document_files: dict[str, str],
     split: str,
+    judge: Any | None = None,
 ) -> dict[str, Any]:
-    """Run the baseline RAG service and score facts, citations and abstention."""
+    """Run retrieval plus grounded generation and score facts, citations and abstention."""
 
     filename_to_id = {name.casefold(): doc_id for doc_id, name in document_files.items()}
     results: list[dict[str, Any]] = []
     for case in cases:
-        response = await rag_service.ask(case.user_question)
+        candidates = rag_service.vector_store.search(
+            case.user_question,
+            top_k=rag_service.top_k,
+        )
+        evidence = [
+            chunk for chunk in candidates
+            if chunk.similarity >= rag_service.minimum_similarity
+        ]
+        response = await rag_service.answer_from_evidence(case.user_question, evidence)
         cited_pages: list[str] = []
         for citation in response.citations:
             doc_id = filename_to_id.get((citation.source_file or "").casefold())
@@ -30,6 +39,33 @@ async def run_answer_evaluation(
             response.insufficient_evidence,
             cited_pages,
         )
+        if judge is not None:
+            judged = await judge.judge(
+                case.user_question,
+                case.reference_answer,
+                case.required_facts,
+                response.answer,
+                [chunk.content for chunk in evidence],
+            )
+            citation_quality = (
+                metrics["citation_precision"] + metrics["citation_recall"]
+            ) / 2 * 4
+            metrics.update(
+                {
+                    "llm_correctness": float(judged.correctness),
+                    "llm_faithfulness": float(judged.faithfulness),
+                    "llm_relevancy": float(judged.relevancy),
+                    "llm_completeness": float(judged.completeness),
+                    "citation_quality_0_4": citation_quality,
+                    "composite_score_0_4": (
+                        judged.correctness * 0.25
+                        + judged.faithfulness * 0.25
+                        + judged.relevancy * 0.15
+                        + judged.completeness * 0.20
+                        + citation_quality * 0.15
+                    ),
+                }
+            )
         numeric = {
             key: value for key, value in metrics.items()
             if isinstance(value, (int, float)) and not isinstance(value, bool)
@@ -46,11 +82,19 @@ async def run_answer_evaluation(
                     "actual_abstention": response.insufficient_evidence,
                     "reference_answer": case.reference_answer,
                     "required_facts": case.required_facts,
-                    "review_required": True,
+                    "llm_judge_rationale": (
+                        judged.rationale if judge is not None else None
+                    ),
+                    "unsupported_claims": (
+                        judged.unsupported_claims if judge is not None else []
+                    ),
+                    "review_required": judge is None,
                 },
                 "notes": (
-                    "Lexical fact coverage is a screening metric. Human/LLM adjudication "
-                    "is required for semantic correctness and faithfulness."
+                    "LLM rubric scores are model-assisted and require human adjudication."
+                    if judge is not None
+                    else "Lexical fact coverage is a screening metric. Semantic correctness "
+                    "and faithfulness require human or optional LLM adjudication."
                 ),
             }
         )
@@ -60,7 +104,7 @@ async def run_answer_evaluation(
         results,
         {
             "model": rag_service.model_name,
-            "semantic_judging": "not_run",
-            "score_interpretation": "deterministic screening metrics, not a semantic quality claim",
+            "semantic_judging": "llm_judge" if judge is not None else "not_run",
+            "score_interpretation": "screening metrics; LLM scores require human adjudication",
         },
     )
