@@ -55,6 +55,8 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   const [runId, setRunId] = useState("");
   const [runQuestion, setRunQuestion] = useState("");
   const [run, setRun] = useState<HumanRun | null>(null);
+  const [humanRuns, setHumanRuns] = useState<HumanRun[]>([]);
+  const [runsBusy, setRunsBusy] = useState(false);
   const [clarification, setClarification] = useState("");
   const [decision, setDecision] = useState<"acknowledge" | "reject" | "escalate">("acknowledge");
   const [reviewNotes, setReviewNotes] = useState("");
@@ -63,6 +65,12 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   const [reviewMessage, setReviewMessage] = useState("");
   const [historySearch, setHistorySearch] = useState("");
 
+  const refreshHumanRuns = useCallback(async () => {
+    setRunsBusy(true);
+    try { setHumanRuns(await api.humanRuns()); }
+    catch (error) { setReviewError(friendlyError(error)); }
+    finally { setRunsBusy(false); }
+  }, []);
   const refreshHealth = useCallback(async () => {
     try { setHealth(await api.health()); setHealthError(""); }
     catch (error) { setHealth(null); setHealthError(friendlyError(error)); }
@@ -80,7 +88,7 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     catch (error) { setHistoryError(friendlyError(error)); }
     finally { setHistoryBusy(false); }
   }, []);
-  useEffect(() => { void refreshHealth(); }, [refreshHealth]);
+  useEffect(() => { void refreshHealth(); void refreshHumanRuns(); }, [refreshHealth, refreshHumanRuns]);
   useEffect(() => {
     if (user.role === "administrator") void refreshDocuments();
     else setDocuments([]);
@@ -128,6 +136,12 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     if (runQuestion.trim().length < 3) return;
     setReviewBusy(true); setReviewError(""); setReviewMessage("");
     try { const result = await api.startHumanRun(runQuestion.trim()); setRun(result); setRunId(result.run_id); setReviewMessage("Your request has been started. Keep the reference to continue later."); }
+    catch (error) { setReviewError(friendlyError(error)); }
+    finally { setReviewBusy(false); }
+  };
+  const openListedRun = async (id: string) => {
+    setRunId(id); setReviewBusy(true); setReviewError(""); setReviewMessage("");
+    try { setRun(await api.getHumanRun(id)); }
     catch (error) { setReviewError(friendlyError(error)); }
     finally { setReviewBusy(false); }
   };
@@ -205,6 +219,9 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
           </>}
         </section>}
         {page === "reviews" && <section className="sa-page sa-narrow"><div className="sa-page-intro"><span className="sa-eyebrow">STAFF SUPPORT</span><h2>Reviews and follow-up</h2><p>Some questions need additional information or a staff decision. Start a request or continue one using its reference.</p></div>
+          {user.role === "administrator" && <div className="sa-panel sa-review-queue"><div className="sa-section-head"><div><h3>Administrator review queue</h3><p>Requests from staff and teachers that need an administrator decision.</p></div><button className="sa-icon-btn" aria-label="Refresh review queue" onClick={() => void refreshHumanRuns()} disabled={runsBusy}><RefreshCw size={17} /></button></div>
+            {runsBusy ? <div className="sa-loading-inline">Loading review requests…</div> : humanRuns.filter((item) => item.status === "pending_admin_review").length === 0 ? <p>No requests are waiting for administrator review.</p> : humanRuns.filter((item) => item.status === "pending_admin_review").map((item) => <div className="sa-review-queue-row" key={item.run_id}><div><strong>{item.question}</strong><small>{item.run_id}</small></div><button className="sa-secondary" onClick={() => void openListedRun(item.run_id)}>Review request</button></div>)}
+          </div>}
           {!user.id && <div className="sa-access-card"><LockKeyhole size={24} /><div><h3>Staff access is needed</h3><p>Ask your school administrator to provide review access details. They can be entered on the Administration page.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div>}
           {user.id && <><div className="sa-panel"><h3><Plus size={19} /> Start a new review request</h3><p>Describe the question that needs follow-up.</p><form onSubmit={(event) => { void startRun(event); }}><label htmlFor="review-question">Question or situation</label><textarea id="review-question" value={runQuestion} onChange={(event) => setRunQuestion(event.target.value)} rows={3} minLength={3} maxLength={2000} placeholder="Explain what needs staff attention…" required /><button className="sa-primary" disabled={reviewBusy || runQuestion.trim().length < 3}>Start request <ArrowRight size={17} /></button></form></div>
             <div className="sa-panel"><h3>Continue an existing request</h3><p>Enter the reference number you received when the request was started.</p><form className="sa-inline-form" onSubmit={(event) => { void loadRun(event); }}><label className="sa-grow" htmlFor="run-reference">Request reference<input id="run-reference" value={runId} onChange={(event) => setRunId(event.target.value)} placeholder="Paste request reference" required /></label><button className="sa-secondary" disabled={reviewBusy || !runId.trim()}>Find request</button></form></div></>}
