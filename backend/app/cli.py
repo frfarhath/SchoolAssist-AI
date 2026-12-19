@@ -50,7 +50,10 @@ def main() -> None:
     create = sub.add_parser("create-admin")
     create.add_argument("--email", required=True)
     create.add_argument("--name", required=True)
-    create.add_argument("--password", help="Avoid this option where possible; it may be stored in shell history.")
+    create.add_argument(
+        "--password",
+        help="Avoid this option where possible; it may be stored in shell history.",
+    )
     args = parser.parse_args()
     if args.command == "create-admin":
         password = args.password or getpass("New administrator password (12+ characters): ")
