@@ -1,6 +1,12 @@
 """Optional model-assisted rubric judge; deterministic metrics remain the baseline."""
 
+from typing import Protocol
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+
+class TextGenerator(Protocol):
+    async def generate(self, system_message: str, user_message: str) -> str: ...
 
 
 class AnswerJudgeResult(BaseModel):
@@ -17,7 +23,7 @@ class AnswerJudgeResult(BaseModel):
 class LLMJudge:
     """Use an injected async answer generator to score a single answer."""
 
-    def __init__(self, generator: object) -> None:
+    def __init__(self, generator: TextGenerator) -> None:
         self.generator = generator
 
     async def judge(
@@ -47,10 +53,7 @@ class LLMJudge:
             "Return JSON fields: correctness, faithfulness, relevancy, completeness, "
             "rationale, unsupported_claims."
         )
-        generate = getattr(self.generator, "generate", None)
-        if generate is None:
-            raise TypeError("The judge requires an object with an async generate method.")
-        raw = await generate(system, user)
+        raw = await self.generator.generate(system, user)
         try:
             return AnswerJudgeResult.model_validate_json(raw)
         except (ValidationError, ValueError) as exc:
