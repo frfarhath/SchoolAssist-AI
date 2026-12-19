@@ -58,7 +58,7 @@ def test_retrieval_evaluation_uses_original_pdf_page_not_chunk_id() -> None:
         {"RIS-SH-2026": "01_Student_Handbook.pdf"},
     )
 
-    assert result["recall_at_5"] == 1.0
+    assert result["recall_at_k"] == 1.0
     assert result["mrr"] == 1.0
     assert result["evidence_coverage"] == 1.0
     assert result["retrieved_page_ids"] == ["RIS-SH-2026:p4"]
@@ -77,5 +77,5 @@ def test_unanswerable_retrieval_is_not_counted_as_zero_recall() -> None:
     )
     result = evaluate_retrieval_case(case, [], {}, k=5)
     assert result["retrieval_evaluable"] == 0.0
-    assert result["recall_at_5"] == 0.0
+    assert result["recall_at_k"] == 0.0
     assert "not defined" in result["notes"]
