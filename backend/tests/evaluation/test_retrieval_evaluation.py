@@ -78,4 +78,4 @@ def test_unanswerable_retrieval_is_not_counted_as_zero_recall() -> None:
     result = evaluate_retrieval_case(case, [], {}, k=5)
     assert result["retrieval_evaluable"] == 0.0
     assert result["recall_at_k"] == 0.0
-    assert "not defined" in result["notes"]
+    assert "excluded" in result["notes"]
