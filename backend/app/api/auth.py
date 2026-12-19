@@ -45,7 +45,11 @@ def _session_user(user: User) -> SessionUser:
 
 @router.get("/bootstrap-status")
 async def bootstrap_status(session: Session) -> dict[str, bool]:
-    count = await session.scalar(select(func.count()).select_from(User).where(User.role == "administrator", User.is_active.is_(True)))
+    count = await session.scalar(
+        select(func.count())
+        .select_from(User)
+        .where(User.role == "administrator", User.is_active.is_(True))
+    )
     return {"administrator_exists": bool(count)}
 
 
