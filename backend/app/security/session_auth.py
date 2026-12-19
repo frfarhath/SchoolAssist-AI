@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import secrets
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
@@ -37,7 +38,8 @@ def verify_password(password: str, encoded: str) -> bool:
             return False
         derived = hashlib.scrypt(
             password.encode("utf-8"), salt=bytes.fromhex(salt_hex),
-            n=int(n), r=int(r), p=int(p), dklen=len(bytes.fromhex(digest_hex)),\n            maxmem=64 * 1024 * 1024,
+            n=int(n), r=int(r), p=int(p), dklen=len(bytes.fromhex(digest_hex)),
+            maxmem=64 * 1024 * 1024,
         )
         return hmac.compare_digest(derived.hex(), digest_hex)
     except (ValueError, TypeError):
@@ -81,7 +83,7 @@ async def get_current_user(request: Request, session: Session) -> User:
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
-def require_roles(*roles: str):
+def require_roles(*roles: str) -> Callable[..., Awaitable[User]]:
     async def dependency(user: CurrentUser) -> User:
         if user.role not in roles:
             raise HTTPException(status_code=403, detail="You do not have permission to perform this action.")
