@@ -482,6 +482,6 @@ After the first administrator signs in, open **Staff accounts** to create Teache
 - Passwords are stored as salted scrypt hashes; session tokens are random, stored only as SHA-256 hashes, and delivered in HttpOnly, SameSite=Strict cookies.
 - Sessions expire after 14 days. Logout and account deactivation revoke active sessions.
 - RAG, agentic RAG, history, documents and human-in-the-loop routes require authenticated sessions. Document management and administrator review require the Administrator role.
-- Query history is scoped to the signed-in user. Human-in-the-loop run references are checked against their recorded owner.
+- Query history is scoped to the signed-in user, while Administrators can review all recorded questions. Human-in-the-loop run references are checked against their recorded owner; Administrators can review the shared queue.
 - The final active Administrator cannot be demoted or deactivated.
 - Resend delivery failure does not delete the account; the administrator can retry the invitation from Staff accounts.
