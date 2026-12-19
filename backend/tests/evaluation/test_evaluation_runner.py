@@ -11,7 +11,6 @@ from app.evaluation.dataset import (
 )
 from app.evaluation.reporting import build_report, write_report
 
-
 ROOT = Path(__file__).resolve().parents[3]
 
 
