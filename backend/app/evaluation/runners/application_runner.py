@@ -14,6 +14,16 @@ def run_application_evaluation(
 ) -> dict[str, Any]:
     """Score externally captured HTTP statuses; this runner never calls live APIs."""
 
+    known_ids = {case.scenario_id for case in cases}
+    unknown_ids = set(observations) - known_ids
+    if unknown_ids:
+        raise ValueError(f"Unknown application scenario IDs: {sorted(unknown_ids)}")
+    if any(
+        not isinstance(status_code, int) or isinstance(status_code, bool)
+        for status_code in observations.values()
+    ):
+        raise ValueError("Application observations must map scenario IDs to integer HTTP statuses.")
+
     results: list[dict[str, Any]] = []
     for case in cases:
         observed = observations.get(case.scenario_id)
