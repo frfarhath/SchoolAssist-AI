@@ -88,10 +88,10 @@ def page_retrieval_metrics(
     if not expected:
         return {
             "retrieval_evaluable": 0.0,
-            "precision_at_5": 0.0,
-            "recall_at_5": 0.0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
             "mrr": 0.0,
-            "ndcg_at_5": 0.0,
+            "ndcg_at_k": 0.0,
         }
 
     hits = [index + 1 for index, item in enumerate(retrieved) if item in expected]
@@ -101,10 +101,10 @@ def page_retrieval_metrics(
     idcg = sum(1.0 / math.log2(rank + 1) for rank in range(1, ideal_count + 1))
     return {
         "retrieval_evaluable": 1.0,
-        "precision_at_5": hit_count / k,
-        "recall_at_5": hit_count / len(expected),
+        "precision_at_k": hit_count / k,
+        "recall_at_k": hit_count / len(expected),
         "mrr": 1.0 / hits[0] if hits else 0.0,
-        "ndcg_at_5": dcg / idcg if idcg else 0.0,
+        "ndcg_at_k": dcg / idcg if idcg else 0.0,
     }
 
 
