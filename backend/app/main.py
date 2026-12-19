@@ -70,7 +70,10 @@ async def enforce_request_origin(request: Request, call_next: RequestResponseEnd
             supplied = urlsplit(origin)
             if (supplied.scheme, supplied.netloc) != (expected.scheme, expected.netloc):
                 from fastapi.responses import JSONResponse
-                return JSONResponse(status_code=403, content={"detail": "Cross-origin request rejected."})
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "Cross-origin request rejected."},
+                )
     return await call_next(request)
 
 
