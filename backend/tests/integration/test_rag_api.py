@@ -1,4 +1,4 @@
-# backend/tests/integration/test_rag_api.py
+"""Session-authenticated baseline RAG API tests."""
 
 from fastapi.testclient import TestClient
 
@@ -18,26 +18,26 @@ class FakeRAGService:
         )
 
 
-def test_ask_endpoint_returns_rag_response():
+def test_ask_endpoint_returns_rag_response(authenticate):
+    authenticate(role="teacher")
     app.dependency_overrides[get_rag_service] = lambda: FakeRAGService()
-    try:
-        with TestClient(app) as client:
-            response = client.post(
-                "/api/v1/ask",
-                json={"question": "What is the examination policy?"},
-            )
-        assert response.status_code == 200
-        assert response.json()["insufficient_evidence"] is True
-        assert response.json()["model"] == "test-model"
-    finally:
-        app.dependency_overrides.clear()
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/ask",
+            json={"question": "What is the examination policy?"},
+        )
+
+    assert response.status_code == 200
+    assert response.json()["insufficient_evidence"] is True
+    assert response.json()["model"] == "test-model"
 
 
-def test_ask_endpoint_rejects_short_question():
+def test_ask_endpoint_rejects_short_question_after_authentication(authenticate):
+    authenticate(role="teacher")
     app.dependency_overrides[get_rag_service] = lambda: FakeRAGService()
-    try:
-        with TestClient(app) as client:
-            response = client.post("/api/v1/ask", json={"question": "Hi"})
-        assert response.status_code == 422
-    finally:
-        app.dependency_overrides.clear()
+
+    with TestClient(app) as client:
+        response = client.post("/api/v1/ask", json={"question": "Hi"})
+
+    assert response.status_code == 422
