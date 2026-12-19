@@ -47,7 +47,7 @@ def install_manager(manager: FakeHITLManager) -> None:
     app.dependency_overrides[get_hitl_manager] = lambda: manager
 
 
-def test_hitl_endpoint_requires_authenticated_session():
+def test_hitl_endpoint_requires_authenticated_session(fake_db_session):
     with TestClient(app) as client:
         response = client.get("/api/v1/agentic/runs/test-run")
     assert response.status_code == 401
