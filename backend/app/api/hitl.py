@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agentic.factory import create_agentic_rag_workflow
 from app.agentic.hitl import HumanInTheLoopManager
 from app.core.config import get_settings
-from app.db.models import HumanRunOwner
+from app.db.models import HumanRunOwner, User
 from app.db.session import get_db_session
 from app.schemas.hitl import HumanClarificationRequest, HumanReviewRequest, HumanRunCreate, HumanRunResponse
 from app.security.prompt_safety import PromptInjectionError
@@ -15,9 +15,6 @@ from app.security.session_auth import CurrentUser
 
 router = APIRouter(prefix="/agentic/runs", tags=["Human-in-the-Loop"])
 Session = Annotated[AsyncSession, Depends(get_db_session)]
-Manager = Annotated[HumanInTheLoopManager, Depends(lambda: None)]
-
-
 async def get_hitl_manager(request: Request) -> HumanInTheLoopManager:
     lock = getattr(request.app.state, "hitl_manager_lock", None)
     if lock is None:
@@ -40,7 +37,7 @@ async def get_hitl_manager(request: Request) -> HumanInTheLoopManager:
 Manager = Annotated[HumanInTheLoopManager, Depends(get_hitl_manager)]
 
 
-async def _owned_run(run_id: str, user: object, session: AsyncSession, *, administrator_read: bool = False) -> None:
+async def _owned_run(run_id: str, user: User, session: AsyncSession, *, administrator_read: bool = False) -> None:
     owner = await session.get(HumanRunOwner, run_id)
     if owner is None:
         raise HTTPException(status_code=404, detail="Workflow run not found.")
