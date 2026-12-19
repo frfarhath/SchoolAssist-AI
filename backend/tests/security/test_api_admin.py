@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
-def test_documents_api_rejects_anonymous_request():
+def test_documents_api_rejects_anonymous_request(fake_db_session):
     with TestClient(app) as client:
         response = client.get("/api/v1/documents")
     assert response.status_code == 401
@@ -33,7 +33,7 @@ def test_administrator_can_pass_document_authorization(authenticate, fake_db_ses
     assert response.json() == []
 
 
-def test_history_api_rejects_anonymous_request():
+def test_history_api_rejects_anonymous_request(fake_db_session):
     with TestClient(app) as client:
         response = client.get("/api/v1/history")
     assert response.status_code == 401
