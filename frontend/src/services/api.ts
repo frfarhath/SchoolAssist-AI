@@ -24,6 +24,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return response.json() as Promise<T>;
 }
 export const api = {
+  bootstrapStatus: (): Promise<{ administrator_exists: boolean }> => request<{ administrator_exists: boolean }>("/auth/bootstrap-status"),
   me: (): Promise<SessionUser> => request<SessionUser>("/auth/me"),
   login: (email: string, password: string): Promise<SessionUser> => request<SessionUser>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   logout: (): Promise<void> => request<void>("/auth/logout", { method: "POST" }),
