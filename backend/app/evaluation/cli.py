@@ -79,6 +79,32 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
         if not referenced.issubset(document_ids):
             raise ValueError(f"Unknown document ID in workflow case {case.scenario_id}")
 
+    page_references = [
+        page_id
+        for case in retrieval
+        for page_id in case.expected_original_pdf_pages
+    ]
+    page_references.extend(
+        page_id
+        for case in answers
+        for page_id in case.supporting_original_pdf_pages
+    )
+    for page_id in page_references:
+        try:
+            document_id, page_text = page_id.rsplit(":p", 1)
+            page_number = int(page_text)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"Invalid original PDF page reference: {page_id}") from exc
+        if document_id not in page_counts or not 1 <= page_number <= page_counts[document_id]:
+            raise ValueError(f"Page reference is outside its source PDF: {page_id}")
+
+    for case in workflow:
+        for passage in case.relevant_policy_evidence:
+            if passage.original_pdf_page > page_counts[passage.document_id]:
+                raise ValueError(
+                    f"Workflow evidence page is outside its source PDF: {case.scenario_id}"
+                )
+
     split_sources = {
         "retrieval": (retrieval, "question_id"),
         "answers": (answers, "question_id"),
