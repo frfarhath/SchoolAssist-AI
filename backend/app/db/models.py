@@ -84,7 +84,9 @@ class QueryHistory(Base):
     question: Mapped[str] = mapped_column(Text, nullable=False)
     answer: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     mode: Mapped[str] = mapped_column(String(20), default="rag")
-    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    user_id: Mapped[str | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -103,7 +105,10 @@ class AuditEvent(Base):
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = (UniqueConstraint("email", name="uq_users_email"), Index("ix_users_role_active", "role", "is_active"))
+    __table_args__ = (
+        UniqueConstraint("email", name="uq_users_email"),
+        Index("ix_users_role_active", "role", "is_active"),
+    )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     email: Mapped[str] = mapped_column(String(320), nullable=False)
@@ -144,5 +149,7 @@ class HumanRunOwner(Base):
     __tablename__ = "human_run_owners"
 
     run_id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
