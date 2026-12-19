@@ -41,7 +41,7 @@ jobs:
 
       - name: Apply safe Ruff fixes and show proposed diff
         run: |
-          uv run ruff check backend evaluation/scripts --fix
+          uv run ruff check backend evaluation/scripts --fix || true
           git diff -- backend evaluation/scripts
 
       - name: Ruff
