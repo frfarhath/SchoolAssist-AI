@@ -1,15 +1,12 @@
-# backend/tests/integration/test_hitl_api.py
+"""HITL API tests for session authentication, ownership and admin review."""
 
 from typing import Any
 
 from fastapi.testclient import TestClient
-from pydantic import SecretStr
 
-from app.api import hitl as hitl_api
 from app.api.hitl import get_hitl_manager
+from app.db.models import HumanRunOwner
 from app.main import app
-
-ACCESS_HEADERS = {"X-Access-Token": "test-student-access-secret"}
 
 
 class FakeHITLManager:
@@ -32,141 +29,67 @@ class FakeHITLManager:
                 "answer": "Insufficient verified evidence.",
                 "insufficient_evidence": True,
             },
-            "review_decision": decision,
+            "review_decision": decision if expected_type == "administrator_review" else None,
+        }
+
+    async def get_run(self, run_id: str) -> dict[str, Any]:
+        return {
+            "run_id": run_id,
+            "status": "completed",
+            "question": "What is the examination policy?",
+            "pending_action": None,
+            "response": {"insufficient_evidence": True},
+            "review_decision": None,
         }
 
 
-def configure_test_client(
-    monkeypatch: Any,
-    admin_token: str | None,
-    access_token: str | None = "test-student-access-secret",
-) -> tuple[TestClient, FakeHITLManager]:
-    manager = FakeHITLManager()
-
-    async def override_manager() -> FakeHITLManager:
-        return manager
-
-    app.dependency_overrides[get_hitl_manager] = override_manager
-
-    settings = type(
-        "TestSettings",
-        (),
-        {
-            "hitl_access_token": (SecretStr(access_token) if access_token else None),
-            "hitl_admin_token": (SecretStr(admin_token) if admin_token else None),
-        },
-    )()
-
-    monkeypatch.setattr(hitl_api, "get_settings", lambda: settings)
-
-    return TestClient(app), manager
+def install_manager(manager: FakeHITLManager) -> None:
+    app.dependency_overrides[get_hitl_manager] = lambda: manager
 
 
-def test_hitl_endpoints_fail_closed_when_access_token_is_not_configured(
-    monkeypatch: Any,
-) -> None:
-    client, _ = configure_test_client(monkeypatch, "test-admin-secret", None)
-
-    try:
-        response = client.get(
-            "/api/v1/agentic/runs/test-run",
-            headers=ACCESS_HEADERS,
-        )
-        assert response.status_code == 503
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
-
-
-def test_hitl_endpoint_rejects_missing_access_token(monkeypatch: Any) -> None:
-    client, _ = configure_test_client(monkeypatch, "test-admin-secret")
-
-    try:
+def test_hitl_endpoint_requires_authenticated_session(fake_db_session):
+    with TestClient(app) as client:
         response = client.get("/api/v1/agentic/runs/test-run")
-        assert response.status_code == 403
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
+    assert response.status_code == 401
 
 
-def test_review_endpoint_rejects_request_when_admin_token_not_configured(
-    monkeypatch: Any,
-) -> None:
-    client, _ = configure_test_client(monkeypatch, None)
+def test_teacher_cannot_submit_administrator_review(authenticate, fake_db_session):
+    authenticate(role="teacher", user_id="teacher-1")
+    manager = FakeHITLManager()
+    install_manager(manager)
 
-    try:
+    with TestClient(app) as client:
         response = client.post(
             "/api/v1/agentic/runs/test-run/review",
-            headers=ACCESS_HEADERS,
             json={"decision": "acknowledge"},
         )
-        assert response.status_code == 503
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
+
+    assert response.status_code == 403
+    assert manager.resume_calls == []
 
 
-def test_review_endpoint_rejects_missing_admin_token(
-    monkeypatch: Any,
-) -> None:
-    client, _ = configure_test_client(monkeypatch, "test-admin-secret")
+def test_administrator_can_review_an_existing_run(authenticate, fake_db_session):
+    admin = authenticate(role="administrator", user_id="admin-1")
+    fake_db_session.owners["test-run"] = HumanRunOwner(
+        run_id="test-run",
+        user_id=admin.id,
+    )
+    manager = FakeHITLManager()
+    install_manager(manager)
 
-    try:
+    with TestClient(app) as client:
         response = client.post(
             "/api/v1/agentic/runs/test-run/review",
-            headers=ACCESS_HEADERS,
-            json={"decision": "acknowledge"},
-        )
-        assert response.status_code == 403
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
-
-
-def test_review_endpoint_rejects_incorrect_admin_token(
-    monkeypatch: Any,
-) -> None:
-    client, _ = configure_test_client(monkeypatch, "test-admin-secret")
-
-    try:
-        headers = {
-            **ACCESS_HEADERS,
-            "X-Admin-Token": "incorrect-token",
-        }
-        response = client.post(
-            "/api/v1/agentic/runs/test-run/review",
-            headers=headers,
-            json={"decision": "acknowledge"},
-        )
-        assert response.status_code == 403
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
-
-
-def test_review_endpoint_accepts_valid_access_and_admin_tokens(
-    monkeypatch: Any,
-) -> None:
-    client, manager = configure_test_client(monkeypatch, "test-admin-secret")
-
-    try:
-        headers = {
-            **ACCESS_HEADERS,
-            "X-Admin-Token": "test-admin-secret",
-        }
-        response = client.post(
-            "/api/v1/agentic/runs/test-run/review",
-            headers=headers,
             json={
                 "decision": "acknowledge",
                 "notes": "Reviewed the insufficient-evidence result.",
             },
         )
 
-        assert response.status_code == 200
-        assert response.json()["status"] == "completed"
-        assert len(manager.resume_calls) == 1
-        assert manager.resume_calls[0] == (
+    assert response.status_code == 200
+    assert response.json()["status"] == "completed"
+    assert manager.resume_calls == [
+        (
             "test-run",
             "administrator_review",
             {
@@ -174,48 +97,71 @@ def test_review_endpoint_accepts_valid_access_and_admin_tokens(
                 "notes": "Reviewed the insufficient-evidence result.",
             },
         )
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
+    ]
 
 
-def test_review_endpoint_rejects_unsupported_decision(
-    monkeypatch: Any,
-) -> None:
-    client, manager = configure_test_client(monkeypatch, "test-admin-secret")
+def test_user_cannot_read_another_users_run(authenticate, fake_db_session):
+    authenticate(role="teacher", user_id="teacher-1")
+    fake_db_session.owners["other-run"] = HumanRunOwner(
+        run_id="other-run",
+        user_id="different-user",
+    )
+    install_manager(FakeHITLManager())
 
-    try:
-        headers = {
-            **ACCESS_HEADERS,
-            "X-Admin-Token": "test-admin-secret",
-        }
+    with TestClient(app) as client:
+        response = client.get("/api/v1/agentic/runs/other-run")
+
+    assert response.status_code == 404
+
+
+def test_run_owner_can_submit_clarification(authenticate, fake_db_session):
+    user = authenticate(role="teacher", user_id="teacher-1")
+    fake_db_session.owners["owned-run"] = HumanRunOwner(
+        run_id="owned-run",
+        user_id=user.id,
+    )
+    manager = FakeHITLManager()
+    install_manager(manager)
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/v1/agentic/runs/owned-run/clarification",
+            json={"clarification": "I mean the secondary school examination policy."},
+        )
+
+    assert response.status_code == 200
+    assert manager.resume_calls[0][0:2] == ("owned-run", "clarification")
+
+
+def test_review_endpoint_rejects_unsupported_decision(authenticate, fake_db_session):
+    authenticate(role="administrator", user_id="admin-1")
+    manager = FakeHITLManager()
+    install_manager(manager)
+
+    with TestClient(app) as client:
         response = client.post(
             "/api/v1/agentic/runs/test-run/review",
-            headers=headers,
             json={"decision": "approve"},
         )
 
-        assert response.status_code == 422
-        assert manager.resume_calls == []
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
+    assert response.status_code == 422
+    assert manager.resume_calls == []
 
 
-def test_clarification_endpoint_rejects_short_clarification(
-    monkeypatch: Any,
-) -> None:
-    client, manager = configure_test_client(monkeypatch, "test-admin-secret")
+def test_clarification_endpoint_rejects_short_clarification(authenticate, fake_db_session):
+    user = authenticate(role="teacher", user_id="teacher-1")
+    fake_db_session.owners["owned-run"] = HumanRunOwner(
+        run_id="owned-run",
+        user_id=user.id,
+    )
+    manager = FakeHITLManager()
+    install_manager(manager)
 
-    try:
+    with TestClient(app) as client:
         response = client.post(
-            "/api/v1/agentic/runs/test-run/clarification",
-            headers=ACCESS_HEADERS,
+            "/api/v1/agentic/runs/owned-run/clarification",
             json={"clarification": "Hi"},
         )
 
-        assert response.status_code == 422
-        assert manager.resume_calls == []
-    finally:
-        client.close()
-        app.dependency_overrides.clear()
+    assert response.status_code == 422
+    assert manager.resume_calls == []
