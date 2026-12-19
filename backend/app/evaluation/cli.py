@@ -276,7 +276,7 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         from app.rag.factory import create_rag_service
 
         service = create_rag_service()
-        judge = None
+        judge: Any | None = None
         if args.llm_judge:
             from app.evaluation.judges.llm_judge import LLMJudge
 
