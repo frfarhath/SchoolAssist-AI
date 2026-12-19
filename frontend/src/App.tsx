@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, FileText, FolderOpen, History, Home, LockKeyhole, Menu, MessageCircle, Plus, RefreshCw, Search, Send, Settings, ShieldCheck, Sparkles, Trash2, UploadCloud, X } from "lucide-react";
-import { api, type AuthTokens } from "./services/api";
+import { api, type AuthTokens, type SessionUser } from "./services/api";
+import { AuthPage, UserManagement } from "./AuthPage";
 import type { DocumentRecord, HealthResponse, HistoryRecord, HumanRun, IngestionJob, RAGResponse } from "./types/api";
 
-type Page = "home" | "ask" | "documents" | "reviews" | "history" | "admin";
+type Page = "home" | "ask" | "documents" | "reviews" | "history" | "admin" | "users";
 const emptyTokens: AuthTokens = { apiAdmin: "", hitlAccess: "", hitlAdmin: "" };
 const nav: { id: Page; label: string; icon: typeof Home }[] = [
   { id: "home", label: "Home", icon: Home }, { id: "ask", label: "Ask SchoolAssist", icon: MessageCircle },
   { id: "documents", label: "School documents", icon: FolderOpen }, { id: "reviews", label: "Reviews", icon: ShieldCheck },
-  { id: "history", label: "Previous questions", icon: History }, { id: "admin", label: "Administration", icon: Settings }
+  { id: "history", label: "Previous questions", icon: History }, { id: "users", label: "Staff accounts", icon: ShieldCheck }, { id: "admin", label: "Administration", icon: Settings }
 ];
 function friendlyError(error: unknown): string {
   if (!(error instanceof Error)) return "Something went wrong. Please try again.";
@@ -31,7 +32,7 @@ function answerText(value: Record<string, unknown> | null) {
   return "";
 }
 
-function App() {
+function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void }) {
   const [page, setPage] = useState<Page>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tokens, setTokens] = useState<AuthTokens>(emptyTokens);
@@ -71,7 +72,7 @@ function App() {
     catch (error) { setHealth(null); setHealthError(friendlyError(error)); }
   }, []);
   const refreshDocuments = useCallback(async () => {
-    if (!tokens.apiAdmin) { setDocuments([]); return; }
+    if (user.role !== "administrator") { setDocuments([]); return; }
     setDocumentsBusy(true); setDocumentError("");
     try { setDocuments(await api.documents(tokens)); }
     catch (error) { setDocumentError(friendlyError(error)); }
@@ -86,16 +87,16 @@ function App() {
   }, [tokens]);
   useEffect(() => { void refreshHealth(); }, [refreshHealth]);
   useEffect(() => {
-    if (tokens.apiAdmin) { void refreshDocuments(); void refreshHistory(); }
+    if (tokens.apiAdmin) { if (user.role === "administrator") void refreshDocuments(); void refreshHistory(); }
     else { setDocuments([]); setHistory([]); }
-  }, [tokens.apiAdmin, refreshDocuments, refreshHistory]);
+  }, [tokens.apiAdmin, user.role, refreshDocuments, refreshHistory]);
 
   const go = (next: Page) => { setPage(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const submitQuestion = async (event: FormEvent) => {
     event.preventDefault();
     if (question.trim().length < 3 || asking) return;
     setAsking(true); setAskError(""); setAnswer(null);
-    try { setAnswer(await api.ask(question.trim(), "agentic")); if (tokens.apiAdmin) void refreshHistory(); }
+    try { setAnswer(await api.ask(question.trim(), "agentic")); void refreshHistory(); }
     catch (error) { setAskError(friendlyError(error)); }
     finally { setAsking(false); }
   };
@@ -157,18 +158,18 @@ function App() {
   };
   const filteredDocuments = useMemo(() => documents.filter((item) => [item.filename, item.title || "", item.status].join(" ").toLowerCase().includes(documentSearch.toLowerCase())), [documents, documentSearch]);
   const filteredHistory = useMemo(() => history.filter((item) => [item.question, item.mode].join(" ").toLowerCase().includes(historySearch.toLowerCase())), [history, historySearch]);
-  const current = nav.find((item) => item.id === page) || nav[0];
+  const visibleNav = nav.filter((item) => user.role === "administrator" || !["users", "documents", "admin"].includes(item.id));\n  const current = visibleNav.find((item) => item.id === page) || nav[0];
 
   return <div className="sa-shell">
     {mobileOpen && <button className="sa-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
     <aside className={"sa-sidebar " + (mobileOpen ? "is-open" : "")} aria-label="Main navigation">
       <div className="sa-brand"><span className="sa-brand-icon"><BookOpen size={23} /></span><span><strong>SchoolAssist <em>AI</em></strong><small>School knowledge, made clearer</small></span><button className="sa-icon-btn sa-mobile-close" aria-label="Close menu" onClick={() => setMobileOpen(false)}><X /></button></div>
       <div className="sa-nav-caption">YOUR WORKSPACE</div>
-      <nav className="sa-nav">{nav.map((item) => { const Icon = item.icon; return <button key={item.id} className={"sa-nav-link " + (page === item.id ? "active" : "")} onClick={() => go(item.id)} aria-current={page === item.id ? "page" : undefined}><Icon size={19} /><span>{item.label}</span>{page === item.id && <ChevronRight className="sa-nav-arrow" size={16} />}</button>; })}</nav>
+      <nav className="sa-nav">{visibleNav.map((item) => { const Icon = item.icon; return <button key={item.id} className={"sa-nav-link " + (page === item.id ? "active" : "")} onClick={() => go(item.id)} aria-current={page === item.id ? "page" : undefined}><Icon size={19} /><span>{item.label}</span>{page === item.id && <ChevronRight className="sa-nav-arrow" size={16} />}</button>; })}</nav>
       <div className="sa-sidebar-foot"><div className="sa-trust"><ShieldCheck size={19} /><span><strong>Evidence-led answers</strong><small>Based on available school documents.</small></span></div><small className="sa-version">SCHOOLASSIST AI</small></div>
     </aside>
     <main className="sa-main">
-      <header className="sa-topbar"><div className="sa-top-left"><button className="sa-icon-btn sa-mobile-menu" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu /></button><div><div className="sa-crumb">SchoolAssist AI <span>/</span> {current.label}</div><h1>{current.label}</h1></div></div><div className="sa-top-actions"><span className={"sa-connection " + (health ? "online" : "offline")}><i />{health ? "Service available" : "Service unavailable"}</span><button className="sa-profile-btn" onClick={() => go("admin")} aria-label="Administration settings"><Settings size={18} /></button></div></header>
+      <header className="sa-topbar"><div className="sa-top-left"><button className="sa-icon-btn sa-mobile-menu" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu /></button><div><div className="sa-crumb">SchoolAssist AI <span>/</span> {current.label}</div><h1>{current.label}</h1></div></div><div className="sa-top-actions"><span className={"sa-connection " + (health ? "online" : "offline")}><i />{health ? "Service available" : "Service unavailable"}</span><span className="sa-user-label">{user.full_name} · {user.role}</span><button className="sa-secondary" onClick={onLogout}>Sign out</button></div></header>
       <div className="sa-content">
         {healthError && <div className="sa-alert warning" role="status"><AlertCircle size={18} /><span>{healthError}</span><button onClick={() => void refreshHealth()} className="sa-text-btn">Try again</button></div>}
         {page === "home" && <section className="sa-page">
@@ -198,7 +199,7 @@ function App() {
           {!answer && !asking && !askError && <div className="sa-empty-hint"><BookOpen size={25} /><strong>Helpful answers start with a clear question</strong><p>Try asking about a school rule, process, date or policy.</p></div>}
         </section>}
         {page === "documents" && <section className="sa-page"><div className="sa-page-intro"><span className="sa-eyebrow">SCHOOL KNOWLEDGE</span><h2>School documents</h2><p>These documents provide the information SchoolAssist can use when answering questions.</p></div>
-          {!tokens.apiAdmin ? <div className="sa-access-card"><LockKeyhole size={25} /><div><h3>Administrator access required</h3><p>Document management is restricted to authorised school administrators. Ask your administrator to configure access on the Administration page.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div> : <>
+          {user.role !== "administrator" ? <div className="sa-access-card"><LockKeyhole size={25} /><div><h3>Administrator access required</h3><p>Document management is restricted to authorised school administrators. Ask your administrator to configure access on the Administration page.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div> : <>
             <form className="sa-upload-card" onSubmit={(event) => { void upload(event); }}><div className="sa-upload-icon"><UploadCloud size={25} /></div><div className="sa-upload-copy"><h3>Add a school document</h3><p>Choose a PDF or Word document (.docx). Only upload documents approved for school use.</p><input aria-label="Choose a PDF or Word document" type="file" name="school-file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" /></div><button className="sa-primary" type="submit" disabled={uploadBusy}>{uploadBusy ? "Uploading…" : <><UploadCloud size={17} /> Upload document</>}</button></form>
             {uploadMessage && <div className="sa-alert info" role="status">{uploadMessage}</div>}{documentError && <div className="sa-alert danger" role="alert"><AlertCircle size={18} />{documentError}<button className="sa-text-btn" onClick={() => void refreshDocuments()}>Retry</button></div>}
             <div className="sa-list-toolbar"><div><h3>Available documents</h3><p>{documents.length} records loaded</p></div><div className="sa-toolbar-actions"><label className="sa-search"><Search size={17} /><input aria-label="Search documents" value={documentSearch} onChange={(event) => setDocumentSearch(event.target.value)} placeholder="Search documents" /></label><button className="sa-icon-btn" onClick={() => void refreshDocuments()} aria-label="Refresh documents" disabled={documentsBusy}><RefreshCw size={17} /></button></div></div>
@@ -224,13 +225,10 @@ function App() {
             {historyBusy ? <div className="sa-loading-inline">Loading previous questions…</div> : filteredHistory.length === 0 ? <div className="sa-empty-card"><History size={28} /><strong>No previous questions found</strong><p>{history.length ? "Try another search term." : "Recorded questions will appear here when administrator access is available."}</p></div> : <div className="sa-history-list">{filteredHistory.map((item) => <article className="sa-history-item" key={item.id}><div className="sa-history-meta"><span>{dateLabel(item.created_at)}</span><span>{item.mode === "agentic" ? "Guided answer" : "Direct answer"}</span></div><h3>{item.question}</h3><p>{answerText(item.answer) || "The recorded response is not available in this format."}</p><button className="sa-small-btn" onClick={() => { setQuestion(item.question); setAnswer(item.answer as unknown as RAGResponse); go("ask"); }}>Open this question</button></article>)}</div>}
           </>}
         </section>}
-        {page === "admin" && <section className="sa-page sa-narrow"><div className="sa-page-intro"><span className="sa-eyebrow">RESTRICTED SETTINGS</span><h2>Administration</h2><p>These access details are for authorised school administrators. They stay in this tab's memory and are cleared when you refresh or close it.</p></div>
-          <div className="sa-security-note"><ShieldCheck size={21} /><p><strong>Keep access details private.</strong> Never share administrator codes with students or enter them on a shared computer. The application does not save these values to browser storage.</p></div>
-          <form className="sa-panel sa-admin-form" onSubmit={(event) => { event.preventDefault(); setTokens(adminDraft); setAccessMessage("Access details applied for this session."); go("home"); }}>
-            <div><h3>Document and history access</h3><p>For authorised administrators who manage school documents and view recorded questions.</p><label htmlFor="admin-api-token">Administrator access code</label><input id="admin-api-token" type="password" autoComplete="off" value={adminDraft.apiAdmin} onChange={(event) => setAdminDraft((value) => ({ ...value, apiAdmin: event.target.value }))} placeholder="Enter administrator access code" /></div>
-            <div><h3>Staff review access</h3><p>For staff authorised to continue review requests.</p><label htmlFor="hitl-access-token">Staff review access code</label><input id="hitl-access-token" type="password" autoComplete="off" value={adminDraft.hitlAccess} onChange={(event) => setAdminDraft((value) => ({ ...value, hitlAccess: event.target.value }))} placeholder="Enter staff review access code" /><label htmlFor="hitl-admin-token">Administrator review code</label><input id="hitl-admin-token" type="password" autoComplete="off" value={adminDraft.hitlAdmin} onChange={(event) => setAdminDraft((value) => ({ ...value, hitlAdmin: event.target.value }))} placeholder="Enter administrator review code" /></div>
-            <div className="sa-admin-actions"><button type="submit" className="sa-primary">Apply for this session</button><button type="button" className="sa-secondary" onClick={() => { setAdminDraft(emptyTokens); setTokens(emptyTokens); setAccessMessage("Access details cleared from this session."); }}>Clear access details</button></div>{accessMessage && <div className="sa-alert success" role="status">{accessMessage}</div>}
-          </form>
+        {page === "users" && user.role === "administrator" && <UserManagement />}
+        {page === "admin" && <section className="sa-page sa-narrow">
+          <div className="sa-page-intro"><span className="sa-eyebrow">ACCOUNT AND SECURITY</span><h2>Administration</h2><p>Signed in as {user.full_name}. SchoolAssist uses individual accounts and role-based permissions.</p></div>
+          <div className="sa-panel"><h3>Signed-in account</h3><div className="sa-system-row"><span>Email</span><strong>{user.email}</strong></div><div className="sa-system-row"><span>Role</span><strong>{user.role}</strong></div><div className="sa-system-row"><span>Access</span><strong>Active session</strong></div>{user.role === "administrator" && <button className="sa-primary" onClick={() => go("users")}>Manage staff accounts</button>}</div>
           <div className="sa-panel sa-system-card"><div className="sa-section-head"><div><h3>Service status</h3><p>Connection information for this application.</p></div><button className="sa-icon-btn" aria-label="Check service status" onClick={() => void refreshHealth()}><RefreshCw size={17} /></button></div><div className="sa-system-row"><span>SchoolAssist service</span><strong className={health ? "sa-good" : "sa-bad"}>{health ? "Available" : "Unavailable"}</strong></div>{health && <><div className="sa-system-row"><span>Application</span><strong>{health.application}</strong></div><div className="sa-system-row"><span>Environment</span><strong>{health.environment}</strong></div></>}</div>
         </section>}
       </div>
@@ -238,4 +236,4 @@ function App() {
     </main>
   </div>;
 }
-export default App;
+function App() {\n  const [user, setUser] = useState<SessionUser | null>(null);\n  const [checking, setChecking] = useState(true);\n  useEffect(() => { void api.me().then(setUser).catch(() => setUser(null)).finally(() => setChecking(false)); }, []);\n  const logout = async () => { try { await api.logout(); } finally { setUser(null); } };\n  if (checking) return <div className="sa-auth-screen"><div className="sa-auth-card">Checking your secure session…</div></div>;\n  if (!user) return <AuthPage onAuthenticated={setUser} />;\n  return <Workspace user={user} onLogout={() => { void logout(); }} />;\n}\n\nexport default App;
