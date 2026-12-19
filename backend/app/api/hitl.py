@@ -1,7 +1,8 @@
 import asyncio
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agentic.factory import create_agentic_rag_workflow
@@ -43,6 +44,30 @@ async def _owned_run(run_id: str, user: User, session: AsyncSession, *, administ
         raise HTTPException(status_code=404, detail="Workflow run not found.")
     if owner.user_id != user.id and not (administrator_read and user.role == "administrator"):
         raise HTTPException(status_code=404, detail="Workflow run not found.")
+
+
+@router.get("", response_model=list[HumanRunResponse])
+async def list_runs(
+    user: CurrentUser,
+    manager: Manager,
+    session: Session,
+    limit: int = Query(default=50, ge=1, le=200),
+) -> list[HumanRunResponse]:
+    statement = select(HumanRunOwner)
+    if user.role != "administrator":
+        statement = statement.where(HumanRunOwner.user_id == user.id)
+    owners = (
+        await session.scalars(
+            statement.order_by(HumanRunOwner.created_at.desc()).limit(limit)
+        )
+    ).all()
+    runs: list[HumanRunResponse] = []
+    for owner in owners:
+        try:
+            runs.append(HumanRunResponse.model_validate(await manager.get_run(owner.run_id)))
+        except KeyError:
+            continue
+    return runs
 
 
 @router.post("", response_model=HumanRunResponse, status_code=status.HTTP_201_CREATED)
