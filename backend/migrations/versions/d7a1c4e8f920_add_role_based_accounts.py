@@ -36,6 +36,10 @@ def upgrade() -> None:
             nullable=False,
         ),
         sa.UniqueConstraint("email", name="uq_users_email"),
+        sa.CheckConstraint(
+            "role IN ('administrator', 'teacher', 'staff')",
+            name="ck_users_role",
+        ),
     )
     op.create_index("ix_users_role_active", "users", ["role", "is_active"])
     op.create_table(
