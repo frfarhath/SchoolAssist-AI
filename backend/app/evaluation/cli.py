@@ -47,6 +47,7 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
     if len(manifest_documents) != len(document_files):
         raise ValueError("PDF manifest and document register have different document counts.")
     verified_hashes = 0
+    page_counts: dict[str, int] = {}
     for entry in manifest_documents:
         pdf_path = source_directory / entry["source_pdf"]
         actual_hash = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
@@ -54,7 +55,29 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
             raise ValueError(f"Source PDF SHA-256 mismatch: {entry['source_pdf']}")
         if entry["document_id"] not in document_files:
             raise ValueError(f"Unknown document ID in PDF manifest: {entry['document_id']}")
+        if entry["source_pdf"] != document_files[entry["document_id"]]:
+            raise ValueError(f"Document register filename mismatch: {entry['document_id']}")
+        extracted_path = paths.root.parent / entry["extracted_text_file"]
+        if not extracted_path.is_file():
+            raise ValueError(f"Extracted text file missing: {entry['extracted_text_file']}")
+        page_counts[entry["document_id"]] = int(entry["page_count"])
         verified_hashes += 1
+
+    document_ids = set(document_files)
+    for case in retrieval:
+        referenced = set(case.expected_relevant_document_ids)
+        referenced.update(item.document_id for item in case.expected_relevant_passages)
+        if not referenced.issubset(document_ids):
+            raise ValueError(f"Unknown document ID in retrieval case {case.question_id}")
+    for case in answers:
+        referenced = set(case.supporting_document_ids)
+        referenced.update(item.document_id for item in case.supporting_evidence)
+        if not referenced.issubset(document_ids):
+            raise ValueError(f"Unknown document ID in answer case {case.question_id}")
+    for case in workflow:
+        referenced = {item.document_id for item in case.relevant_policy_evidence}
+        if not referenced.issubset(document_ids):
+            raise ValueError(f"Unknown document ID in workflow case {case.scenario_id}")
 
     split_sources = {
         "retrieval": (retrieval, "question_id"),
@@ -105,6 +128,7 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
         "source_documents": len(document_files),
         "source_pdf_files": len(document_files) - len(missing_files),
         "verified_pdf_sha256": verified_hashes,
+        "verified_extracted_text_files": len(page_counts),
         "canonical_rule_groups": len(group_splits),
         "splits": split_summary,
         "application_scenarios": [case.scenario_id for case in application],
