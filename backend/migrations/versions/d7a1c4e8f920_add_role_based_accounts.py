@@ -46,7 +46,7 @@ def upgrade() -> None:
         sa.Column("used_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
     )
-    op.create_index("ix_invitations_user", "invitations", ["user_id", "expires_at"])\n    op.add_column("query_history", sa.Column("user_id", sa.String(36), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True))\n    op.create_index("ix_query_history_user_created", "query_history", ["user_id", "created_at"])
+    op.create_index("ix_invitations_user", "invitations", ["user_id", "expires_at"])\n    op.add_column("query_history", sa.Column("user_id", sa.String(36), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True))\n    op.create_index("ix_query_history_user_created", "query_history", ["user_id", "created_at"])\n    op.create_table("human_run_owners", sa.Column("run_id", sa.String(36), primary_key=True), sa.Column("user_id", sa.String(36), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False), sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False))\n    op.create_index("ix_human_run_owners_user_id", "human_run_owners", ["user_id"])
 
 
 def downgrade() -> None:
