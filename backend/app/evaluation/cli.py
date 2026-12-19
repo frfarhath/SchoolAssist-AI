@@ -111,10 +111,10 @@ def validate_datasets(paths: EvaluationPaths) -> dict[str, Any]:
         "agentic": (workflow, "scenario_id"),
     }
     group_splits: dict[str, str] = {}
-    for dataset_name, (records, _) in split_sources.items():
+    for _dataset_name, (records, _) in split_sources.items():
         for record in records:
-            group = str(getattr(record, "canonical_rule_group"))
-            split_name = str(getattr(record, "split"))
+            group = str(record.canonical_rule_group)
+            split_name = str(record.split)
             previous = group_splits.setdefault(group, split_name)
             if previous != split_name:
                 raise ValueError(
