@@ -53,7 +53,9 @@ class LLMJudge:
             "Return JSON fields: correctness, faithfulness, relevancy, completeness, "
             "rationale, unsupported_claims."
         )
-        raw = await self.generator.generate(system, user)
+        raw = (await self.generator.generate(system, user)).strip()
+        if raw.startswith("```"):
+            raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
         try:
             return AnswerJudgeResult.model_validate_json(raw)
         except (ValidationError, ValueError) as exc:
