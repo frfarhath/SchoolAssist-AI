@@ -11,10 +11,12 @@ export function AuthPage({ onAuthenticated }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [setupToken, setSetupToken] = useState<string | null>(null);
+  const [administratorExists, setAdministratorExists] = useState<boolean | null>(null);
 
   useEffect(() => {
     const token = new URLSearchParams(window.location.search).get("token");
     setSetupToken(token);
+    void api.bootstrapStatus().then((result) => setAdministratorExists(result.administrator_exists)).catch(() => setAdministratorExists(null));
   }, []);
 
   const submit = async (event: FormEvent) => {
@@ -37,6 +39,7 @@ export function AuthPage({ onAuthenticated }: Props) {
       <span className="sa-auth-eyebrow">{setupToken ? "ACCOUNT ACTIVATION" : "SECURE STAFF ACCESS"}</span>
       <h1>{setupToken ? "Set your password" : "Welcome back"}</h1>
       <p>{setupToken ? "Choose a strong password to activate your school account." : "Sign in with the account invitation provided by your school administrator."}</p>
+      {!setupToken && administratorExists === false && <div className="sa-auth-error">No administrator account exists yet. Create the first administrator from the backend command line before signing in.</div>}
       <form onSubmit={(event) => { void submit(event); }}>
         {!setupToken && <label>Email address<input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>}
         <label>{setupToken ? "New password" : "Password"}<input type="password" autoComplete={setupToken ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} minLength={setupToken ? 12 : 1} required /></label>
@@ -89,7 +92,7 @@ export function UserManagement() {
       {message && <p className="sa-users-success" role="status">{message}</p>}{error && <p className="sa-users-error" role="alert">{error}</p>}
     </form>
     <div className="sa-users-table-wrap"><table><thead><tr><th>Staff member</th><th>Role</th><th>Invitation</th><th>Access</th><th>Actions</th></tr></thead><tbody>
-      {users.map((u) => <tr key={u.id}><td><strong>{u.full_name}</strong><small>{u.email}</small></td><td>{u.role}</td><td>{u.invitation_status.replaceAll("_", " ")}</td><td>{u.is_active ? "Active" : "Deactivated"}</td><td><div className="sa-users-actions">{u.invitation_status !== "accepted" && <button onClick={() => void resend(u.id)}>Resend invitation</button>}<button onClick={() => void toggle(u.id, u.is_active)}>{u.is_active ? "Deactivate" : "Activate"}</button></div></td></tr>)}
+      {users.map((u) => <tr key={u.id}><td><strong>{u.full_name}</strong><small>{u.email}</small></td><td><select aria-label={"Role for " + u.email} value={u.role} onChange={(e) => { void api.updateUser(u.id, { role: e.target.value as "administrator" | "teacher" | "staff" }).then(refresh).catch((err) => setError(err instanceof Error ? err.message : "Unable to change role.")); }}><option value="administrator">Administrator</option><option value="teacher">Teacher</option><option value="staff">Staff</option></select></td><td>{u.invitation_status.replaceAll("_", " ")}</td><td>{u.is_active ? "Active" : "Deactivated"}</td><td><div className="sa-users-actions">{u.invitation_status !== "accepted" && <button onClick={() => void resend(u.id)}>Resend invitation</button>}<button onClick={() => void toggle(u.id, u.is_active)}>{u.is_active ? "Deactivate" : "Activate"}</button></div></td></tr>)}
       {users.length === 0 && <tr><td colSpan={5}>No accounts have been created yet.</td></tr>}
     </tbody></table></div>
   </section>;
