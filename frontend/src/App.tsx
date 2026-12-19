@@ -5,7 +5,6 @@ import { AuthPage, UserManagement } from "./AuthPage";
 import type { DocumentRecord, HealthResponse, HistoryRecord, HumanRun, IngestionJob, RAGResponse } from "./types/api";
 
 type Page = "home" | "ask" | "documents" | "reviews" | "history" | "admin" | "users";
-const emptyTokens: AuthTokens = { apiAdmin: "", hitlAccess: "", hitlAdmin: "" };
 const nav: { id: Page; label: string; icon: typeof Home }[] = [
   { id: "home", label: "Home", icon: Home }, { id: "ask", label: "Ask SchoolAssist", icon: MessageCircle },
   { id: "documents", label: "School documents", icon: FolderOpen }, { id: "reviews", label: "Reviews", icon: ShieldCheck },
@@ -35,8 +34,7 @@ function answerText(value: Record<string, unknown> | null) {
 function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void }) {
   const [page, setPage] = useState<Page>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [tokens, setTokens] = useState<AuthTokens>(emptyTokens);
-  const [adminDraft, setAdminDraft] = useState<AuthTokens>(emptyTokens);
+  const [tokens] = useState<AuthTokens>({ apiAdmin: "session", hitlAccess: "session", hitlAdmin: user.role === "administrator" ? "session" : "" });
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthError, setHealthError] = useState("");
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
@@ -65,7 +63,6 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   const [reviewError, setReviewError] = useState("");
   const [reviewMessage, setReviewMessage] = useState("");
   const [historySearch, setHistorySearch] = useState("");
-  const [accessMessage, setAccessMessage] = useState("");
 
   const refreshHealth = useCallback(async () => {
     try { setHealth(await api.health()); setHealthError(""); }
@@ -77,7 +74,7 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     try { setDocuments(await api.documents(tokens)); }
     catch (error) { setDocumentError(friendlyError(error)); }
     finally { setDocumentsBusy(false); }
-  }, [tokens]);
+  }, [tokens, user.role]);
   const refreshHistory = useCallback(async () => {
     if (!tokens.apiAdmin) { setHistory([]); return; }
     setHistoryBusy(true); setHistoryError("");
@@ -158,7 +155,8 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
   };
   const filteredDocuments = useMemo(() => documents.filter((item) => [item.filename, item.title || "", item.status].join(" ").toLowerCase().includes(documentSearch.toLowerCase())), [documents, documentSearch]);
   const filteredHistory = useMemo(() => history.filter((item) => [item.question, item.mode].join(" ").toLowerCase().includes(historySearch.toLowerCase())), [history, historySearch]);
-  const visibleNav = nav.filter((item) => user.role === "administrator" || !["users", "documents", "admin"].includes(item.id));\n  const current = visibleNav.find((item) => item.id === page) || nav[0];
+  const visibleNav = nav.filter((item) => user.role === "administrator" || !["users", "documents", "admin"].includes(item.id));
+  const current = visibleNav.find((item) => item.id === page) || nav[0];
 
   return <div className="sa-shell">
     {mobileOpen && <button className="sa-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
@@ -219,7 +217,7 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
           </article>}
         </section>}
         {page === "history" && <section className="sa-page"><div className="sa-page-intro"><span className="sa-eyebrow">RECENT ACTIVITY</span><h2>Previous questions</h2><p>Find questions and answers recorded by SchoolAssist.</p></div>
-          {!tokens.apiAdmin ? <div className="sa-access-card"><LockKeyhole size={24} /><div><h3>Administrator access required</h3><p>Viewing stored question history is currently restricted to authorised administrators.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div> : <>
+          {user.role !== "administrator" ? <div className="sa-access-card"><LockKeyhole size={24} /><div><h3>Administrator access required</h3><p>Viewing stored question history is currently restricted to authorised administrators.</p><button className="sa-secondary" onClick={() => go("admin")}>Open administration</button></div></div> : <>
             {historyError && <div className="sa-alert danger">{historyError}<button className="sa-text-btn" onClick={() => void refreshHistory()}>Retry</button></div>}
             <div className="sa-list-toolbar"><div><h3>Recorded questions</h3><p>{history.length} records loaded</p></div><div className="sa-toolbar-actions"><label className="sa-search"><Search size={17} /><input aria-label="Search previous questions" value={historySearch} onChange={(event) => setHistorySearch(event.target.value)} placeholder="Search questions" /></label><button className="sa-icon-btn" aria-label="Refresh history" onClick={() => void refreshHistory()} disabled={historyBusy}><RefreshCw size={17} /></button></div></div>
             {historyBusy ? <div className="sa-loading-inline">Loading previous questions…</div> : filteredHistory.length === 0 ? <div className="sa-empty-card"><History size={28} /><strong>No previous questions found</strong><p>{history.length ? "Try another search term." : "Recorded questions will appear here when administrator access is available."}</p></div> : <div className="sa-history-list">{filteredHistory.map((item) => <article className="sa-history-item" key={item.id}><div className="sa-history-meta"><span>{dateLabel(item.created_at)}</span><span>{item.mode === "agentic" ? "Guided answer" : "Direct answer"}</span></div><h3>{item.question}</h3><p>{answerText(item.answer) || "The recorded response is not available in this format."}</p><button className="sa-small-btn" onClick={() => { setQuestion(item.question); setAnswer(item.answer as unknown as RAGResponse); go("ask"); }}>Open this question</button></article>)}</div>}
@@ -236,4 +234,14 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     </main>
   </div>;
 }
-function App() {\n  const [user, setUser] = useState<SessionUser | null>(null);\n  const [checking, setChecking] = useState(true);\n  useEffect(() => { void api.me().then(setUser).catch(() => setUser(null)).finally(() => setChecking(false)); }, []);\n  const logout = async () => { try { await api.logout(); } finally { setUser(null); } };\n  if (checking) return <div className="sa-auth-screen"><div className="sa-auth-card">Checking your secure session…</div></div>;\n  if (!user) return <AuthPage onAuthenticated={setUser} />;\n  return <Workspace user={user} onLogout={() => { void logout(); }} />;\n}\n\nexport default App;
+function App() {
+  const [user, setUser] = useState<SessionUser | null>(null);
+  const [checking, setChecking] = useState(true);
+  useEffect(() => { void api.me().then(setUser).catch(() => setUser(null)).finally(() => setChecking(false)); }, []);
+  const logout = async () => { try { await api.logout(); } finally { setUser(null); } };
+  if (checking) return <div className="sa-auth-screen"><div className="sa-auth-card">Checking your secure session…</div></div>;
+  if (!user) return <AuthPage onAuthenticated={setUser} />;
+  return <Workspace user={user} onLogout={() => { void logout(); }} />;
+}
+
+export default App;
