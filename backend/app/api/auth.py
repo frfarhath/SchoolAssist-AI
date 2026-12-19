@@ -269,6 +269,14 @@ async def update_user(
     user = await session.get(User, user_id)
     if user is None:
         raise HTTPException(status_code=404, detail="User not found.")
+    if user.id == admin.id and (
+        payload.is_active is False
+        or (payload.role is not None and payload.role != "administrator")
+    ):
+        raise HTTPException(
+            status_code=409,
+            detail="You cannot deactivate or demote your own administrator account.",
+        )
     if payload.is_active is False and user.role == "administrator":
         active_admins = await session.scalar(
             select(func.count())
