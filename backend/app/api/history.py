@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import QueryHistory
 from app.db.session import get_db_session
 from app.schemas.documents import QueryHistoryCreate, QueryHistoryResponse
-from app.security.api_admin import require_api_admin
+from app.security.session_auth import CurrentUser
 
 router = APIRouter(
     prefix="/history",
