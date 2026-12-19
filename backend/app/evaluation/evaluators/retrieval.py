@@ -59,7 +59,7 @@ def evaluate_retrieval_case(
     evidence_coverage = (
         sum(score >= 0.10 for score in passage_scores) / len(passage_scores)
         if passage_scores
-        else 0.0
+        else None
     )
     return {
         **retrieval,
