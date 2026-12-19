@@ -1,6 +1,8 @@
 import type { DocumentRecord, HealthResponse, HistoryRecord, HumanRun, IngestionJob, RAGResponse } from "../types/api";
 const API_PREFIX = "/api/v1";
 export type AuthTokens = { apiAdmin: string; hitlAccess: string; hitlAdmin: string };
+export type SessionUser = { id: string; email: string; full_name: string; role: "administrator" | "teacher" | "staff" };
+export type ManagedUser = SessionUser & { is_active: boolean; invitation_status: string; created_at: string };
 type RequestOptions = RequestInit & { auth?: "apiAdmin" | "hitl" | "review" | "none"; tokens?: AuthTokens };
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { auth = "none", tokens, headers: suppliedHeaders, ...init } = options;
@@ -10,7 +12,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   if ((auth === "hitl" || auth === "review") && tokens?.hitlAccess) headers.set("X-Access-Token", tokens.hitlAccess);
   if (auth === "review" && tokens?.hitlAdmin) headers.set("X-Admin-Token", tokens.hitlAdmin);
   let response: Response;
-  try { response = await fetch(API_PREFIX + path, { ...init, headers }); }
+  try { response = await fetch(API_PREFIX + path, { ...init, headers, credentials: "include" }); }
   catch { throw new Error("Unable to connect to SchoolAssist. Check that the service is running and try again."); }
   if (!response.ok) {
     let message = "Request could not be completed (HTTP " + response.status + ").";
@@ -22,6 +24,14 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return response.json() as Promise<T>;
 }
 export const api = {
+  me: (): Promise<SessionUser> => request<SessionUser>("/auth/me"),
+  login: (email: string, password: string): Promise<SessionUser> => request<SessionUser>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  logout: (): Promise<void> => request<void>("/auth/logout", { method: "POST" }),
+  setupPassword: (token: string, password: string): Promise<SessionUser> => request<SessionUser>("/auth/setup-password", { method: "POST", body: JSON.stringify({ token, password }) }),
+  users: (): Promise<ManagedUser[]> => request<ManagedUser[]>("/auth/users"),
+  createUser: (payload: { email: string; full_name: string; role: "teacher" | "staff" }): Promise<ManagedUser> => request<ManagedUser>("/auth/users", { method: "POST", body: JSON.stringify(payload) }),
+  updateUser: (id: string, payload: { role?: "administrator" | "teacher" | "staff"; is_active?: boolean }): Promise<ManagedUser> => request<ManagedUser>("/auth/users/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(payload) }),
+  resendInvitation: (id: string): Promise<ManagedUser> => request<ManagedUser>("/auth/users/" + encodeURIComponent(id) + "/resend-invitation", { method: "POST" }),
   health: async (): Promise<HealthResponse> => {
     let response: Response;
     try { response = await fetch("/health"); } catch { throw new Error("Unable to connect to the SchoolAssist service."); }
