@@ -20,11 +20,12 @@ async def list_history(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ) -> list[QueryHistoryResponse]:
+    statement = select(QueryHistory)
+    if user.role != "administrator":
+        statement = statement.where(QueryHistory.user_id == user.id)
     records = (
         await session.scalars(
-            select(QueryHistory)
-            .where(QueryHistory.user_id == user.id)
-            .order_by(QueryHistory.created_at.desc())
+            statement.order_by(QueryHistory.created_at.desc())
             .limit(limit)
             .offset(offset)
         )
