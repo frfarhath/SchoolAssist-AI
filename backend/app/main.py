@@ -4,7 +4,8 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
+from starlette.middleware.base import RequestResponseEndpoint
 
 from app.api.auth import router as auth_router
 from app.api.agentic import router as agentic_router
@@ -61,7 +62,7 @@ app.add_middleware(
 )
 
 @app.middleware("http")
-async def enforce_request_origin(request, call_next):
+async def enforce_request_origin(request: Request, call_next: RequestResponseEndpoint) -> Response:
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         origin = request.headers.get("origin")
         if origin:
