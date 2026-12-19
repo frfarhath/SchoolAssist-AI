@@ -4,10 +4,10 @@ from app.evaluation.cli import validate_datasets
 from app.evaluation.config import EvaluationPaths
 from app.evaluation.dataset import (
     AnswerBenchmarkCase,
-    filter_split,
-    load_jsonl,
     RetrievalBenchmarkCase,
     WorkflowBenchmarkCase,
+    filter_split,
+    load_jsonl,
 )
 from app.evaluation.reporting import build_report, write_report
 
