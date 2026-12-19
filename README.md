@@ -297,20 +297,14 @@ remain available.
 ```env
 HITL_CHECKPOINT_PATH=backend/data/checkpoints/hitl.sqlite
 HITL_MAX_CLARIFICATIONS=2
-HITL_ADMIN_TOKEN=replace_with_a_long_random_secret
 ```
-
-Keep the administrator token in `.env`, never commit it, and configure it
-before enabling administrator review. The review endpoint fails closed if
-the token is absent or incorrect.
 
 LangGraph checkpoints preserve interrupted workflow state in SQLite. A
 review decision records an acknowledgement, rejection or escalation; it
 does not convert insufficient or conflicting evidence into a verified answer.
-
-The administrator token is a basic shared-secret gate, not full identity
-management or role-based access control. Those require the authentication
-and database work planned for later phases.
+Each run is associated with its creating user through the database-backed
+run-owner record. Only an administrator session may submit an administrator
+review.
 
 
 ## Phase 8: Guardrails and Security
@@ -336,22 +330,19 @@ before the content is inserted into the prompt.
 Retrieved evidence remains subject to structured-output validation and
 citation verification.
 
-### HITL access
+### Session authentication and authorization
 
-All HITL run endpoints require the `X-Access-Token` header.
+Protected API endpoints use the individual `schoolassist_session` HttpOnly
+cookie issued by `POST /api/v1/auth/login`. Session tokens are stored as
+SHA-256 digests, expire, and can be revoked on logout. Browser state does not
+supply the user's role; the backend loads the active user and enforces role
+checks server-side.
 
-Administrator review additionally requires `X-Admin-Token`.
-
-Configure both secrets in `.env`:
-
-```env
-HITL_ACCESS_TOKEN=use_a_long_random_secret
-HITL_ADMIN_TOKEN=use_a_different_long_random_secret
-```
-
-These shared tokens are basic access gates. They do not provide individual
-student identities, per-user run ownership, or full role-based access control.
-Do not expose these tokens in browser code or public repositories.
+Document management is administrator-only. Query history is scoped to the
+current user, with administrator-wide visibility. HITL run reads and
+clarifications are owner-scoped, and administrator review requires the
+administrator role. Mutating browser requests are checked against the
+configured frontend origin.
 
 ### API rate limiting
 
@@ -372,7 +363,7 @@ such as Redis. The application does not trust forwarded IP headers by default.
 - Prompt-injection screening is heuristic, not guaranteed detection.
 - Prompt delimiters do not make arbitrary document content trustworthy.
 - Citation validation remains mandatory for grounded answers.
-- HITL shared tokens are not a replacement for identity and RBAC.
+- Session authentication, server-side role checks and HITL run ownership are enforced by the API.
 - Rate limiting is process-local until a shared backend is introduced.
 
 ### Phase 8 checks
@@ -392,26 +383,52 @@ execution telemetry.
 
 ### Evaluation
 
-The evaluation package is located in `backend/app/evaluation/`.
+The evaluation implementation is located in `backend/app/evaluation/`.
+The benchmark corpus and reviewed datasets are located in the repository-root
+`evaluation/` directory.
 
-It provides:
-- Validated, versioned JSON evaluation datasets.
-- Dataset validation for unique case IDs and expected chunk IDs.
-- Retrieval metrics: Precision@K, Recall@K, Hit Rate@K and MRR.
-- Answer metrics: citation validity, citation coverage and abstention
-  accuracy.
-- Lexical expected-answer keyword coverage.
-- Per-case and aggregate JSON reports.
-- An asynchronous runner that uses the existing baseline RAG service,
-  vector store and configured similarity threshold.
+The framework provides:
+- Validated JSONL datasets using stable RIS document IDs and original PDF pages.
+- Retrieval evaluation at the unique source-page level, including Precision@K,
+  Recall@K, MRR, nDCG and evidence-passage overlap.
+- Answer screening for required-fact coverage, citation precision/recall and
+  abstention safety gates.
+- An optional model-assisted answer rubric judge for correctness, faithfulness,
+  relevancy and completeness; its scores still require human adjudication.
+- Agentic workflow trace validation against the actual LangGraph transitions.
+- Application authentication and authorization scenario definitions.
+- Grouped development, validation and held-out test splits, plus JSON and
+  Markdown reports.
 
-Evaluation datasets belong under `backend/evaluation/`. Use reviewed
-school-policy questions and actual chunk IDs from the indexed corpus.
-See `backend/evaluation/README.md` for the dataset format, execution
-example, metric definitions and limitations.
+The reviewed source package is retained in `evaluation/benchmark_reference/`.
+The executable copies are in `evaluation/datasets/`. The original PDFs in
+`evaluation/documents/source_documents/` remain authoritative. Runtime chunks
+are mapped to stable benchmark IDs through source filenames and
+`document_register.csv`; database-generated chunk IDs are not golden labels.
 
-The evaluation runner currently evaluates baseline RAG. It does not
-claim to evaluate the LangGraph agentic workflow.
+Validate the datasets, split manifests and PDF SHA-256 hashes:
+
+```powershell
+uv run python evaluation/scripts/run_benchmarks.py validate
+```
+
+Run retrieval evaluation against the local Chroma collection:
+
+```powershell
+uv run python evaluation/scripts/run_benchmarks.py retrieval --split development
+```
+
+Run answer and agentic evaluations with the configured Groq model:
+
+```powershell
+uv run python evaluation/scripts/run_benchmarks.py answers --split development
+uv run python evaluation/scripts/run_benchmarks.py agentic --split development
+```
+
+Use `--split validation` for configuration selection and `--split test`
+only for final held-out reporting. The agentic runner validates observable
+graph traces; candidate workflow scenarios that require semantic decision,
+tool-use or HITL assertions remain explicitly marked for human adjudication.
 
 ### Observability
 
@@ -438,9 +455,8 @@ git diff --check
 ```
 
 Evaluation limitations are documented in
-`backend/evaluation/README.md`. Deterministic metrics and citation-ID
-checks do not independently establish semantic correctness or factual
-faithfulness.
+`evaluation/README.md`. Deterministic lexical and trace metrics do not by
+themselves establish semantic correctness or factual faithfulness.
 
 
 ## Role-based accounts and invitations
