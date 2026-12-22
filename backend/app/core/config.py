@@ -1,4 +1,4 @@
-# backend/app/core/config.py
+﻿# backend/app/core/config.py
 
 from functools import lru_cache
 
@@ -47,8 +47,12 @@ class Settings(BaseSettings):
 
     frontend_url: str = "http://localhost:5173"
     cookie_secure: bool = True
-    resend_api_key: SecretStr | None = None
-    resend_from_email: str | None = None
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_from_email: str | None = None
+    smtp_timeout_seconds: int = Field(default=20, ge=1, le=120)
 
     database_url: str | None = None
     database_pool_size: int = Field(default=5, ge=1, le=50)

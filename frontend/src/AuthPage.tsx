@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+﻿import { useEffect, useState, type FormEvent } from "react";
 import { api, type SessionUser } from "./services/api";
 import "./auth.css";
 
@@ -46,7 +46,7 @@ export function AuthPage({ onAuthenticated }: Props) {
         {setupToken && <label>Confirm password<input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} minLength={12} required /></label>}
         {setupToken && password !== confirm && confirm.length > 0 && <small className="sa-auth-error">Passwords do not match.</small>}
         {error && <div className="sa-auth-error" role="alert">{error}</div>}
-        <button disabled={busy || (setupToken !== null && (password.length < 12 || password !== confirm))}>{busy ? "Please wait…" : setupToken ? "Activate account" : "Sign in"}</button>
+        <button disabled={busy || (setupToken !== null && (password.length < 12 || password !== confirm))}>{busy ? "Please waitâ€¦" : setupToken ? "Activate account" : "Sign in"}</button>
       </form>
       <div className="sa-auth-foot"><span>Protected school workspace</span><span>Contact your administrator if you need access.</span></div>
     </section>
@@ -67,7 +67,11 @@ export function UserManagement() {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
       const created = await api.createUser({ email: email.trim(), full_name: fullName.trim(), role });
-      setMessage(created.invitation_status === "email_failed" ? "Account created, but the invitation email failed. You can resend it below." : "Account created and invitation email sent.");
+      if (created.invitation_status === "sent") {
+        setMessage("Account created. Gmail accepted the invitation for delivery.");
+      } else {
+        setError("Account created, but the invitation email failed. Check the backend logs and try again.");
+      }
       setEmail(""); setFullName(""); await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to create account."); }
     finally { setBusy(false); }
@@ -77,8 +81,19 @@ export function UserManagement() {
     catch (e) { setError(e instanceof Error ? e.message : "Unable to update account."); }
   };
   const resend = async (id: string) => {
-    setError(""); setMessage(""); try { await api.resendInvitation(id); setMessage("Invitation resent."); await refresh(); }
-    catch (e) { setError(e instanceof Error ? e.message : "Unable to resend invitation."); }
+    setError("");
+    setMessage("");
+    try {
+      const resent = await api.resendInvitation(id);
+      if (resent.invitation_status === "sent") {
+        setMessage("Gmail accepted the invitation for delivery.");
+      } else {
+        setError("The invitation email failed. Check the backend logs and try again.");
+      }
+      await refresh();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to resend invitation.");
+    }
   };
   return <section className="sa-page sa-users-page">
     <div className="sa-page-intro"><span className="sa-eyebrow">ACCOUNT ADMINISTRATION</span><h2>Staff accounts</h2><p>Create school staff accounts and manage access. New users receive a one-time password setup link by email.</p></div>
@@ -87,7 +102,7 @@ export function UserManagement() {
         <label>Full name<input value={fullName} onChange={(e) => setFullName(e.target.value)} minLength={2} maxLength={160} required /></label>
         <label>Email address<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
         <label>Role<select value={role} onChange={(e) => setRole(e.target.value as "teacher" | "staff")}><option value="teacher">Teacher</option><option value="staff">Staff</option></select></label>
-        <button className="sa-primary" disabled={busy}>{busy ? "Creating…" : "Create account"}</button>
+        <button className="sa-primary" disabled={busy}>{busy ? "Creatingâ€¦" : "Create account"}</button>
       </div>
       {message && <p className="sa-users-success" role="status">{message}</p>}{error && <p className="sa-users-error" role="alert">{error}</p>}
     </form>
@@ -97,3 +112,4 @@ export function UserManagement() {
     </tbody></table></div>
   </section>;
 }
+
