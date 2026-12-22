@@ -46,3 +46,31 @@ class ConversationDetail(BaseModel):
     conversation: ConversationSummary
     messages: list[ConversationMessageResponse]
     assistance: AssistanceRequestSummary | None = None
+
+
+class AssistanceSummary(BaseModel):
+    id: str
+    conversation_id: str
+    conversation_title: str
+    requester_id: str
+    requester_name: str
+    requester_role: str
+    assigned_to_id: str | None
+    assigned_to_name: str | None
+    status: str
+    reason: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class AssistanceAssignment(BaseModel):
+    assigned_to_id: str = Field(min_length=1, max_length=36)
+
+
+class HumanReply(BaseModel):
+    content: str = Field(min_length=3, max_length=4000)
+
+
+class AssistanceDetail(BaseModel):
+    request: AssistanceSummary
+    conversation: ConversationDetail

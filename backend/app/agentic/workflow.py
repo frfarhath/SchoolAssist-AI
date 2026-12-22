@@ -314,7 +314,12 @@ class AgenticRAGWorkflow:
 
             if source is None or citation.chunk_id in seen:
                 return {
-                    "response": self.rag_service._insufficient_response(len(evidence)),
+                    "response": self.rag_service._insufficient_response(len(evidence)).model_copy(
+                        update={
+                            "escalation_required": True,
+                            "escalation_reason": "The generated answer failed citation validation and needs human review.",
+                        }
+                    ),
                     "workflow_steps": self._steps(state, "validate_answer"),
                 }
 
@@ -331,6 +336,13 @@ class AgenticRAGWorkflow:
 
         if not response.insufficient_evidence and not response.citations:
             response = self.rag_service._insufficient_response(len(evidence))
+        if response.insufficient_evidence:
+            response = response.model_copy(
+                update={
+                    "escalation_required": True,
+                    "escalation_reason": "SchoolAssist could not validate enough evidence for a reliable answer.",
+                }
+            )
 
         return {
             "response": response,
@@ -341,10 +353,13 @@ class AgenticRAGWorkflow:
         evidence = state.get("retrieved_chunks", [])
         response = self.rag_service._insufficient_response(len(evidence))
 
+        # Every unresolved evidence failure is routed to a human after bounded retrieval.
+        # This avoids silently leaving users with an unsupported answer and no next step.
         needs_review = (
             state.get("requires_human_review", False)
             or state.get("conflicting_sources", False)
             or state.get("requires_clarification", False)
+            or not state.get("sufficient", False)
         )
 
         reason = state.get("clarification_reason")
@@ -359,7 +374,7 @@ class AgenticRAGWorkflow:
             reason = "The student's question needs clarification."
 
         if not reason and not state.get("sufficient", False):
-            reason = "The available documents do not provide sufficient evidence."
+            reason = "The available documents do not provide sufficient evidence after retrieval retries."
 
         response = response.model_copy(
             update={

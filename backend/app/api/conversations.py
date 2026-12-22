@@ -29,13 +29,24 @@ def get_workflow() -> AgenticRAGWorkflow:
 Workflow = Annotated[AgenticRAGWorkflow, Depends(get_workflow)]
 
 
-async def _owned_conversation(
-    conversation_id: str, user_id: str, session: AsyncSession
+async def _accessible_conversation(
+    conversation_id: str, user: Any, session: AsyncSession
 ) -> Conversation:
     conversation = await session.get(Conversation, conversation_id)
-    if conversation is None or conversation.owner_id != user_id:
+    if conversation is None:
         raise HTTPException(status_code=404, detail="Conversation not found.")
-    return conversation
+    if conversation.owner_id == user.id:
+        return conversation
+    assistance = await session.scalar(
+        select(AssistanceRequest).where(
+            AssistanceRequest.conversation_id == conversation.id
+        )
+    )
+    if assistance is not None and (
+        user.role == "administrator" or assistance.assigned_to_id == user.id
+    ):
+        return conversation
+    raise HTTPException(status_code=404, detail="Conversation not found.")
 
 
 async def _detail(
@@ -98,7 +109,7 @@ async def create_conversation(
 async def read_conversation(
     conversation_id: str, session: Session, user: CurrentUser
 ) -> ConversationDetail:
-    conversation = await _owned_conversation(conversation_id, user.id, session)
+    conversation = await _accessible_conversation(conversation_id, user, session)
     return await _detail(conversation, session)
 
 
@@ -114,7 +125,9 @@ async def send_message(
     user: CurrentUser,
     workflow: Workflow,
 ) -> ConversationDetail:
-    conversation = await _owned_conversation(conversation_id, user.id, session)
+    conversation = await _accessible_conversation(conversation_id, user, session)
+    if conversation.owner_id != user.id:
+        raise HTTPException(status_code=403, detail="Only the conversation owner can message the AI.")
     content = payload.content.strip()
     if len(content) < 3:
         raise HTTPException(status_code=422, detail="Message must contain at least three characters.")
