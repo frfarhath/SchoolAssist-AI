@@ -317,7 +317,10 @@ class AgenticRAGWorkflow:
                     "response": self.rag_service._insufficient_response(len(evidence)).model_copy(
                         update={
                             "escalation_required": True,
-                            "escalation_reason": "The generated answer failed citation validation and needs human review.",
+                            "escalation_reason": (
+                                "The generated answer failed citation validation "
+                                "and needs human review."
+                            ),
                         }
                     ),
                     "workflow_steps": self._steps(state, "validate_answer"),
@@ -328,7 +331,15 @@ class AgenticRAGWorkflow:
                 or citation.page_number != source.page_number
             ):
                 return {
-                    "response": self.rag_service._insufficient_response(len(evidence)),
+                    "response": self.rag_service._insufficient_response(len(evidence)).model_copy(
+                        update={
+                            "escalation_required": True,
+                            "escalation_reason": (
+                                "The generated answer failed citation validation "
+                                "and needs human review."
+                            ),
+                        }
+                    ),
                     "workflow_steps": self._steps(state, "validate_answer"),
                 }
 
@@ -340,7 +351,10 @@ class AgenticRAGWorkflow:
             response = response.model_copy(
                 update={
                     "escalation_required": True,
-                    "escalation_reason": "SchoolAssist could not validate enough evidence for a reliable answer.",
+                    "escalation_reason": (
+                        "SchoolAssist could not validate enough evidence "
+                        "for a reliable answer."
+                    ),
                 }
             )
 
@@ -374,7 +388,10 @@ class AgenticRAGWorkflow:
             reason = "The student's question needs clarification."
 
         if not reason and not state.get("sufficient", False):
-            reason = "The available documents do not provide sufficient evidence after retrieval retries."
+            reason = (
+                "The available documents do not provide sufficient evidence "
+                "after retrieval retries."
+            )
 
         response = response.model_copy(
             update={

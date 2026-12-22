@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,9 +10,11 @@ from app.db.session import get_db_session
 from app.schemas.conversations import (
     AssistanceAssignment,
     AssistanceDetail,
+    AssistanceRequestSummary,
     AssistanceSummary,
     ConversationDetail,
     ConversationMessageResponse,
+    ConversationSummary,
     HumanReply,
 )
 from app.security.session_auth import CurrentUser
@@ -56,18 +58,16 @@ async def _conversation_detail(
             .order_by(ConversationMessage.created_at.asc())
         )
     ).all()
-    from app.schemas.conversations import ConversationSummary
-
     return ConversationDetail(
         conversation=ConversationSummary.model_validate(conversation),
         messages=[ConversationMessageResponse.model_validate(row) for row in messages],
-        assistance={
-            "id": item.id,
-            "status": item.status,
-            "reason": item.reason,
-            "assigned_to_id": item.assigned_to_id,
-            "created_at": item.created_at,
-        },
+        assistance=AssistanceRequestSummary(
+            id=item.id,
+            status=item.status,
+            reason=item.reason,
+            assigned_to_id=item.assigned_to_id,
+            created_at=item.created_at,
+        ),
     )
 
 
@@ -92,7 +92,11 @@ async def read_assistance(
     item = await session.get(AssistanceRequest, request_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Assistance request not found.")
-    if user.role != "administrator" and item.requester_id != user.id and item.assigned_to_id != user.id:
+    if (
+        user.role != "administrator"
+        and item.requester_id != user.id
+        and item.assigned_to_id != user.id
+    ):
         raise HTTPException(status_code=404, detail="Assistance request not found.")
     return AssistanceDetail(
         request=await _summary(item, session),
@@ -134,7 +138,10 @@ async def reply_to_assistance(
     if item is None:
         raise HTTPException(status_code=404, detail="Assistance request not found.")
     if user.role != "administrator" and item.assigned_to_id != user.id:
-        raise HTTPException(status_code=403, detail="Only the administrator or assigned person can reply.")
+        raise HTTPException(
+            status_code=403,
+            detail="Only the administrator or assigned person can reply.",
+        )
     content = payload.content.strip()
     if len(content) < 3:
         raise HTTPException(status_code=422, detail="Reply must contain at least three characters.")

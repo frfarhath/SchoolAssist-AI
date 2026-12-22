@@ -539,3 +539,30 @@ After the first administrator signs in, open **Staff accounts** to create Teache
 - Query history is scoped to the signed-in user, while Administrators can review all recorded questions. Human-in-the-loop run references are checked against their recorded owner; Administrators can review the shared queue.
 - The final active Administrator cannot be demoted or deactivated.
 - Resend delivery failure does not delete the account; the administrator can retry the invitation from Staff accounts.
+
+
+## Persistent AI conversations and human assistance
+
+Administrators, staff and teachers each have private, persistent AI conversations. The chat sidebar lists that user's previous conversations; starting a new chat creates a separate conversation. Messages are stored in PostgreSQL and the conversation endpoint uses the existing LangGraph Agentic RAG workflow.
+
+The agent continues to analyze the question, plan and retry retrieval within configured bounds, evaluate evidence, generate grounded answers and validate citations. If it cannot establish sufficient evidence, it records a human-assistance request linked to the original conversation.
+
+Administrators can view the assistance inbox, reply directly or assign a request to an active staff member or teacher. Assigned users can respond in the same conversation. The requester sees the human response in their original chat. Human replies are not automatically added to the document knowledge base.
+
+### Conversation and assistance endpoints
+
+- `GET/POST /api/v1/conversations`
+- `GET /api/v1/conversations/{conversation_id}`
+- `POST /api/v1/conversations/{conversation_id}/messages`
+- `GET /api/v1/assistance`
+- `GET /api/v1/assistance/{request_id}`
+- `POST /api/v1/assistance/{request_id}/assign` (administrator only)
+- `POST /api/v1/assistance/{request_id}/reply` (administrator or assigned person)
+
+After pulling the update, apply the database migration:
+
+```powershell
+uv run alembic upgrade head
+```
+
+The GitHub Actions quality workflow checks backend linting, typing and tests, validates the evaluation corpus, and builds the frontend with TypeScript and Vite.

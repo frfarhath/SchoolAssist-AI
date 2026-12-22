@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+from functools import lru_cache
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -22,6 +24,7 @@ router = APIRouter(prefix="/conversations", tags=["Conversations"])
 Session = Annotated[AsyncSession, Depends(get_db_session)]
 
 
+@lru_cache
 def get_workflow() -> AgenticRAGWorkflow:
     return create_agentic_rag_workflow()
 
@@ -127,10 +130,16 @@ async def send_message(
 ) -> ConversationDetail:
     conversation = await _accessible_conversation(conversation_id, user, session)
     if conversation.owner_id != user.id:
-        raise HTTPException(status_code=403, detail="Only the conversation owner can message the AI.")
+        raise HTTPException(
+            status_code=403,
+            detail="Only the conversation owner can message the AI.",
+        )
     content = payload.content.strip()
     if len(content) < 3:
-        raise HTTPException(status_code=422, detail="Message must contain at least three characters.")
+        raise HTTPException(
+            status_code=422,
+            detail="Message must contain at least three characters.",
+        )
 
     session.add(
         ConversationMessage(
@@ -151,7 +160,10 @@ async def send_message(
     except Exception as exc:
         raise HTTPException(
             status_code=502,
-            detail="SchoolAssist could not complete this response. Your message is saved; please retry.",
+            detail=(
+                "SchoolAssist could not complete this response. "
+                "Your message is saved; please retry."
+            ),
         ) from exc
 
     answer_data: dict[str, Any] = answer.model_dump(mode="json")
@@ -178,9 +190,21 @@ async def send_message(
                     conversation_id=conversation.id,
                     requester_id=user.id,
                     status="pending",
-                    reason=answer.escalation_reason or "The AI could not verify an answer from school documents.",
+                    reason=(
+                        answer.escalation_reason
+                        or "The AI could not verify an answer from school documents."
+                    ),
                 )
             )
+        elif existing.status in {"answered", "closed"}:
+            existing.status = "pending"
+            existing.assigned_to_id = None
+            existing.reason = (
+                answer.escalation_reason
+                or "The AI could not verify an answer from school documents."
+            )
+            existing.answered_at = None
+            existing.updated_at = datetime.now(UTC)
     await session.commit()
     await session.refresh(conversation)
     return await _detail(conversation, session)
