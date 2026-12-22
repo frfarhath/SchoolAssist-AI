@@ -434,15 +434,53 @@ tool-use or HITL assertions remain explicitly marked for human adjudication.
 
 The observability package is located in `backend/app/observability/`.
 
-Structured JSON telemetry is emitted for baseline RAG and agentic
-workflow execution. Allowlisted attributes include duration, evidence
-counts, retries, confidence and execution outcomes. Arbitrary student
-questions, answers and retrieved document content are not accepted as
+Structured JSON telemetry provides application-level visibility into baseline
+RAG and agentic workflow execution. Allowlisted attributes include duration,
+evidence counts, retries, confidence and execution outcomes. Arbitrary student
+questions, answers and retrieved document content are not accepted as custom
 telemetry attributes.
 
-These logs provide application-level execution visibility. Centralized
-monitoring, distributed tracing and production metrics infrastructure
-remain future deployment concerns.
+#### LangSmith tracing
+
+Optional distributed tracing is integrated with LangSmith:
+
+- LangGraph workflow execution is traced through a shared tracing context.
+- Groq-compatible OpenAI API calls are instrumented using LangSmith's
+  `wrap_openai` integration.
+- Traces are grouped under the `schoolassist-agentic-rag` project by default.
+- The LangSmith client is cached to avoid repeated initialization.
+- Tracing is disabled when configuration is absent or disabled. Client
+  initialization failures are logged without exposing credentials.
+
+Configure tracing through environment variables:
+
+```env
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=your_langsmith_api_key
+LANGSMITH_PROJECT=schoolassist-agentic-rag
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+```
+
+Set `LANGSMITH_TRACING=false` to disable tracing. Keep the API key in the
+local environment; never commit real credentials.
+
+#### Privacy and verification
+
+The LangSmith client is configured with `hide_inputs=True` and
+`hide_outputs=True` to prevent model inputs and outputs from being captured
+by the tracing client. Do not use real student questions, personal information
+or confidential documents for manual tracing verification. Use synthetic test
+data.
+
+Run the focused tracing tests from the repository root:
+
+```powershell
+uv run pytest backend/tests/unit/test_langsmith_tracing.py -q
+```
+
+Inspect the configured project in the
+[LangSmith dashboard](https://smith.langchain.com/).
+
 
 ### Phase 9 validation
 

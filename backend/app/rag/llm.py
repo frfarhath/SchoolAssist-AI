@@ -2,6 +2,7 @@
 import json
 from typing import Any, Protocol, cast
 
+from langsmith.wrappers import wrap_openai
 from openai import AsyncOpenAI, BadRequestError
 from pydantic import BaseModel
 
@@ -53,9 +54,11 @@ class GroqAnswerGenerator:
             raise ValueError("Groq model cannot be empty.")
 
         self.model = model
-        self._client = AsyncOpenAI(
-            api_key=api_key,
-            base_url=self.BASE_URL,
+        self._client = wrap_openai(
+            AsyncOpenAI(
+                api_key=api_key,
+                base_url=self.BASE_URL,
+            )
         )
 
     async def generate(self, system_message: str, user_message: str) -> str:
