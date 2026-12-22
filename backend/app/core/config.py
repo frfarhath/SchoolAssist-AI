@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-20b"
 
+    langsmith_tracing: bool = False
+    langsmith_api_key: SecretStr | None = None
+    langsmith_project: str = "schoolassist-agentic-rag"
+    langsmith_endpoint: str = "https://api.smith.langchain.com"
+
     rag_top_k: int = Field(default=5, ge=1, le=20)
     rag_min_similarity: float = Field(default=0.25, ge=0.0, le=1.0)
     rag_agent_max_retries: int = Field(default=2, ge=0, le=3)

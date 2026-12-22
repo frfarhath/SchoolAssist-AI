@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ValidationError
 
 from app.observability.events import log_event
+from app.observability.langsmith_tracing import langsmith_trace_context
 from app.prompts.registry import PromptRegistry
 from app.rag.exceptions import AnswerGenerationError
 from app.rag.llm import AnswerGenerator
@@ -389,7 +390,8 @@ class AgenticRAGWorkflow:
                 "confidence": 0.0,
             }
 
-            result = await self.graph.ainvoke(initial_state)
+            with langsmith_trace_context():
+                result = await self.graph.ainvoke(initial_state)
             response = result.get("response")
 
             if response is None:
