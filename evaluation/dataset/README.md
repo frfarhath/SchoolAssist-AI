@@ -9,7 +9,7 @@ This package is designed for the current `frfarhath/SchoolAssist-AI` evaluation 
 - Stable document register using RIS document IDs.
 - 60 retrieval cases and 60 answer-quality cases (36 development / 12 validation / 12 held-out test).
 - 40 agentic workflow scenarios (24 development / 8 validation / 8 held-out test).
-- 50 application/security scenarios with an observations template.
+- 54 application/security scenarios with an observations template.
 - Split manifests and a CLI wrapper.
 
 ## Source PDFs
@@ -71,7 +71,7 @@ uv run python evaluation/dataset/scripts/run_benchmarks.py all --root evaluation
 
 ## Application security scenarios
 
-The 50 scenarios describe API method/path, role, authentication state and expected HTTP status. The framework scores **observed** HTTP statuses; it does not execute the API requests itself.
+The 54 scenarios describe API method/path, role, authentication state and expected HTTP status. The framework scores **observed** HTTP statuses; it does not execute the API requests itself.
 
 1. Execute each scenario against an isolated test database and known test accounts.
 2. Record the observed HTTP status for each scenario in `datasets/application/observations.json`.

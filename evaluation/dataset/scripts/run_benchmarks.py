@@ -1,9 +1,14 @@
-from __future__ import annotations
+﻿from __future__ import annotations
+
+import importlib
 import sys
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
-from app.evaluation.cli import main
+
+main = importlib.import_module("app.evaluation.cli").main
+
 if __name__ == "__main__":
     raise SystemExit(main())

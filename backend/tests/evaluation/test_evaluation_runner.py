@@ -20,41 +20,41 @@ def test_committed_benchmark_datasets_are_populated_and_valid() -> None:
     answers = load_jsonl(paths.answer_dataset, AnswerBenchmarkCase)
     workflow = load_jsonl(paths.workflow_dataset, WorkflowBenchmarkCase)
 
-    assert len(retrieval) == 30
-    assert len(answers) == 30
-    assert len(workflow) == 25
-    assert len(filter_split(retrieval, "development")) == 18
-    assert len(filter_split(answers, "validation")) == 6
-    assert len(filter_split(workflow, "test")) == 5
+    assert len(retrieval) == 60
+    assert len(answers) == 60
+    assert len(workflow) == 40
+    assert len(filter_split(retrieval, "development")) == 36
+    assert len(filter_split(answers, "validation")) == 12
+    assert len(filter_split(workflow, "test")) == 8
 
 
 def test_validation_command_checks_split_manifests_and_original_pdfs() -> None:
     result = validate_datasets(EvaluationPaths(ROOT / "evaluation"))
     assert result["status"] == "valid"
     assert result["datasets"] == {
-        "retrieval": 30,
-        "answers": 30,
-        "agentic": 25,
-        "application": 12,
+        "retrieval": 60,
+        "answers": 60,
+        "agentic": 40,
+        "application": 54,
     }
     assert result["source_documents"] == 15
     assert result["source_pdf_files"] == 15
     assert result["verified_pdf_sha256"] == 15
     assert result["verified_extracted_text_files"] == 15
     assert result["splits"]["development"] == {
-        "retrieval": 18,
-        "answers": 18,
-        "agentic": 15,
+        "retrieval": 36,
+        "answers": 36,
+        "agentic": 24,
     }
     assert result["splits"]["validation"] == {
-        "retrieval": 6,
-        "answers": 6,
-        "agentic": 5,
+        "retrieval": 12,
+        "answers": 12,
+        "agentic": 8,
     }
     assert result["splits"]["test"] == {
-        "retrieval": 6,
-        "answers": 6,
-        "agentic": 5,
+        "retrieval": 12,
+        "answers": 12,
+        "agentic": 8,
     }
 
 

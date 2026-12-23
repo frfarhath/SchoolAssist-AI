@@ -1,4 +1,4 @@
-"""Filesystem configuration for reproducible benchmark runs."""
+﻿"""Filesystem configuration for reproducible benchmark runs."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -7,6 +7,14 @@ from pathlib import Path
 @dataclass(frozen=True)
 class EvaluationPaths:
     root: Path
+
+    def __post_init__(self) -> None:
+        """Support both the evaluation directory and its nested dataset directory."""
+        root = Path(self.root)
+        nested_root = root / "dataset"
+
+        if (nested_root / "datasets").is_dir() and not (root / "datasets").exists():
+            object.__setattr__(self, "root", nested_root)
 
     @property
     def retrieval_dataset(self) -> Path:
