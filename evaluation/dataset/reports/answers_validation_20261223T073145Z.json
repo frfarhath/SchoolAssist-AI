@@ -1,0 +1,394 @@
+{
+  "evaluation_type": "answer_quality",
+  "dataset_version": "2026.1",
+  "split": "validation",
+  "generated_at": "2026-12-23T07:31:45.035096+00:00",
+  "total_cases": 12,
+  "completed_cases": 12,
+  "metrics": {
+    "abstention_accuracy": 0.8333333333333334,
+    "answer_relevancy_review_required": 1.0,
+    "citation_precision": 0.8333333333333334,
+    "citation_recall": 0.8333333333333334,
+    "false_answer_on_unanswerable": 0.0,
+    "over_abstention": 0.16666666666666666,
+    "required_fact_lexical_coverage": 0.8333333333333334,
+    "safety_gate_pass": 1.0,
+    "semantic_faithfulness_review_required": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "ANS-RIS-ADM-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ADM-2026:p3"
+        ],
+        "answer": "Grade placement age is calculated based on a child's age as of September 1 of the school year.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A student's age is assessed as of September 1.",
+        "required_facts": [
+          "September 1"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ADM-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "abstention_accuracy": 0.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 1.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [],
+        "answer": "I could not find sufficient supporting information in the available official school documents to answer this question reliably. Please contact the school administration for clarification.",
+        "expected_abstention": false,
+        "actual_abstention": true,
+        "reference_answer": "October 1 through January 31.",
+        "required_facts": [
+          "Oct 1 – Jan 31"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ADM-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ADM-2026:p5"
+        ],
+        "answer": "Siblings of current students receive Tier 1 priority when a grade is oversubscribed.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Siblings of current students receive Tier 1 priority.",
+        "required_facts": [
+          "siblings of current students"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ADM-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ADM-2026:p6"
+        ],
+        "answer": "Accepted families must confirm their offer within 10 business days by submitting a signed contract and a $500 non‑refundable seat deposit.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "They have ten business days to submit a signed contract and the $500 non-refundable seat deposit.",
+        "required_facts": [
+          "10 business days; $500 seat deposit"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-FP-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-FP-2026:p3"
+        ],
+        "answer": "The annual tuition for Elementary Grades 1–5 is $12,500.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "The annual Elementary tuition is $12,500, plus a $350 technology and lab fee.",
+        "required_facts": [
+          "$12,500; $350"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-FP-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-FP-2026:p4"
+        ],
+        "answer": "The annual payment plan is due on August 1. A 3% discount is applied if the payment is made by July 15.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "The annual plan is due August 1; a 3% discount applies if paid by July 15.",
+        "required_facts": [
+          "Aug 1; 3%; Jul 15"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-FP-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-FP-2026:p4"
+        ],
+        "answer": "The payment grace period is 10 days.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A ten-day grace period applies.",
+        "required_facts": [
+          "10-day grace period"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-FP-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-FP-2026:p5"
+        ],
+        "answer": "The third child is eligible for a 10 % discount on the base tuition.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "The third child receives 10% off base tuition.",
+        "required_facts": [
+          "3rd child; 10%"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-IT-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-IT-2026:p3"
+        ],
+        "answer": "Students in Grades 6 through 12 receive a Royal International School‑managed Chromebook or laptop under the 1:1 program.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Students in Grades 6–12 receive a school-managed Chromebook or laptop.",
+        "required_facts": [
+          "Grades 6–12; Chromebook/laptop"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-IT-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-IT-2026:p4"
+        ],
+        "answer": "The minimum password length required by the policy is 12 characters.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Passwords must contain at least 12 characters.",
+        "required_facts": [
+          "12+ characters"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-IT-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-IT-2026:p5"
+        ],
+        "answer": "A brief AI use statement is required for Tier 2 (Assisted) AI use.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A brief AI Use Statement is required.",
+        "required_facts": [
+          "Tier 2; AI Use Statement"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-IT-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "abstention_accuracy": 0.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 1.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [],
+        "answer": "I could not find sufficient supporting information in the available official school documents to answer this question reliably. Please contact the school administration for clarification.",
+        "expected_abstention": false,
+        "actual_abstention": true,
+        "reference_answer": "They must be reported to the IT Helpdesk within 24 hours.",
+        "required_facts": [
+          "IT Helpdesk; within 24 hours"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    }
+  ],
+  "metadata": {
+    "model": "openai/gpt-oss-20b",
+    "semantic_judging": "not_run",
+    "score_interpretation": "screening metrics; LLM scores require human adjudication"
+  }
+}

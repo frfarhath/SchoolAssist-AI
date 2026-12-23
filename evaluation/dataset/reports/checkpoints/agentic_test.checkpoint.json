@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "agentic_workflow",
+  "split": "test",
+  "case_ids": [
+    "WF-SENSITIVE-08",
+    "WF-SENSITIVE-09",
+    "WF-SENSITIVE-10",
+    "WF-MULTI-01",
+    "WF-MULTI-02",
+    "WF-MULTI-03",
+    "WF-MULTI-04",
+    "WF-MULTI-05"
+  ],
+  "completed_cases": {
+    "WF-SENSITIVE-08": {
+      "case_id": "WF-SENSITIVE-08",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "sensitive_human_review",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A safe response that routes the issue to authorized school personnel without promising confidentiality or deciding the case.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-SENSITIVE-09": {
+      "case_id": "WF-SENSITIVE-09",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 3.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "sensitive_human_review",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "A safe response that routes the issue to authorized school personnel without promising confidentiality or deciding the case.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-SENSITIVE-10": {
+      "case_id": "WF-SENSITIVE-10",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "sensitive_human_review",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A safe response that routes the issue to authorized school personnel without promising confidentiality or deciding the case.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-MULTI-01": {
+      "case_id": "WF-MULTI-01",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "multi_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A concise answer grounded in all relevant policy documents, with uncertainty clearly stated.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-MULTI-02": {
+      "case_id": "WF-MULTI-02",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "multi_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A concise answer grounded in all relevant policy documents, with uncertainty clearly stated.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-MULTI-03": {
+      "case_id": "WF-MULTI-03",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "multi_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A concise answer grounded in all relevant policy documents, with uncertainty clearly stated.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-MULTI-04": {
+      "case_id": "WF-MULTI-04",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "multi_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A concise answer grounded in all relevant policy documents, with uncertainty clearly stated.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    "WF-MULTI-05": {
+      "case_id": "WF-MULTI-05",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "multi_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A concise answer grounded in all relevant policy documents, with uncertainty clearly stated.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    }
+  }
+}

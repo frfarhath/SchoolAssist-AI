@@ -1,0 +1,34 @@
+{
+  "retrieval_cases": 60,
+  "answer_cases": 60,
+  "agentic_cases": 40,
+  "application_scenarios": 54,
+  "source_pdfs": 15,
+  "page_counts": {
+    "RIS-SH-2026": 10,
+    "RIS-ATT-2026": 7,
+    "RIS-LV-2026": 6,
+    "RIS-EX-2026": 7,
+    "RIS-AR-2026": 6,
+    "RIS-CC-2026": 6,
+    "RIS-DP-2026": 5,
+    "RIS-WS-2026": 7,
+    "RIS-TSH-2026": 7,
+    "RIS-ADM-2026": 6,
+    "RIS-FP-2026": 5,
+    "RIS-IT-2026": 6,
+    "RIS-TR-2026": 6,
+    "RIS-HS-2026": 6,
+    "RIS-PCE-2026": 6
+  },
+  "retrieval_splits": {
+    "development": 36,
+    "validation": 12,
+    "test": 12
+  },
+  "agentic_splits": {
+    "development": 24,
+    "validation": 8,
+    "test": 8
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "manifest_version": "2026.1",
+  "source_collection": "Royal International School Policy Collection",
+  "academic_year": "2026-2027",
+  "combined_source_sha256": "d6ede22cbe06c1f216890311996c4ec35da4a468839b553c71cb0b4c4f6ee54f",
+  "combined_source_page_count": 96,
+  "documents": [
+    {
+      "document_id": "RIS-SH-2026",
+      "source_pdf": "01_Student_Handbook.pdf",
+      "sha256": "1cc6224cb976423a40db0e94de24ea6f907bebda5c2aad6a6f7eccc11054d628",
+      "page_count": 10,
+      "extracted_text_file": "dataset/documents/extracted_text/01_Student_Handbook.txt",
+      "title": "Student Handbook",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-ATT-2026",
+      "source_pdf": "02_Student_Attendance_Policy.pdf",
+      "sha256": "cc4ee4de2ec44c41fce72bd8fd772543b64716ac3e20c50ec18865ada6d3b0d1",
+      "page_count": 7,
+      "extracted_text_file": "dataset/documents/extracted_text/02_Student_Attendance_Policy.txt",
+      "title": "Student Attendance Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-LV-2026",
+      "source_pdf": "03_Student_Leave_Policy.pdf",
+      "sha256": "7310374701cc36590fb302b99508b6a664b218d0862c96bb7af3fd3a1e805204",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/03_Student_Leave_Policy.txt",
+      "title": "Student Leave Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-EX-2026",
+      "source_pdf": "04_Examination_and_Assessment_Policy.pdf",
+      "sha256": "5f18d873a27f9fce1a8ccc74acf05336ad52b584980fc3cbc28a223a0537865b",
+      "page_count": 7,
+      "extracted_text_file": "dataset/documents/extracted_text/04_Examination_and_Assessment_Policy.txt",
+      "title": "Examination & Assessment Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-AR-2026",
+      "source_pdf": "05_Academic_Rules_and_Regulations.pdf",
+      "sha256": "b2bfe924870d821ebd836bbfdf0492635aede06fe1e7fdf21008a5a5582ff58b",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/05_Academic_Rules_and_Regulations.txt",
+      "title": "Academic Rules & Regulations",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-CC-2026",
+      "source_pdf": "06_Student_Code_of_Conduct.pdf",
+      "sha256": "cef2501fd46594bd356b8902d3f124a9b192bdf952015147c771bc7f2145ccc1",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/06_Student_Code_of_Conduct.txt",
+      "title": "Student Code of Conduct",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-DP-2026",
+      "source_pdf": "07_Disciplinary_Procedures_Policy.pdf",
+      "sha256": "fa09ae3b0f1e0c9479e3a44f587e0a2c138360bd4faf86288ba5bde47af4f9e3",
+      "page_count": 5,
+      "extracted_text_file": "dataset/documents/extracted_text/07_Disciplinary_Procedures_Policy.txt",
+      "title": "Disciplinary Procedures Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-WS-2026",
+      "source_pdf": "08_Student_Welfare_and_Safeguarding_Policy.pdf",
+      "sha256": "ad70ed0b1a944e57652bd805c5e8f9923780f3f4b8adcc7196bbdbdbda71d707",
+      "page_count": 7,
+      "extracted_text_file": "dataset/documents/extracted_text/08_Student_Welfare_and_Safeguarding_Policy.txt",
+      "title": "Student Welfare & Safeguarding Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-TSH-2026",
+      "source_pdf": "09_Teacher_and_Staff_Handbook.pdf",
+      "sha256": "8290b7b24648773fa6e0d6005e69ab624bdf2cf1a67878c3f51a4e66ff2f9fb5",
+      "page_count": 7,
+      "extracted_text_file": "dataset/documents/extracted_text/09_Teacher_and_Staff_Handbook.txt",
+      "title": "Teacher & Staff Handbook",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-ADM-2026",
+      "source_pdf": "10_Admissions_and_Enrollment_Policy.pdf",
+      "sha256": "30412dc406ea1de64e50e39dadb6d15ac9cf6b51f4298a287247d2c15d51cc6d",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/10_Admissions_and_Enrollment_Policy.txt",
+      "title": "Admissions & Enrollment Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-FP-2026",
+      "source_pdf": "11_School_Fees_and_Payment_Policy.pdf",
+      "sha256": "6fc056c95cfec93f0c08e8aa7177792d6e969cfbeedcba0fe4ce053c7d53298f",
+      "page_count": 5,
+      "extracted_text_file": "dataset/documents/extracted_text/11_School_Fees_and_Payment_Policy.txt",
+      "title": "School Fees & Payment Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-IT-2026",
+      "source_pdf": "12_IT_and_Acceptable_Use_Policy.pdf",
+      "sha256": "90ef6b554331420b4fb567ab74ee94ec47173679bbb226cfc0a2d91273d91278",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/12_IT_and_Acceptable_Use_Policy.txt",
+      "title": "IT & Acceptable Use Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-TR-2026",
+      "source_pdf": "13_School_Transport_and_Bus_Safety_Policy.pdf",
+      "sha256": "4ae6d918bbffc1f54488a19cf4aa4fcbef825a7063c94b5271ffc8f489414732",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/13_School_Transport_and_Bus_Safety_Policy.txt",
+      "title": "School Transport & Bus Safety Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-HS-2026",
+      "source_pdf": "14_Health_Safety_and_Emergency_Policy.pdf",
+      "sha256": "e3dde90389d72490ec2cf55fea4f117ddaa256171a74cbc4b4e2be218b6f23fc",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/14_Health_Safety_and_Emergency_Policy.txt",
+      "title": "Health, Safety & Emergency Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    },
+    {
+      "document_id": "RIS-PCE-2026",
+      "source_pdf": "15_Parent_and_Community_Engagement_Policy.pdf",
+      "sha256": "f7d60e1ae93fa20a3687a9dfdb1b4058b30ef54c3db8e345de9ab34aa5a5cddc",
+      "page_count": 6,
+      "extracted_text_file": "dataset/documents/extracted_text/15_Parent_and_Community_Engagement_Policy.txt",
+      "title": "Parent & Community Engagement Policy",
+      "academic_year": "2026-2027",
+      "version": "3.0"
+    }
+  ]
+}

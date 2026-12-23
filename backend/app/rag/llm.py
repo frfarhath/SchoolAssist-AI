@@ -134,12 +134,16 @@ class GroqAnswerGenerator:
 
             except BadRequestError as exc:
                 error_code = getattr(exc, "code", None)
-                is_parse_failure = (
-                    error_code == "output_parse_failed"
-                    or "output_parse_failed" in str(exc)
+                error_text = str(exc).lower()
+                compatibility_errors = {
+                    "output_parse_failed",
+                    "json_validate_failed",
+                }
+                is_compatibility_failure = (
+                    error_code in compatibility_errors
+                    or any(code in error_text for code in compatibility_errors)
                 )
-
-                if not is_parse_failure:
+                if not is_compatibility_failure:
                     raise
 
                 # Compatibility fallback for models that fail Groq's

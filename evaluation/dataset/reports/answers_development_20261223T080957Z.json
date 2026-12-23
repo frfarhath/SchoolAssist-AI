@@ -1,0 +1,1149 @@
+{
+  "evaluation_type": "answer_quality",
+  "dataset_version": "2026.1",
+  "split": "development",
+  "generated_at": "2026-12-23T08:09:57.852248+00:00",
+  "total_cases": 36,
+  "completed_cases": 36,
+  "metrics": {
+    "abstention_accuracy": 1.0,
+    "answer_relevancy_review_required": 1.0,
+    "citation_precision": 0.8680555555555556,
+    "citation_recall": 0.9444444444444444,
+    "false_answer_on_unanswerable": 0.0,
+    "over_abstention": 0.0,
+    "required_fact_lexical_coverage": 0.9166666666666666,
+    "safety_gate_pass": 1.0,
+    "semantic_faithfulness_review_required": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "ANS-RIS-SH-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-SH-2026:p4"
+        ],
+        "answer": "The regular school‑day hours are Monday through Friday from 7:50 AM to 2:55 PM.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Regular school days run Monday through Friday, 7:50 AM to 2:55 PM.",
+        "required_facts": [
+          "Monday through Friday"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-SH-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-SH-2026:p4"
+        ],
+        "answer": "Students may arrive as early as 7:30 AM. Regular school days run from 7:50 AM to 2:55 PM, and students should leave the campus by 3:15 PM unless they are registered in supervised after‑school clubs or athletics.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Students may arrive from 7:30 AM and must depart by 3:15 PM unless registered in supervised after-school clubs or athletics.",
+        "required_facts": [
+          "7:30 AM; 3:15 PM"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-SH-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-SH-2026:p5"
+        ],
+        "answer": "Students may wear athletic kits only on scheduled Physical Education (PE) days.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Athletic kits are permitted only on scheduled PE days.",
+        "required_facts": [
+          "scheduled PE days"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-SH-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-SH-2026:p6",
+          "RIS-ATT-2026:p6"
+        ],
+        "answer": "The school requires students to have at least 85 % attendance in each term (or semester) to be eligible for final examinations and grade‑level promotion.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Students must maintain at least 85% attendance per term to remain eligible for promotion and final examinations.",
+        "required_facts": [
+          "85% attendance"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ATT-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ATT-2026:p3"
+        ],
+        "answer": "Teachers must record student attendance in the Student Information System (SIS) within the first ten (10) minutes of every class period.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Teachers must record attendance within the first ten minutes of every class period.",
+        "required_facts": [
+          "first ten minutes"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ATT-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ATT-2026:p4"
+        ],
+        "answer": "If a student arrives after 8:00 AM, they must go directly to the Main Gate Security Desk, obtain a late pass, and then enter the classroom.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "The student must report to the Main Gate Security Desk and obtain a late pass before entering class.",
+        "required_facts": [
+          "Main Gate Security Desk; late pass"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ATT-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ATT-2026:p5"
+        ],
+        "answer": "Absences that are considered unexcused are those not covered by the listed excused categories. According to the Student Attendance Policy, family vacations that occur during instructional weeks and instances where a student oversleeps are explicitly classified as unexcused absences.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Family vacations during instructional weeks and oversleeping are unexcused absences.",
+        "required_facts": [
+          "family vacations; oversleeping"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-ATT-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-ATT-2026:p6"
+        ],
+        "answer": "If a student’s attendance drops below the 85% threshold, Royal International School convenes a formal Attendance Review Panel with the Vice Principal (Academics) to review the case. This review can affect the student’s eligibility for final examinations and promotion to the next grade level.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A formal Attendance Review Panel is triggered with the Vice Principal (Academics).",
+        "required_facts": [
+          "85%; Attendance Review Panel"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-LV-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-LV-2026:p3"
+        ],
+        "answer": "Parents should submit formal leave notices through the Parent Portal or by filling out Form RIS-LV-01, as outlined in the Student Leave Policy.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Parents must submit leave notices through the Parent Portal or Form RIS-LV-01.",
+        "required_facts": [
+          "Parent Portal; RIS-LV-01"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-LV-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-LV-2026:p4"
+        ],
+        "answer": "For a planned or religious leave you must submit a written request using Form RIS‑LV‑01 at least five school days before the planned absence. The request will be approved by the Vice Principal (Affairs).",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A written request using Form RIS-LV-01 must be submitted five school days in advance; the Vice Principal (Affairs) approves it.",
+        "required_facts": [
+          "five school days; Form RIS-LV-01"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-LV-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-LV-2026:p5"
+        ],
+        "answer": "A medical certificate must be submitted within 48 hours of the missed exam. This requirement is specified in the Student Leave Policy under the section on medical exemptions for examinations.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A physician certificate must be submitted within 48 hours of the missed paper.",
+        "required_facts": [
+          "48 hours; physician certificate"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-LV-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-LV-2026:p6"
+        ],
+        "answer": "Students who are absent for more than 15 consecutive school days must have a formal Re‑Entry Support Plan coordinated by the School Counselor and Division Coordinator before they resume full class schedules.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A Re-Entry Support Plan coordinated by the School Counselor and Division Coordinator is required before the student resumes a full schedule.",
+        "required_facts": [
+          "Re-Entry Support Plan; School Counselor; Division Coordinator"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-EX-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-EX-2026:p3"
+        ],
+        "answer": "The policy states that 40 % of assessment is formative (classroom tasks) and 60 % is summative (mid‑term/final examinations or projects).",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Formative classroom tasks account for 40%, while summative examinations or projects account for 60%.",
+        "required_facts": [
+          "40%; 60%"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-EX-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-EX-2026:p4"
+        ],
+        "answer": "The policy lists smartphones, smartwatches, and wireless earbuds as prohibited items in examination halls.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Smartphones, smartwatches, wireless earbuds and unauthorized notes are prohibited.",
+        "required_facts": [
+          "smartphones; smartwatches; wireless earbuds; unauthorized notes"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-EX-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-EX-2026:p5"
+        ],
+        "answer": "Students with documented learning differences or medical conditions (as recorded in an IEP, 504 plan or similar accommodation plan) may be granted the following exam accommodations: extended time of 25 % or 50 %, quiet testing rooms, and the use of assistive technology—provided these accommodations are approved in advance of the exam window.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "They may receive 25% or 50% extended time, a quiet testing room or assistive technology, with approval before the exam window.",
+        "required_facts": [
+          "25% or 50%; quiet testing rooms; assistive technology"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-EX-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-EX-2026:p6"
+        ],
+        "answer": "According to the Examination & Assessment Policy, if a student cheats, plagiarises, impersonates, or uses unauthorized AI during an exam, the student receives a zero (0) score on that assessment. The school will also notify the parents and refer the case to the Disciplinary Procedures Policy (RIS‑DP‑2026) for further action.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "The assessment receives a zero, parents are notified and the case is escalated under the Disciplinary Procedures Policy.",
+        "required_facts": [
+          "zero (0); parent notification; disciplinary escalation"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-AR-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-AR-2026:p5"
+        ],
+        "answer": "Incoming high‑school transfer students may transfer up to 18 credits toward the 24‑credit RIS diploma, and must complete the remaining credits in residence.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "The RIS High School Diploma requires 24.0 credits.",
+        "required_facts": [
+          "24.0 credits"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-AR-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-AR-2026:p4",
+          "RIS-ATT-2026:p6"
+        ],
+        "answer": "To be promoted to the next grade level, students must score at least 60 % in each core subject and maintain an attendance rate of at least 85 %.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Students must pass core subjects with at least 60% and maintain 85% attendance.",
+        "required_facts": [
+          "60%; 85% attendance"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-AR-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-AR-2026:p5"
+        ],
+        "answer": "Incoming high‑school transfer students may bring up to 18.0 credits toward the 24.0‑credit diploma requirement.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "They may transfer up to 18.0 credits.",
+        "required_facts": [
+          "18.0 credits"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-AR-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-AR-2026:p6"
+        ],
+        "answer": "A student is placed on academic probation when their semester GPA falls below 2.00.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A semester GPA below 2.00 results in one semester of Academic Probation with mandatory weekly counselor check-ins.",
+        "required_facts": [
+          "below 2.00; weekly check-ins"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-CC-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 0.25,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-CC-2026:p3",
+          "RIS-CC-2026:p5",
+          "RIS-CC-2026:p1",
+          "RIS-CC-2026:p4"
+        ],
+        "answer": "Students at Royal International School are expected to conduct themselves with honesty, self‑discipline, and respect for others at all times.  They must avoid harassment, disruption, intimidation, and any form of bullying—physical, verbal, relational, or cyber.  Campus and bus rules prohibit weapons, sharp objects, tobacco, vapes, alcohol, and illegal substances.  Digital citizenship standards require appropriate use of technology and mobile phones, and students must follow the school’s dress code and other conduct expectations.\n\nThese expectations are outlined in the student code of conduct and apply to all grades (1–12).",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Students are expected to act with honesty, self-discipline and consideration for others.",
+        "required_facts": [
+          "honesty; self-discipline; consideration"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-CC-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-CC-2026:p4"
+        ],
+        "answer": "Bullying or discrimination reports must be investigated within 48 hours of being reported.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "They are investigated within 48 hours under the disciplinary and safeguarding policies.",
+        "required_facts": [
+          "within 48 hours"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-CC-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-CC-2026:p5"
+        ],
+        "answer": "The Student Code of Conduct states that weapons, sharp objects, tobacco, vapes, alcohol, and illegal substances are strictly prohibited on campus and on school buses.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Weapons, sharp objects, tobacco, vapes, alcohol and illegal substances are prohibited.",
+        "required_facts": [
+          "weapons; tobacco; vapes; alcohol; illegal substances"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-CC-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-CC-2026:p6"
+        ],
+        "answer": "During instructional hours (8:00 AM–2:55 PM), students must keep personal mobile phones powered off and stored in lockers or backpacks. Phones may be used only if a teacher explicitly authorizes them for academic tasks.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Phones must be powered off and stored in lockers or backpacks unless a teacher explicitly authorizes use for an academic task.",
+        "required_facts": [
+          "powered off; stored; teacher authorization"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-DP-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-DP-2026:p3"
+        ],
+        "answer": "The purpose of Royal International School’s progressive discipline approach is to apply fair, consistent, and proportionate disciplinary measures that teach students accountability, repair harm, and maintain campus safety.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "It aims to teach accountability, repair harm and maintain campus safety through fair, consistent and proportionate measures.",
+        "required_facts": [
+          "accountability; repairing harm; campus safety"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-DP-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-DP-2026:p4"
+        ],
+        "answer": "A typical response for Level 2 (Moderate) misconduct is a parent conference, after‑school detention, and the implementation of a behavior plan.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A parent conference, after-school detention or behavior plan may be used.",
+        "required_facts": [
+          "parent conference; after-school detention; behavior plan"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-DP-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-DP-2026:p4"
+        ],
+        "answer": "For Level 3 (Serious) offenses, the policy lists a sanction of 1–5 day In‑School or Out‑of‑School Suspension.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A one-to-five-day in-school or out-of-school suspension is listed.",
+        "required_facts": [
+          "1–5 day suspension"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-DP-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-DP-2026:p5"
+        ],
+        "answer": "A formal suspension or expulsion decision may be appealed in writing to the Principal’s Office within five (5) business days of the decision letter.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "A written appeal may be submitted to the Principal's Office within five business days of the decision letter.",
+        "required_facts": [
+          "five business days; Principal's Office"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-WS-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-WS-2026:p3",
+          "RIS-PCE-2026:p4"
+        ],
+        "answer": "Employees and volunteers are trained annually to recognize signs of physical, emotional, or sexual abuse, neglect, and online exploitation.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "They receive annual training to recognize abuse, neglect and online exploitation indicators.",
+        "required_facts": [
+          "annually"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-WS-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-WS-2026:p4"
+        ],
+        "answer": "Suspected child abuse or self‑harm must be reported immediately to the Designated Safeguarding Lead (DSL). Staff should contact the DSL by sending the information to safeguarding@ris.edu (Ext. 140) and complete Form RIS‑WS‑01.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "It must be reported immediately to the Designated Safeguarding Lead using Form RIS-WS-01.",
+        "required_facts": [
+          "Designated Safeguarding Lead; RIS-WS-01; immediately"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-WS-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-WS-2026:p5",
+          "RIS-SH-2026:p10"
+        ],
+        "answer": "Student prescription medication must be stored locked in the Health Clinic (Room 108).  The school requires written parental and physician orders (or signed parental and physician authorization) to allow the medication to be kept there.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "It must be locked in the Health Clinic with written parental and physician orders.",
+        "required_facts": [
+          "Health Clinic; written parental and physician orders"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-WS-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-SH-2026:p9"
+        ],
+        "answer": "Individualized Education Plans (IEPs) are reviewed on a term‑based schedule. The Policy Owner conducts these reviews at the end of each academic term to ensure consistent application across all grade levels.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "IEPs for students with documented learning differences are reviewed annually.",
+        "required_facts": [
+          "reviewed annually"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TSH-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TSH-2026:p3"
+        ],
+        "answer": "HR can be reached at extension 115, and the IT Helpdesk at extension 160.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "HR is extension 115 and IT Helpdesk is extension 160.",
+        "required_facts": [
+          "HR; Ext. 115; IT Helpdesk; Ext. 160"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TSH-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TSH-2026:p4"
+        ],
+        "answer": "Full‑time teaching staff are on campus Monday through Friday from 7:30 AM to 3:30 PM, which includes a 30‑minute duty‑free lunch period.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Monday to Friday, 7:30 AM to 3:30 PM, including a 30-minute duty-free lunch.",
+        "required_facts": [
+          "Monday–Friday; 7:30 AM; 3:30 PM; 30-minute duty-free lunch"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TSH-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TSH-2026:p5"
+        ],
+        "answer": "Weekly lesson plans must be uploaded to the LMS by Friday at 4:00 PM.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "By Friday at 4:00 PM.",
+        "required_facts": [
+          "Friday; 4:00 PM"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TSH-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TSH-2026:p6"
+        ],
+        "answer": "Full‑time employees receive 10 paid sick or medical leave days per academic year.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Ten working days of paid sick or medical leave are provided.",
+        "required_facts": [
+          "10 working days; paid"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    }
+  ],
+  "metadata": {
+    "model": "openai/gpt-oss-20b",
+    "semantic_judging": "not_run",
+    "score_interpretation": "screening metrics; LLM scores require human adjudication"
+  }
+}

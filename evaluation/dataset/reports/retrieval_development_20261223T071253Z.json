@@ -1,0 +1,1165 @@
+{
+  "evaluation_type": "retrieval",
+  "dataset_version": "2026.1",
+  "split": "development",
+  "generated_at": "2026-12-23T07:12:53.289256+00:00",
+  "total_cases": 36,
+  "completed_cases": 36,
+  "metrics": {
+    "abstention_expected": 0.0,
+    "evidence_coverage": 0.9722222222222222,
+    "mrr": 0.8912037037037037,
+    "ndcg_at_k": 0.9117629394107714,
+    "precision_at_k": 0.19444444444444445,
+    "recall_at_k": 0.9722222222222222,
+    "retrieval_evaluable": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "RET-RIS-SH-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-SH-2026:p4",
+          "RIS-TSH-2026:p4",
+          "RIS-ATT-2026:p5",
+          "RIS-SH-2026:p9",
+          "RIS-ATT-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-SH-2026",
+          "RIS-TSH-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-SH-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-SH-2026:p4",
+          "RIS-SH-2026:p6",
+          "RIS-LV-2026:p5",
+          "RIS-LV-2026:p1",
+          "RIS-LV-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-SH-2026",
+          "RIS-LV-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-SH-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-SH-2026:p5",
+          "RIS-SH-2026:p8",
+          "RIS-SH-2026:p4",
+          "RIS-SH-2026:p9",
+          "RIS-TR-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-SH-2026",
+          "RIS-TR-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-SH-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-ATT-2026:p6",
+          "RIS-SH-2026:p6",
+          "RIS-ATT-2026:p3",
+          "RIS-ATT-2026:p2",
+          "RIS-ATT-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-ATT-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-ATT-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-ATT-2026:p3",
+          "RIS-TSH-2026:p4",
+          "RIS-ATT-2026:p1",
+          "RIS-SH-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-ATT-2026",
+          "RIS-TSH-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-ATT-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-SH-2026:p4",
+          "RIS-ATT-2026:p4",
+          "RIS-ATT-2026:p7",
+          "RIS-TSH-2026:p4",
+          "RIS-ATT-2026:p3"
+        ],
+        "retrieved_document_ids": [
+          "RIS-SH-2026",
+          "RIS-ATT-2026",
+          "RIS-TSH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-ATT-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-ATT-2026:p5",
+          "RIS-ATT-2026:p2",
+          "RIS-ATT-2026:p1",
+          "RIS-SH-2026:p6",
+          "RIS-ATT-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-ATT-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-ATT-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-ATT-2026:p6",
+          "RIS-ATT-2026:p2",
+          "RIS-ATT-2026:p3",
+          "RIS-ATT-2026:p7",
+          "RIS-SH-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-ATT-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-LV-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-LV-2026:p3",
+          "RIS-CC-2026:p5",
+          "RIS-WS-2026:p7",
+          "RIS-SH-2026:p6",
+          "RIS-LV-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-LV-2026",
+          "RIS-CC-2026",
+          "RIS-WS-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-LV-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-LV-2026:p4",
+          "RIS-LV-2026:p1",
+          "RIS-TSH-2026:p6",
+          "RIS-LV-2026:p5",
+          "RIS-SH-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-LV-2026",
+          "RIS-TSH-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-LV-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-LV-2026:p5",
+          "RIS-ATT-2026:p7",
+          "RIS-EX-2026:p7",
+          "RIS-SH-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-LV-2026",
+          "RIS-ATT-2026",
+          "RIS-EX-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-LV-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-ATT-2026:p5",
+          "RIS-LV-2026:p6",
+          "RIS-ATT-2026:p7",
+          "RIS-SH-2026:p6",
+          "RIS-LV-2026:p5"
+        ],
+        "retrieved_document_ids": [
+          "RIS-ATT-2026",
+          "RIS-LV-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-EX-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-EX-2026:p3",
+          "RIS-EX-2026:p7",
+          "RIS-EX-2026:p5",
+          "RIS-EX-2026:p2",
+          "RIS-AR-2026:p3"
+        ],
+        "retrieved_document_ids": [
+          "RIS-EX-2026",
+          "RIS-AR-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-EX-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-EX-2026:p4",
+          "RIS-EX-2026:p5",
+          "RIS-CC-2026:p6",
+          "RIS-HS-2026:p5",
+          "RIS-IT-2026:p3"
+        ],
+        "retrieved_document_ids": [
+          "RIS-EX-2026",
+          "RIS-CC-2026",
+          "RIS-HS-2026",
+          "RIS-IT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-EX-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-EX-2026:p5",
+          "RIS-WS-2026:p5",
+          "RIS-ATT-2026:p5",
+          "RIS-LV-2026:p5",
+          "RIS-SH-2026:p10"
+        ],
+        "retrieved_document_ids": [
+          "RIS-EX-2026",
+          "RIS-WS-2026",
+          "RIS-ATT-2026",
+          "RIS-LV-2026",
+          "RIS-SH-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-EX-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-EX-2026:p6",
+          "RIS-EX-2026:p4",
+          "RIS-SH-2026:p7",
+          "RIS-IT-2026:p5",
+          "RIS-LV-2026:p5"
+        ],
+        "retrieved_document_ids": [
+          "RIS-EX-2026",
+          "RIS-SH-2026",
+          "RIS-IT-2026",
+          "RIS-LV-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-AR-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_k": 0.5,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-AR-2026:p5",
+          "RIS-AR-2026:p4",
+          "RIS-AR-2026:p3",
+          "RIS-AR-2026:p1"
+        ],
+        "retrieved_document_ids": [
+          "RIS-AR-2026"
+        ],
+        "passage_overlap": [
+          0.7777777777777778
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-AR-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-AR-2026:p4",
+          "RIS-ATT-2026:p6",
+          "RIS-AR-2026:p3",
+          "RIS-ADM-2026:p5",
+          "RIS-ADM-2026:p3"
+        ],
+        "retrieved_document_ids": [
+          "RIS-AR-2026",
+          "RIS-ATT-2026",
+          "RIS-ADM-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-AR-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-AR-2026:p5",
+          "RIS-AR-2026:p2",
+          "RIS-AR-2026:p4",
+          "RIS-AR-2026:p1",
+          "RIS-ATT-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-AR-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-AR-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-AR-2026:p6",
+          "RIS-AR-2026:p2",
+          "RIS-ATT-2026:p6",
+          "RIS-AR-2026:p4",
+          "RIS-AR-2026:p1"
+        ],
+        "retrieved_document_ids": [
+          "RIS-AR-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-CC-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-CC-2026:p3",
+          "RIS-CC-2026:p5",
+          "RIS-CC-2026:p1",
+          "RIS-CC-2026:p2",
+          "RIS-CC-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-CC-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-CC-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-CC-2026:p4",
+          "RIS-IT-2026:p6",
+          "RIS-DP-2026:p4",
+          "RIS-DP-2026:p5",
+          "RIS-PCE-2026:p6"
+        ],
+        "retrieved_document_ids": [
+          "RIS-CC-2026",
+          "RIS-IT-2026",
+          "RIS-DP-2026",
+          "RIS-PCE-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-CC-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-CC-2026:p5",
+          "RIS-TR-2026:p5",
+          "RIS-TR-2026:p4",
+          "RIS-TR-2026:p2",
+          "RIS-TR-2026:p1"
+        ],
+        "retrieved_document_ids": [
+          "RIS-CC-2026",
+          "RIS-TR-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-CC-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-CC-2026:p6",
+          "RIS-SH-2026:p4",
+          "RIS-IT-2026:p1",
+          "RIS-IT-2026:p3",
+          "RIS-ATT-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-CC-2026",
+          "RIS-SH-2026",
+          "RIS-IT-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-DP-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-DP-2026:p3",
+          "RIS-DP-2026:p2",
+          "RIS-WS-2026:p6",
+          "RIS-CC-2026:p3",
+          "RIS-PCE-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-DP-2026",
+          "RIS-WS-2026",
+          "RIS-CC-2026",
+          "RIS-PCE-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-DP-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-DP-2026:p4",
+          "RIS-SH-2026:p5",
+          "RIS-SH-2026:p6",
+          "RIS-HS-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-DP-2026",
+          "RIS-SH-2026",
+          "RIS-HS-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-DP-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-DP-2026:p4",
+          "RIS-WS-2026:p4",
+          "RIS-EX-2026:p6",
+          "RIS-DP-2026:p5"
+        ],
+        "retrieved_document_ids": [
+          "RIS-DP-2026",
+          "RIS-WS-2026",
+          "RIS-EX-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-DP-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-DP-2026:p5",
+          "RIS-DP-2026:p1",
+          "RIS-EX-2026:p4",
+          "RIS-FP-2026:p5",
+          "RIS-IT-2026:p5"
+        ],
+        "retrieved_document_ids": [
+          "RIS-DP-2026",
+          "RIS-EX-2026",
+          "RIS-FP-2026",
+          "RIS-IT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-WS-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg_at_k": 0.43067655807339306,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-PCE-2026:p4",
+          "RIS-WS-2026:p4",
+          "RIS-WS-2026:p1",
+          "RIS-WS-2026:p3",
+          "RIS-WS-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-PCE-2026",
+          "RIS-WS-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-WS-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-WS-2026:p4",
+          "RIS-IT-2026:p6",
+          "RIS-WS-2026:p3",
+          "RIS-SH-2026:p6",
+          "RIS-HS-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-WS-2026",
+          "RIS-IT-2026",
+          "RIS-SH-2026",
+          "RIS-HS-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-WS-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-WS-2026:p5",
+          "RIS-SH-2026:p10",
+          "RIS-SH-2026:p6",
+          "RIS-TSH-2026:p6",
+          "RIS-FP-2026:p4"
+        ],
+        "retrieved_document_ids": [
+          "RIS-WS-2026",
+          "RIS-SH-2026",
+          "RIS-TSH-2026",
+          "RIS-FP-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-WS-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_k": 0.0,
+        "evidence_coverage": 0.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-SH-2026:p9",
+          "RIS-TSH-2026:p3",
+          "RIS-WS-2026:p4",
+          "RIS-TSH-2026:p7",
+          "RIS-SH-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-SH-2026",
+          "RIS-TSH-2026",
+          "RIS-WS-2026"
+        ],
+        "passage_overlap": [
+          0.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-TSH-2026-01",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-TSH-2026:p3",
+          "RIS-TSH-2026:p1",
+          "RIS-HS-2026:p6",
+          "RIS-IT-2026:p4",
+          "RIS-TSH-2026:p5"
+        ],
+        "retrieved_document_ids": [
+          "RIS-TSH-2026",
+          "RIS-HS-2026",
+          "RIS-IT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-TSH-2026-02",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-TSH-2026:p4",
+          "RIS-SH-2026:p4",
+          "RIS-TSH-2026:p6",
+          "RIS-ATT-2026:p3",
+          "RIS-ATT-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-TSH-2026",
+          "RIS-SH-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-TSH-2026-03",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-TSH-2026:p5",
+          "RIS-ATT-2026:p7"
+        ],
+        "retrieved_document_ids": [
+          "RIS-TSH-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "RET-RIS-TSH-2026-04",
+      "status": "completed",
+      "metrics": {
+        "retrieval_evaluable": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_coverage": 1.0,
+        "abstention_expected": 0.0
+      },
+      "details": {
+        "retrieved_page_ids": [
+          "RIS-TSH-2026:p6",
+          "RIS-LV-2026:p4",
+          "RIS-LV-2026:p5",
+          "RIS-ATT-2026:p5",
+          "RIS-LV-2026:p1"
+        ],
+        "retrieved_document_ids": [
+          "RIS-TSH-2026",
+          "RIS-LV-2026",
+          "RIS-ATT-2026"
+        ],
+        "passage_overlap": [
+          1.0
+        ],
+        "notes": ""
+      },
+      "notes": ""
+    }
+  ],
+  "metadata": {
+    "top_k": 5,
+    "relevance_unit": "unique original PDF page",
+    "document_mapping": "document_register.csv source_pdf -> document_id"
+  }
+}

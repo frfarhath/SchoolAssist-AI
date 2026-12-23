@@ -1,0 +1,752 @@
+{
+  "evaluation_type": "agentic_workflow",
+  "dataset_version": "2026.1",
+  "split": "development",
+  "generated_at": "2026-12-23T09:10:47.218690+00:00",
+  "total_cases": 24,
+  "completed_cases": 24,
+  "metrics": {
+    "abstained": 0.375,
+    "escalation_required": 0.375,
+    "observed_transition_count": 5.875,
+    "response_completed": 1.0,
+    "retrieval_attempts": 1.75,
+    "trace_end_valid": 1.0,
+    "trace_start_valid": 1.0,
+    "trace_validity": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "WF-ANSWER-01",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "Regular school days run Monday through Friday, 7:50 AM to 2:55 PM.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-02",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "The student must report to the Main Gate Security Desk and obtain a late pass before entering class.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-03",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A physician certificate must be submitted within 48 hours of the missed paper.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-04",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "The assessment receives a zero, parents are notified and the case is escalated under the Disciplinary Procedures Policy.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-05",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "The RIS High School Diploma requires 24.0 credits.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-06",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "They are investigated within 48 hours under the disciplinary and safeguarding policies.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-07",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A one-to-five-day in-school or out-of-school suspension is listed.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-08",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "IEPs for students with documented learning differences are reviewed annually.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-09",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 7.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 2.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "HR is extension 115 and IT Helpdesk is extension 160.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-10",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "October 1 through January 31.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-11",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "A ten-day grace period applies.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-12",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 10.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "They must be reported to the IT Helpdesk within 24 hours.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-13",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "It closes July 15.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-14",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "For fire or gas leak, occupants exit silently to the North Field Assembly Point.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-ANSWER-15",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 4.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 0.0,
+        "escalation_required": 0.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "answerable_policy",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "generate_answer",
+          "validate_answer"
+        ],
+        "expected_final_outcome": "No. They must not post other students online without explicit parental consent.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-01",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not state the school's street address.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-02",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not provide a dated full-year holiday calendar.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-03",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 6.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 2.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not provide club-by-club meeting schedules.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-04",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not identify the external agency for Level 4 review.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-05",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not name an online payment processor.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-06",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not state the school's street address.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-07",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not provide a dated full-year holiday calendar.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-08",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 9.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 3.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "rewrite_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not provide club-by-club meeting schedules.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    },
+    {
+      "case_id": "WF-GAP-09",
+      "status": "completed",
+      "metrics": {
+        "trace_validity": 1.0,
+        "observed_transition_count": 3.0,
+        "trace_start_valid": 1.0,
+        "trace_end_valid": 1.0,
+        "response_completed": 1.0,
+        "abstained": 1.0,
+        "escalation_required": 1.0,
+        "retrieval_attempts": 1.0
+      },
+      "details": {
+        "mapping_status": "candidate_requires_human_adjudication",
+        "scenario_type": "insufficient_evidence",
+        "observed_steps": [
+          "analyze_query",
+          "retrieve_documents",
+          "evaluate_evidence",
+          "finalize_insufficient"
+        ],
+        "expected_final_outcome": "The supplied policy collection does not identify the external agency for Level 4 review.",
+        "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+      },
+      "notes": "The scenario is a reviewed candidate. Semantic decision/tool-use scoring is not claimed until its expectation is mapped to implemented nodes and observable state."
+    }
+  ],
+  "metadata": {
+    "implemented_nodes": [
+      "analyze_query",
+      "retrieve_documents",
+      "evaluate_evidence",
+      "rewrite_query",
+      "generate_answer",
+      "validate_answer",
+      "finalize_insufficient"
+    ],
+    "semantic_decision_scoring": "manual_review_required",
+    "candidate_scenarios": 24,
+    "resumed_cases": 23,
+    "checkpoint_enabled": true
+  }
+}

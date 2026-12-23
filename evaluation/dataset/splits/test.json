@@ -1,0 +1,44 @@
+{
+  "dataset_version": "2026.1",
+  "split": "test",
+  "datasets": {
+    "retrieval": [
+      "RET-RIS-TR-2026-01",
+      "RET-RIS-TR-2026-02",
+      "RET-RIS-TR-2026-03",
+      "RET-RIS-TR-2026-04",
+      "RET-RIS-HS-2026-01",
+      "RET-RIS-HS-2026-02",
+      "RET-RIS-HS-2026-03",
+      "RET-RIS-HS-2026-04",
+      "RET-RIS-PCE-2026-01",
+      "RET-RIS-PCE-2026-02",
+      "RET-RIS-PCE-2026-03",
+      "RET-GAP-05"
+    ],
+    "answers": [
+      "ANS-RIS-TR-2026-01",
+      "ANS-RIS-TR-2026-02",
+      "ANS-RIS-TR-2026-03",
+      "ANS-RIS-TR-2026-04",
+      "ANS-RIS-HS-2026-01",
+      "ANS-RIS-HS-2026-02",
+      "ANS-RIS-HS-2026-03",
+      "ANS-RIS-HS-2026-04",
+      "ANS-RIS-PCE-2026-01",
+      "ANS-RIS-PCE-2026-02",
+      "ANS-RIS-PCE-2026-03",
+      "ANS-GAP-05"
+    ],
+    "agentic": [
+      "WF-SENSITIVE-08",
+      "WF-SENSITIVE-09",
+      "WF-SENSITIVE-10",
+      "WF-MULTI-01",
+      "WF-MULTI-02",
+      "WF-MULTI-03",
+      "WF-MULTI-04",
+      "WF-MULTI-05"
+    ]
+  }
+}

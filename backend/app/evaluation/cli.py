@@ -298,10 +298,14 @@ async def _run_async(args: argparse.Namespace, paths: EvaluationPaths) -> None:
         from app.agentic.factory import create_agentic_rag_workflow
         from app.evaluation.runners.agentic_runner import run_agentic_evaluation
 
+        checkpoint_path = (
+            paths.reports / "checkpoints" / f"agentic_{args.split}.checkpoint.json"
+        )
         report = await run_agentic_evaluation(
             create_agentic_rag_workflow(),
             workflow_cases,
             args.split,
+            checkpoint_path=checkpoint_path,
         )
         _write(paths, report, "agentic", args.split)
 

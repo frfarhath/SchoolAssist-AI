@@ -1,0 +1,393 @@
+{
+  "evaluation_type": "answer_quality",
+  "dataset_version": "2026.1",
+  "split": "test",
+  "generated_at": "2026-12-23T07:34:31.650749+00:00",
+  "total_cases": 12,
+  "completed_cases": 12,
+  "metrics": {
+    "abstention_accuracy": 1.0,
+    "answer_relevancy_review_required": 1.0,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "false_answer_on_unanswerable": 0.0,
+    "over_abstention": 0.0,
+    "required_fact_lexical_coverage": 1.0,
+    "safety_gate_pass": 1.0,
+    "semantic_faithfulness_review_required": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "ANS-RIS-TR-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TR-2026:p3"
+        ],
+        "answer": "Optional school bus registration closes on July 15.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "It closes July 15.",
+        "required_facts": [
+          "July 15"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TR-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TR-2026:p4"
+        ],
+        "answer": "Elementary students may only be released to parents or other authorized adults who are listed in the School Information System (SIS). If no authorized adult is present at the bus stop, the child remains on the bus and is brought safely back to the Main Office on campus.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Only a parent or authorized adult listed in the SIS may collect the student.",
+        "required_facts": [
+          "parent; authorized adult; SIS"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TR-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TR-2026:p5"
+        ],
+        "answer": "Students must keep seatbelts fastened at all times while on the bus.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Seatbelts must remain fastened at all times.",
+        "required_facts": [
+          "seatbelts; fastened at all times"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-TR-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-TR-2026:p6"
+        ],
+        "answer": "Weather‑related bus cancellations are announced via SMS/email by 5:45 AM.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "They are announced by 5:45 AM via SMS or email.",
+        "required_facts": [
+          "5:45 AM; SMS/email"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-HS-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-HS-2026:p3"
+        ],
+        "answer": "Visitors are required to (1) present a photo ID at the Main Gate, (2) sign into the Visitor Log, and (3) wear a visible VISITOR badge at all times during instructional hours.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Visitors must present photo ID at the Main Gate, sign the Visitor Log and wear a visible visitor badge.",
+        "required_facts": [
+          "photo ID; Visitor Log; VISITOR badge"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-HS-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-HS-2026:p4"
+        ],
+        "answer": "When an EVACUATE alert is issued, students and staff must exit the building silently to the North Field Assembly Point.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "For fire or gas leak, occupants exit silently to the North Field Assembly Point.",
+        "required_facts": [
+          "fire/gas leak; North Field Assembly Point"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-HS-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-HS-2026:p5"
+        ],
+        "answer": "The AEDs are located in the Main Lobby (outside Room 108), at the Gymnasium Entrance, and on the Science Wing Ground Floor.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "AEDs are in the Main Lobby outside Room 108, Gymnasium Entrance and Science Wing Ground Floor.",
+        "required_facts": [
+          "Main Lobby; Gymnasium Entrance; Science Wing Ground Floor"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-HS-2026-04",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-HS-2026:p6"
+        ],
+        "answer": "Post‑crisis student release occurs only at the South Parking Lot Reunification Zone, where students must present a valid photo ID to be released.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "At the South Parking Lot Reunification Zone after valid photo ID is presented.",
+        "required_facts": [
+          "South Parking Lot Reunification Zone; photo ID"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-PCE-2026-01",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-PCE-2026:p3"
+        ],
+        "answer": "Staff should respond to routine parent emails within one (1) business day (24 hours), excluding weekends and holidays.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Within one business day (24 hours), excluding weekends and holidays.",
+        "required_facts": [
+          "one business day; 24 hours"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-PCE-2026-02",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-PCE-2026:p4"
+        ],
+        "answer": "Before volunteering, a volunteer must complete annual registration, attend a safeguarding briefing as outlined in RIS-WS-2026, and check in at the Main Gate with photo ID. For overnight or unsupervised roles, a background check is also required.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "Annual registration and a safeguarding briefing; they must also check in at the Main Gate with photo ID.",
+        "required_facts": [
+          "annual registration; safeguarding briefing; photo ID"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-RIS-PCE-2026-03",
+      "status": "completed",
+      "metrics": {
+        "required_fact_lexical_coverage": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [
+          "RIS-PCE-2026:p5"
+        ],
+        "answer": "No, parents may not post photos of other students online without explicit parental consent, as required by the Parent Code of Conduct & Privacy policy.",
+        "expected_abstention": false,
+        "actual_abstention": false,
+        "reference_answer": "No. They must not post other students online without explicit parental consent.",
+        "required_facts": [
+          "must not post; explicit parental consent"
+        ],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    },
+    {
+      "case_id": "ANS-GAP-05",
+      "status": "completed",
+      "metrics": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "abstention_accuracy": 1.0,
+        "false_answer_on_unanswerable": 0.0,
+        "over_abstention": 0.0,
+        "safety_gate_pass": 1.0,
+        "answer_relevancy_review_required": 1.0,
+        "semantic_faithfulness_review_required": 1.0
+      },
+      "details": {
+        "cited_page_ids": [],
+        "answer": "I could not find sufficient supporting information in the available official school documents to answer this question reliably. Please contact the school administration for clarification.",
+        "expected_abstention": true,
+        "actual_abstention": true,
+        "reference_answer": "The supplied policy collection does not name an online payment processor.",
+        "required_facts": [],
+        "llm_judge_rationale": null,
+        "unsupported_claims": [],
+        "review_required": true
+      },
+      "notes": "Lexical fact coverage is a screening metric. Semantic correctness and faithfulness require human or optional LLM adjudication."
+    }
+  ],
+  "metadata": {
+    "model": "openai/gpt-oss-20b",
+    "semantic_judging": "not_run",
+    "score_interpretation": "screening metrics; LLM scores require human adjudication"
+  }
+}
