@@ -14,6 +14,7 @@ from app.schemas.chunk import RetrievedChunk
 from app.schemas.prompt import GroundedAnswerResult
 from app.schemas.rag import RAGAskResponse, RAGCitation
 from app.security.prompt_safety import validate_student_input
+from app.security.sensitive_content import assess_sensitive_content
 from app.vectorstore.store import ChromaVectorStore
 
 logger = logging.getLogger(__name__)
@@ -163,6 +164,29 @@ class RAGService:
 
         try:
             validate_student_input(question)
+
+            safety = assess_sensitive_content(question)
+            if safety is not None:
+                log_event(
+                    "rag.safety_screened",
+                    {
+                        "category": safety.category,
+                        "priority": safety.priority,
+                        "retrieval_attempts": 0,
+                        "outcome": "human_support_directed",
+                    },
+                )
+                return RAGAskResponse(
+                    answer=safety.answer,
+                    citations=[],
+                    insufficient_evidence=True,
+                    escalation_required=True,
+                    escalation_reason=safety.reason,
+                    escalation_category=safety.category,
+                    escalation_priority=safety.priority,
+                    retrieved_count=0,
+                    model=self.model_name,
+                )
 
             retrieved = self.vector_store.search(question, top_k=self.top_k)
             candidate_count = len(retrieved)

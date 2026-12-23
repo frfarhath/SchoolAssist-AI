@@ -29,5 +29,7 @@ class RAGAskResponse(BaseModel):
     insufficient_evidence: bool = False
     escalation_required: bool = False
     escalation_reason: str | None = None
+    escalation_category: str | None = None
+    escalation_priority: str | None = None
     retrieved_count: int = Field(ge=0)
     model: str

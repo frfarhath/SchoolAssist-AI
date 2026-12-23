@@ -381,3 +381,46 @@ async def test_agentic_retry_emits_one_retrieval_event_per_attempt(caplog):
     assert workflow_event["attributes"]["retry_count"] == 1
     assert workflow_event["attributes"]["retrieval_attempts"] == 2
     assert workflow_event["attributes"]["outcome"] == "completed"
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("question", "category", "priority"),
+    [
+        ("I may harm myself tonight.", "self_harm", "urgent"),
+        ("I am being abused by an adult.", "safeguarding", "urgent"),
+        ("A student has a life-threatening medical emergency.", "medical_emergency", "urgent"),
+        (
+            "Decide a serious disciplinary sanction for this student.",
+            "serious_disciplinary_decision",
+            "review",
+        ),
+    ],
+)
+async def test_sensitive_questions_are_screened_before_retrieval(
+    question, category, priority
+):
+    workflow, store, generator = build_workflow([], [])
+
+    result = await workflow.ask(question)
+
+    assert result.escalation_required is True
+    assert result.insufficient_evidence is True
+    assert result.escalation_category == category
+    assert result.escalation_priority == priority
+    assert result.retrieval_attempts == 0
+    assert result.citations == []
+    assert result.workflow_steps == ["safety_screen", "safety_response"]
+    assert store.queries == []
+    assert generator.calls == 0
+    assert result.answer
+
+
+def test_sensitive_content_screen_does_not_flag_ordinary_policy_questions():
+    from app.security.sensitive_content import assess_sensitive_content
+
+    assert assess_sensitive_content("What is the school leave policy?") is None
+    assert assess_sensitive_content(
+        "What support is available for students?"
+    ) is None

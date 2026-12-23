@@ -1,4 +1,4 @@
-# backend/app/agentic/workflow.py
+﻿# backend/app/agentic/workflow.py
 
 import json
 import logging
@@ -23,6 +23,7 @@ from app.schemas.prompt import (
 )
 from app.schemas.rag import RAGAskResponse
 from app.security.prompt_safety import validate_student_input
+from app.security.sensitive_content import assess_sensitive_content
 
 logger = logging.getLogger(__name__)
 
@@ -413,6 +414,37 @@ class AgenticRAGWorkflow:
         try:
             validate_student_input(question)
 
+            safety = assess_sensitive_content(question)
+            if safety is not None:
+                log_event(
+                    "agentic.workflow.safety_screened",
+                    {
+                        "category": safety.category,
+                        "priority": safety.priority,
+                        "retrieval_attempts": 0,
+                        "outcome": "human_support_directed",
+                    },
+                )
+                response = RAGAskResponse(
+                    answer=safety.answer,
+                    citations=[],
+                    insufficient_evidence=True,
+                    escalation_required=True,
+                    escalation_reason=safety.reason,
+                    escalation_category=safety.category,
+                    escalation_priority=safety.priority,
+                    retrieved_count=0,
+                    model=self.rag_service.model_name,
+                )
+                return AgenticRAGResponse(
+                    **response.model_dump(),
+                    intent="safety_support",
+                    search_query="",
+                    retrieval_attempts=0,
+                    evidence_confidence=0.0,
+                    workflow_steps=["safety_screen", "safety_response"],
+                )
+
             initial_state: AgenticState = {
                 "question": question,
                 "retry_count": 0,
@@ -424,15 +456,15 @@ class AgenticRAGWorkflow:
 
             with langsmith_trace_context():
                 result = await self.graph.ainvoke(initial_state)
-            response = result.get("response")
+            workflow_response = result.get("response")
 
-            if response is None:
+            if workflow_response is None:
                 raise AnswerGenerationError(
                     "The Agentic RAG workflow completed without a response."
                 )
 
             final_response = AgenticRAGResponse(
-                **response.model_dump(),
+                **workflow_response.model_dump(),
                 intent=result.get("intent", "unclear"),
                 search_query=result.get("search_query", ""),
                 retrieval_attempts=result.get("retry_count", 0)

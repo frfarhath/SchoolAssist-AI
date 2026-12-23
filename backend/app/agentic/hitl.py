@@ -111,6 +111,9 @@ class HumanInTheLoopManager:
         if not response.get("escalation_required", False):
             return "complete"
 
+        if response.get("escalation_priority") == "urgent":
+            return "complete"
+
         intent = response.get("intent")
         reason = str(response.get("escalation_reason") or "").casefold()
 
