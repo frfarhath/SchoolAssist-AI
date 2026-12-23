@@ -28,7 +28,8 @@ def _send_smtp(to_email: str, full_name: str, role: str, setup_url: str) -> str:
     message["Subject"] = "Your SchoolAssist account invitation"
     message["From"] = settings.smtp_from_email
     message["To"] = to_email
-    message["Message-ID"] = make_msgid()
+    message_id = make_msgid()
+    message["Message-ID"] = message_id
 
     message.set_content(
         f"""Welcome to SchoolAssist AI
@@ -87,9 +88,9 @@ SchoolAssist AI
 
         logger.info(
             "Gmail SMTP accepted invitation message_id=%s",
-            message["Message-ID"],
+            message_id,
         )
-        return message["Message-ID"]
+        return message_id
 
     except (smtplib.SMTPException, OSError) as exc:
         logger.exception("Gmail SMTP invitation delivery failed.")
@@ -109,4 +110,5 @@ async def send_invitation(
         role,
         setup_url,
     )
+
 
