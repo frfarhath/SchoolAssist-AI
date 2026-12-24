@@ -1,3 +1,4 @@
+# evaluation_evidence/backend_evaluation/cli.py
 """Command-line entry point for SchoolAssist AI benchmark evaluation."""
 
 from __future__ import annotations

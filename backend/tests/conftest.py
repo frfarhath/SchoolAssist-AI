@@ -1,3 +1,4 @@
+# backend/tests/conftest.py
 """Shared API fixtures for session-authenticated integration tests."""
 
 from collections.abc import Generator

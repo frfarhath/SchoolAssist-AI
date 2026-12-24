@@ -1,3 +1,4 @@
+# backend/app/evaluation/schemas.py
 """Typed structures shared by evaluation runners and report writers."""
 
 from typing import Any

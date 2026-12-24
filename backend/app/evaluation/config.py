@@ -1,4 +1,5 @@
-﻿"""Filesystem configuration for reproducible benchmark runs."""
+# backend/app/evaluation/config.py
+"""Filesystem configuration for reproducible benchmark runs."""
 
 from dataclasses import dataclass
 from pathlib import Path

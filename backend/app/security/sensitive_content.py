@@ -1,4 +1,5 @@
-﻿"""Deterministic pre-retrieval screening for sensitive student situations."""
+# backend/app/security/sensitive_content.py
+"""Deterministic pre-retrieval screening for sensitive student situations."""
 
 from __future__ import annotations
 

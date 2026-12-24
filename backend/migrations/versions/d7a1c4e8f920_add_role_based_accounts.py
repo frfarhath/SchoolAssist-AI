@@ -1,3 +1,4 @@
+# backend/migrations/versions/d7a1c4e8f920_add_role_based_accounts.py
 """Add role-based accounts, sessions, invitations and ownership.
 
 Revision ID: d7a1c4e8f920

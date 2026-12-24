@@ -1,3 +1,4 @@
+# evaluation_evidence/backend_evaluation/metrics.py
 """Deterministic metrics for legacy chunk-ID and source-evidence benchmarks."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# backend/migrations/versions/f3b8c91d2a70_add_conversations_and_assistance.py
 """Add persistent conversations and human assistance records."""
 
 from collections.abc import Sequence

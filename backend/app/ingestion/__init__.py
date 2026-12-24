@@ -1,3 +1,4 @@
+# backend/app/ingestion/__init__.py
 from app.ingestion.pipeline import (
     DocumentIngestionPipeline,
     ingest_document,

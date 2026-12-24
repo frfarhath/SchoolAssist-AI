@@ -1,3 +1,4 @@
+# pyproject.toml
 [project]
 name = "schoolassist-ai"
 version = "0.1.0"

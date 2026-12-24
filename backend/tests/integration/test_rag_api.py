@@ -1,3 +1,4 @@
+# backend/tests/integration/test_rag_api.py
 """Session-authenticated baseline RAG API tests."""
 
 from fastapi.testclient import TestClient

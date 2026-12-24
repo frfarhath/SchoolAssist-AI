@@ -1,3 +1,4 @@
+# backend/app/api/auth.py
 import hashlib
 import secrets
 from datetime import UTC, datetime, timedelta

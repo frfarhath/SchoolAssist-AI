@@ -1,3 +1,4 @@
+# backend/app/ingestion/processors/metadata_extractor.py
 import hashlib
 from pathlib import Path
 from typing import Any, Literal, cast

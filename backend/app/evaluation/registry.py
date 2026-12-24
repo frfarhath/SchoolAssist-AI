@@ -1,3 +1,4 @@
+# backend/app/evaluation/registry.py
 """Small explicit registry for supported evaluation task types."""
 
 from collections.abc import Callable

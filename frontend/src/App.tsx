@@ -1,3 +1,4 @@
+// frontend/src/App.tsx
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, BookOpen, CheckCircle2, FileText, Inbox, LogOut, Menu, MessageCircle, Paperclip, Plus, RefreshCw, Send, ShieldCheck, Users, X } from "lucide-react";
 import { api, type SessionUser } from "./services/api";

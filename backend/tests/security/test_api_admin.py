@@ -1,3 +1,4 @@
+# backend/tests/security/test_api_admin.py
 """Authorization tests for the current session-cookie security model."""
 
 from fastapi.testclient import TestClient

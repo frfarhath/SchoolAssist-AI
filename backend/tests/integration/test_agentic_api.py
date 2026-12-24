@@ -1,3 +1,4 @@
+# backend/tests/integration/test_agentic_api.py
 """Session-authenticated Agentic RAG API tests."""
 
 from fastapi.testclient import TestClient

@@ -1,3 +1,4 @@
+# backend/app/observability/langsmith_tracing.py
 """Optional, privacy-conscious LangSmith tracing."""
 
 import logging

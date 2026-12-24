@@ -1,3 +1,4 @@
+// frontend/src/services/api.ts
 import type { DocumentRecord, HealthResponse, HistoryRecord, HumanRun, IngestionJob, RAGResponse, ConversationDetail, ConversationSummary, AssistanceDetail, AssistanceSummary } from "../types/api";
 
 const API_PREFIX = "/api/v1";

@@ -1,4 +1,5 @@
-﻿import asyncio
+# backend/app/services/email.py
+import asyncio
 import logging
 import smtplib
 import ssl

@@ -1,4 +1,5 @@
-﻿import asyncio
+# backend/tests/unit/test_email.py
+import asyncio
 import smtplib
 from types import SimpleNamespace
 

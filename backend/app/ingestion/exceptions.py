@@ -1,3 +1,4 @@
+# backend/app/ingestion/exceptions.py
 class DocumentIngestionError(Exception):
     """Base exception for document ingestion failures."""
 

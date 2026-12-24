@@ -1,3 +1,4 @@
+# .github/workflows/quality.yml
 name: SchoolAssist AI quality checks
 
 on:

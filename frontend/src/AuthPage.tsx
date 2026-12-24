@@ -1,4 +1,5 @@
-﻿import { useEffect, useState, type FormEvent } from "react";
+// frontend/src/AuthPage.tsx
+import { useEffect, useState, type FormEvent } from "react";
 import { api, type SessionUser } from "./services/api";
 import "./auth.css";
 
