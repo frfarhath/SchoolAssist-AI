@@ -71,17 +71,82 @@ function Workspace({ user, onLogout }: { user: SessionUser; onLogout: () => void
     event.preventDefault();
     const content = draft.trim();
     if (content.length < 3 || busy) return;
-    setBusy(true); setError(""); setNotice("");
+
+    setBusy(true);
+    setError("");
+    setNotice("");
+
+    let conversationId = chat?.conversation.id;
+    const pendingId = "pending-" + Date.now();
+
     try {
-      let id = chat?.conversation.id;
-      if (!id) id = (await api.createConversation()).id;
-      const updated = await api.sendConversationMessage(id, content);
-      setChat(updated); setDraft("");
-      await Promise.all([refreshChats(), refreshRequests()]);
-      if (updated.assistance && (updated.assistance.status === "pending" || updated.assistance.status === "assigned")) setNotice("SchoolAssist could not verify an answer. Your conversation has been sent to the administrator.");
-    } catch (e) { setError(e instanceof Error ? e.message : "Unable to send message."); }
-    finally { setBusy(false); }
+      let base = chat;
+
+      if (!base) {
+        const created = await api.createConversation();
+        conversationId = created.id;
+        base = { conversation: created, messages: [], assistance: null };
+      }
+
+      conversationId = base.conversation.id;
+
+      const optimisticMessage = {
+        id: pendingId,
+        conversation_id: conversationId,
+        sender_user_id: user.id,
+        role: "user",
+        content,
+        message_type: "text",
+        metadata_json: {},
+        created_at: new Date().toISOString(),
+      };
+
+      // Display the question immediately, before waiting for AI generation.
+      setChat({
+        ...base,
+        messages: [...base.messages, optimisticMessage],
+      });
+      setDraft("");
+
+      const updated = await api.sendConversationMessage(conversationId, content);
+      setChat(updated);
+
+      // Refresh sidebar and assistance data without delaying the displayed answer.
+      void refreshChats().catch(() => {});
+      void refreshRequests().catch(() => {});
+
+      if (
+        updated.assistance &&
+        (updated.assistance.status === "pending" ||
+          updated.assistance.status === "assigned")
+      ) {
+        setNotice(
+          "SchoolAssist could not verify an answer. Your conversation has been sent to the administrator."
+        );
+      }
+    } catch (e) {
+      // Remove the temporary message and restore the question if sending failed.
+      if (conversationId) {
+        setChat((current) => {
+          if (!current || current.conversation.id !== conversationId) {
+            return current;
+          }
+
+          return {
+            ...current,
+            messages: current.messages.filter(
+              (message) => message.id !== pendingId
+            ),
+          };
+        });
+      }
+      setDraft(content);
+      setError(e instanceof Error ? e.message : "Unable to send message.");
+    } finally {
+      setBusy(false);
+    }
   };
+
   const openRequest = async (id: string) => {
     setBusy(true); setError(""); setNotice("");
     try { setRequest(await api.assistanceRequest(id)); setPage("assistance"); setMobileOpen(false); }
